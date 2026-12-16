@@ -1,0 +1,75 @@
+@import "leaflet/dist/leaflet.css";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Custom burst outward animation for PaymentSuccess particles */
+@keyframes radiateOut {
+  0% {
+    transform: translate(0, 0) scale(0.4);
+    opacity: 0.95;
+  }
+  70% {
+    opacity: 0.75;
+  }
+  100% {
+    transform: translate(var(--tx, 0px), var(--ty, 0px)) scale(1.1);
+    opacity: 0;
+  }
+}
+
+.animate-radiate-out {
+  animation: radiateOut 1.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Button press ripple */
+@keyframes btnRipple {
+  0% {
+    transform: scale(0);
+    opacity: 0.45;
+  }
+  100% {
+    transform: scale(2.8);
+    opacity: 0;
+  }
+}
+
+.animate-btn-ripple {
+  animation: btnRipple 0.55s ease-out forwards;
+}
+
+/* Leaflet map container z-index fix so modals appear above map controls */
+.leaflet-container {
+  z-index: 1;
+  font-family: inherit;
+}
+
+/* Print styles for printable PassModal */
+@media print {
+  body * {
+    visibility: hidden !important;
+  }
+  #printable-pass,
+  #printable-pass * {
+    visibility: visible !important;
+  }
+  #printable-pass {
+    position: fixed !important;
+    inset: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 24px !important;
+    box-shadow: none !important;
+    border: 2px solid #DC2626 !important;
+    background: #FFFFFF !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+}

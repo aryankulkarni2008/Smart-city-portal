@@ -1,0 +1,42 @@
+export const BANQUET_HALLS = [
+  {
+    id: 1,
+    name: 'Iris Premiere Grand Banquet',
+    category: 'AC Luxury Banquet Hall',
+    address: 'Kothi–Yash Palace Road, Opp. Anand Rishiji Hospital, Maniknagar, Ahilyanagar - 414001',
+    contact: '+91 98220 99001 (demo contact)',
+    info: 'Central AC banquet hall for 150–400 guests with in-house pure veg catering, stage lighting, valet parking, and guest rooms.',
+  },
+  {
+    id: 2,
+    name: 'Hotel Gulmohar Pride Banquet Hall',
+    category: 'AC Banquet & Conference Hall',
+    address: 'Plot No. 231, Gulmohar Road, Urban Bank Colony, Savedi, Ahilyanagar - 414003',
+    contact: '+91 98220 99002 (demo contact)',
+    info: 'Ideal for engagements, birthday parties, and corporate seminars (80–250 guests) with ample parking and dining support.',
+  },
+  {
+    id: 3,
+    name: 'Enrise By Sayaji Celebration Hall',
+    category: 'Premium Hotel Banquet & Lawn',
+    address: 'Ahilyanagar–Manmad Road, Savedi, Ahilyanagar - 414003',
+    contact: '+91 98220 99003 (demo contact)',
+    info: 'Modern pillarless banquet space for corporate conferences, receptions, and family celebrations with full hospitality service.',
+  },
+  {
+    id: 4,
+    name: 'Te Amo Banquet & Party Lawn',
+    category: 'Highway Banquet & Open Lawn',
+    address: 'Nagar–Pune Highway, Near Toyota Showroom, Kedgaon, Ahilyanagar - 414005',
+    contact: '+91 98220 99004 (demo contact)',
+    info: 'Spacious highway venue combining an indoor AC hall and lush green party lawn for 100–600 guests.',
+  },
+  {
+    id: 5,
+    name: 'Meghnand Banquet & Lawns',
+    category: 'Banquet Hall & Garden Venue',
+    address: 'Nagar–Manmad Road, Beside Yamaha Showroom, Savedi, Ahilyanagar - 414003',
+    contact: '+91 98220 99005 (demo contact)',
+    info: 'Well-connected Savedi banquet venue suited for ring ceremonies, naming ceremonies, and evening receptions.',
+  },
+];

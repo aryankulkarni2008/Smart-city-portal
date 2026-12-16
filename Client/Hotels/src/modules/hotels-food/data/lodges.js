@@ -1,0 +1,42 @@
+export const LODGES = [
+  {
+    id: 1,
+    name: 'Hotel Aditya Lodge',
+    category: 'Budget Lodge',
+    address: 'Maliwada, Ahilyanagar, Maharashtra 414001',
+    contact: '+91 98220 99201 (demo contact)',
+    rateInfo: 'Approx. ₹700 – ₹1,100 / night · Rooms with TVs, free Wi-Fi, and backup generator support in central Maliwada.',
+  },
+  {
+    id: 2,
+    name: 'Poonam Lodge',
+    category: '24-Hour City Lodge',
+    address: '3PQP+HHP, Maliwada, Ahilyanagar, Maharashtra 414001',
+    contact: '+91 98220 99202 (demo contact)',
+    rateInfo: 'Approx. ₹800 – ₹1,200 / night · Open 24 hours (Mon–Sun); clean single and double rooms near central market lanes.',
+  },
+  {
+    id: 3,
+    name: 'Hotel Anand Lodge',
+    category: 'Central Transit Lodge',
+    address: 'Near Baratoti Karanja, Maliwada, Ahilyanagar, Maharashtra 414001',
+    contact: '+91 98220 99203 (demo contact)',
+    rateInfo: 'Approx. ₹750 – ₹1,150 / night · Open 24 hours (Mon–Sun); convenient stay near Baratoti Karanja and bus routes.',
+  },
+  {
+    id: 4,
+    name: 'Hotel Mauli Lodging',
+    category: 'Family & Business Lodge',
+    address: 'Tarakpur Bus Stand Road, Tarakpur, Ahilyanagar, Maharashtra 414001',
+    contact: '+91 98220 99204 (demo contact)',
+    rateInfo: 'Approx. ₹900 – ₹1,400 / night · AC and Non-AC rooms with 24-hour check-in near Tarakpur ST Stand.',
+  },
+  {
+    id: 5,
+    name: 'Hotel Rau Loadging',
+    category: 'Highway Transit Lodge',
+    address: 'Station Road, Near Railway Station, Ahilyanagar, Maharashtra 414001',
+    contact: '+91 98220 99205 (demo contact)',
+    rateInfo: 'Approx. ₹700 – ₹1,050 / night · Quick-stay rooms for rail passengers and solo travelers.',
+  },
+];

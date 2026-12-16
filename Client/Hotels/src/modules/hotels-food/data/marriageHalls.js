@@ -1,0 +1,42 @@
+export const MARRIAGE_HALLS = [
+  {
+    id: 1,
+    name: 'Bandhan Lawns & Mangalkaryalaya',
+    category: 'Marriage Lawn & AC Hall',
+    address: 'Nagar–Manmad Road, Sneha Nagari, Savedi, Ahilyanagar - 414003',
+    contact: '+91 98220 99101 (demo contact)',
+    info: 'Grand wedding venue with 1,500+ guest lawn capacity, separate dining pavilion, bridal suites, and large parking lot.',
+  },
+  {
+    id: 2,
+    name: 'Mauli Sankul Mangalkaryalaya',
+    category: 'Traditional Wedding Hall',
+    address: 'Mauli Sankul Road, Nagar–Manmad Road, Savedi, Ahilyanagar - 414003',
+    contact: '+91 98220 99102 (demo contact)',
+    info: 'Popular Savedi wedding hall offering traditional mandap setup, 800-guest seating, and spacious dining hall.',
+  },
+  {
+    id: 3,
+    name: 'Yash Palace Mangalkaryalaya',
+    category: 'Central City Marriage Hall',
+    address: 'Kothi–Yash Palace Road, Maniknagar, Ahilyanagar - 414001',
+    contact: '+91 98220 99103 (demo contact)',
+    info: 'Well-known central Ahilyanagar wedding venue near Maniknagar with easy access from railway station and bus stands.',
+  },
+  {
+    id: 4,
+    name: 'Sahyadri Lawns & Wedding Resort',
+    category: 'Destination Marriage Lawn',
+    address: 'Nagar–Shirdi Road, Near MIDC, Nagapur, Ahilyanagar - 414111',
+    contact: '+91 98220 99104 (demo contact)',
+    info: 'Expansive outdoor wedding lawn on the Shirdi highway corridor for 2,000+ guests, sangeet stages, and overnight stay rooms.',
+  },
+  {
+    id: 5,
+    name: 'Renuka Mangalkaryalaya',
+    category: 'Family Wedding & Ceremony Hall',
+    address: 'Burudgaon Road, Near Sarasnagar, Ahilyanagar - 414001',
+    contact: '+91 98220 99105 (demo contact)',
+    info: 'Budget-friendly and well-maintained wedding hall serving central and southern Ahilyanagar families.',
+  },
+];
