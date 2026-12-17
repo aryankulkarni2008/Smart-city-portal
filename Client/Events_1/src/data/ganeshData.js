@@ -7,8 +7,7 @@ export const GANESH_MANDALS = [
     address: "Old Maliwada Road, behind Old Bus Stand, Maliwada, Ahilyanagar, Maharashtra 414001.",
     information:
       "Revered as the Gramdaivat (presiding deity) of Ahilyanagar, this temple holds the first honor (Pahila Man) in the city's Ganesh Visarjan procession. It features an 11.5-foot-tall, right-trunked idol wearing a Peshwa-style turban. Its immersion procession is traditionally inaugurated by the District Collector.",
-    image:
-      "https://images.unsplash.com/photo-1567591414240-e9c1e59f3e06?auto=format&fit=crop&w=800&q=80",
+    image: "https://images.unsplash.com/photo-1567591414240-e9c1e59f3e06?auto=format&fit=crop&w=800&q=80",
   },
   {
     id: "gm-2",
@@ -18,8 +17,7 @@ export const GANESH_MANDALS = [
     address: "Delhi Gate Road, Bagroja Hudco Colony, Sarjepura City, Ahilyanagar, Maharashtra 414001.",
     information:
       "Located near the historic Delhi Gate junction, it is one of the prominent Ganesh shrines in the old city and a landmark during the main Visarjan procession.",
-    image:
-      "https://images.unsplash.com/photo-1548013146-72479768bada?auto=format&fit=crop&w=800&q=80",
+    image: "https://images.unsplash.com/photo-1589802829985-817e51171b92?auto=format&fit=crop&w=800&q=80",
   },
   {
     id: "gm-3",
@@ -28,7 +26,7 @@ export const GANESH_MANDALS = [
     information:
       "Known for traditional immersion processions and elaborate moving tableaux (dekhave), including a reported 20-foot moving Garuda installation.",
     image:
-      "https://images.unsplash.com/photo-1567591414240-e9c1e59f3e06?auto=format&fit=crop&w=800&q=80",
+      "https://images.unsplash.com/photo-1571407987763-f6ff5b5d2c3e?auto=format&fit=crop&w=800&q=80",
   },
   {
     id: "gm-4",
@@ -38,7 +36,7 @@ export const GANESH_MANDALS = [
     information:
       "A prominent suburban Ganesh Mandal in the Savedi area, known for dhol-tasha performances and festive lighting.",
     image:
-      "https://images.unsplash.com/photo-1548013146-72479768bada?auto=format&fit=crop&w=800&q=80",
+      "https://images.unsplash.com/photo-1606293926075-69a00dbfde81?auto=format&fit=crop&w=800&q=80",
   },
   {
     id: "gm-5",
@@ -47,7 +45,7 @@ export const GANESH_MANDALS = [
     address: "Anand Nagar East, near Ahilyanagar Municipal Corporation building, Ahilyanagar, Maharashtra 414003.",
     information: "A popular neighborhood shrine and community celebration location.",
     image:
-      "https://images.unsplash.com/photo-1567591414240-e9c1e59f3e06?auto=format&fit=crop&w=800&q=80",
+      "https://images.unsplash.com/photo-1597149969840-f4ae4bd31931?auto=format&fit=crop&w=800&q=80",
   },
   {
     id: "gm-6",
@@ -57,7 +55,7 @@ export const GANESH_MANDALS = [
     information:
       "Situated behind the Market Yard area, this temple is a gathering point for Ganeshotsav festivities in southern Ahilyanagar.",
     image:
-      "https://images.unsplash.com/photo-1548013146-72479768bada?auto=format&fit=crop&w=800&q=80",
+      "https://images.unsplash.com/photo-1609930460589-e5e8a10e46bf?auto=format&fit=crop&w=800&q=80",
   },
   {
     id: "gm-7",
@@ -67,7 +65,7 @@ export const GANESH_MANDALS = [
     information:
       "A well-known local Ganesh temple and celebration location in the Gokul Nagar and Savedi area.",
     image:
-      "https://images.unsplash.com/photo-1567591414240-e9c1e59f3e06?auto=format&fit=crop&w=800&q=80",
+      "https://images.unsplash.com/photo-1615397323261-cd9e42f3d0e9?auto=format&fit=crop&w=800&q=80",
   },
   {
     id: "gm-8",
@@ -76,7 +74,7 @@ export const GANESH_MANDALS = [
     information:
       "Located in the historic Nalegaon area, close to the traditional central market procession route.",
     image:
-      "https://images.unsplash.com/photo-1548013146-72479768bada?auto=format&fit=crop&w=800&q=80",
+      "https://images.unsplash.com/photo-1599707367072-cd6ada2bc375?auto=format&fit=crop&w=800&q=80",
   },
   {
     id: "gm-9",
@@ -86,7 +84,7 @@ export const GANESH_MANDALS = [
     information:
       "A community shrine serving Ashtavinayak Colony and nearby residential areas.",
     image:
-      "https://images.unsplash.com/photo-1567591414240-e9c1e59f3e06?auto=format&fit=crop&w=800&q=80",
+      "https://images.unsplash.com/photo-1591181589721-4f0e7a6a06d3?auto=format&fit=crop&w=800&q=80",
   },
   {
     id: "gm-10",
@@ -96,7 +94,7 @@ export const GANESH_MANDALS = [
     information:
       "A neighborhood Ganesh temple hosting community aartis and cultural programs during Ganesh Chaturthi.",
     image:
-      "https://images.unsplash.com/photo-1548013146-72479768bada?auto=format&fit=crop&w=800&q=80",
+      "https://images.unsplash.com/photo-1600729231602-3c7e2f3f2a7e?auto=format&fit=crop&w=800&q=80",
   },
   {
     id: "gm-11",
@@ -106,7 +104,7 @@ export const GANESH_MANDALS = [
     information:
       "Located near Vitthal Rukmini Mandir and known for devotional gatherings and traditional bhajan programs.",
     image:
-      "https://images.unsplash.com/photo-1567591414240-e9c1e59f3e06?auto=format&fit=crop&w=800&q=80",
+      "https://images.unsplash.com/photo-1606293926075-69a00dbfde81?auto=format&fit=crop&w=800&q=80",
   },
   {
     id: "gm-12",
@@ -116,7 +114,7 @@ export const GANESH_MANDALS = [
     information:
       "Located on the banks of the Bhima River, this is the district's well-known Ashtavinayak shrine. It features a self-manifested right-trunked Ganesha idol.",
     image:
-      "https://images.unsplash.com/photo-1548013146-72479768bada?auto=format&fit=crop&w=800&q=80",
+      "https://images.unsplash.com/photo-1589643788387-f1ee64b3f1b7?auto=format&fit=crop&w=800&q=80",
   },
 ];
 

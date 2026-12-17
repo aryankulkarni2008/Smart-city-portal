@@ -1,12 +1,7 @@
-import React, { useState, useEffect, useRef } from "react";
-import { Upload, X } from "lucide-react";
-
-const ALLOWED_TYPES = ["image/jpeg", "image/png", "image/webp"];
-const MAX_SIZE_BYTES = 5 * 1024 * 1024;
+import React, { useState, useEffect } from "react";
+import { X } from "lucide-react";
 
 export default function EventForm({ category, onClose, onSubmit }) {
-  const fileInputRef = useRef(null);
-
   const [formData, setFormData] = useState({
     title: "",
     category: category || "Public Meetings",
@@ -19,9 +14,6 @@ export default function EventForm({ category, onClose, onSubmit }) {
     venue: "",
     address: "",
     description: "",
-    imageFile: null,
-    imagePreview: "",
-    imageFileName: "",
     declared: false,
   });
 
@@ -33,69 +25,6 @@ export default function EventForm({ category, onClose, onSubmit }) {
       category: category || "Public Meetings",
     }));
   }, [category]);
-
-  useEffect(() => {
-    return () => {
-      if (formData.imagePreview && formData.imagePreview.startsWith("blob:")) {
-        URL.revokeObjectURL(formData.imagePreview);
-      }
-    };
-  }, [formData.imagePreview]);
-
-  const handleOpenFilePicker = () => {
-    fileInputRef.current?.click();
-  };
-
-  const handleFileChange = (e) => {
-    const file = e.target.files?.[0];
-    if (!file) return;
-
-    if (!ALLOWED_TYPES.includes(file.type)) {
-      setErrors((prev) => ({
-        ...prev,
-        image: "Please select a valid image file (JPG, PNG, or WebP).",
-      }));
-      return;
-    }
-
-    if (file.size > MAX_SIZE_BYTES) {
-      setErrors((prev) => ({
-        ...prev,
-        image: "Image file size must be 5 MB or smaller.",
-      }));
-      return;
-    }
-
-    setErrors((prev) => ({ ...prev, image: null }));
-
-    if (formData.imagePreview && formData.imagePreview.startsWith("blob:")) {
-      URL.revokeObjectURL(formData.imagePreview);
-    }
-
-    const previewUrl = URL.createObjectURL(file);
-    setFormData((prev) => ({
-      ...prev,
-      imageFile: file,
-      imagePreview: previewUrl,
-      imageFileName: file.name,
-    }));
-  };
-
-  const handleRemoveImage = () => {
-    if (formData.imagePreview && formData.imagePreview.startsWith("blob:")) {
-      URL.revokeObjectURL(formData.imagePreview);
-    }
-    setFormData((prev) => ({
-      ...prev,
-      imageFile: null,
-      imagePreview: "",
-      imageFileName: "",
-    }));
-    setErrors((prev) => ({ ...prev, image: null }));
-    if (fileInputRef.current) {
-      fileInputRef.current.value = "";
-    }
-  };
 
   const handleSubmit = (e) => {
     e.preventDefault();
@@ -295,63 +224,6 @@ export default function EventForm({ category, onClose, onSubmit }) {
               placeholder="Add schedule, highlights, eligibility, or special notes..."
               className="w-full border border-[#E5E7EB] rounded-lg px-3 py-2 text-[#1F2937] focus:outline-none focus:border-[#DC2626]"
             />
-          </div>
-
-          <div>
-            <label className="block font-medium text-[#1F2937] mb-1.5">
-              Upload Image / Poster (Optional)
-            </label>
-
-            <input
-              ref={fileInputRef}
-              type="file"
-              accept="image/jpeg,image/png,image/webp"
-              onChange={handleFileChange}
-              className="hidden"
-            />
-
-            <div className="flex flex-wrap items-center gap-3">
-              <button
-                type="button"
-                onClick={handleOpenFilePicker}
-                className="inline-flex items-center gap-2 bg-[#FEF2F2] hover:bg-[#FEE2E2] text-[#DC2626] border border-[#FEE2E2] font-semibold text-xs sm:text-sm px-4 py-2.5 rounded-lg transition-colors cursor-pointer"
-              >
-                <Upload className="w-4 h-4" />
-                <span>Upload Image</span>
-              </button>
-
-              {formData.imageFileName ? (
-                <span className="text-xs text-[#6B7280] truncate max-w-[240px]">
-                  {formData.imageFileName}
-                </span>
-              ) : (
-                <span className="text-xs text-[#6B7280]">
-                  JPG, PNG, or WebP (Max 5 MB)
-                </span>
-              )}
-            </div>
-
-            {errors.image && (
-              <p className="text-[#DC2626] text-xs mt-1">{errors.image}</p>
-            )}
-
-            {formData.imagePreview && (
-              <div className="relative inline-block mt-3">
-                <img
-                  src={formData.imagePreview}
-                  alt="Selected upload preview"
-                  className="h-28 w-44 object-cover rounded-lg border border-[#E5E7EB]"
-                />
-                <button
-                  type="button"
-                  onClick={handleRemoveImage}
-                  aria-label="Remove uploaded image"
-                  className="absolute -top-2 -right-2 bg-white text-[#1F2937] hover:text-[#DC2626] border border-[#E5E7EB] rounded-full p-1 shadow cursor-pointer"
-                >
-                  <X className="w-3.5 h-3.5" />
-                </button>
-              </div>
-            )}
           </div>
 
           <label className="flex items-start gap-2 text-xs text-[#6B7280] pt-1">

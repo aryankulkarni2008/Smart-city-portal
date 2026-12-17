@@ -42,5 +42,4 @@ export const CIVIC_DISCUSSION_TOPICS = [
   date: "2026-12-18",
   startTime: "11:00",
   endTime: "13:00",
-  image: "[https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=800&q=80](https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=800&q=80)",
 }));

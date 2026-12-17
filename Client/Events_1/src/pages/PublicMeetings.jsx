@@ -55,7 +55,7 @@ export default function PublicMeetings({ onSelectEvent, onOpenForm }) {
         <p className="text-xs text-[#6B7280] mb-5">Sample civic discussion cards for demonstration purposes.</p>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
           {CIVIC_DISCUSSION_TOPICS.map((item) => (
-            <EventCard key={item.id} event={item} onSelectEvent={onSelectEvent} />
+            <EventCard key={item.id} event={item} onSelectEvent={onSelectEvent} hideImage />
           ))}
         </div>
       </section>

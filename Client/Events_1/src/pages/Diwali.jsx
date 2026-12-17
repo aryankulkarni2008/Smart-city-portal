@@ -24,18 +24,16 @@ const MART_POOL = [
 ];
 
 export default function Diwali({ onOpenForm }) {
-  const [selectedLocation, setSelectedLocation] = useState("Savedi");
+  const [selectedLocation, setSelectedLocation] = useState("");
+  const [draftLocation, setDraftLocation] = useState("");
 
-  const activeLocationObj = FIRECRACKER_LOCATIONS.find(
-    (l) => l.name === selectedLocation
-  );
+  const activeLocationObj = selectedLocation
+    ? FIRECRACKER_LOCATIONS.find((l) => l.name === selectedLocation)
+    : null;
 
-  const matchingMarts = INITIAL_DIWALI_MARTS.filter(
-    (m) =>
-      m.locationGroup === selectedLocation ||
-      (selectedLocation === "Savedi" &&
-        m.locationGroup === "Arangaon & Maliwada Area")
-  );
+  const matchingMarts = selectedLocation
+    ? INITIAL_DIWALI_MARTS.filter((m) => m.locationGroup === selectedLocation)
+    : INITIAL_DIWALI_MARTS;
 
   const handleImgError = (fallbackUrl) => (e) => {
     e.currentTarget.onerror = null;
@@ -93,12 +91,12 @@ export default function Diwali({ onOpenForm }) {
         </h2>
         <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3">
           {FIRECRACKER_LOCATIONS.map((loc) => {
-            const isSelected = selectedLocation === loc.name;
+            const isSelected = draftLocation === loc.name;
             return (
               <button
                 key={loc.id}
                 type="button"
-                onClick={() => setSelectedLocation(loc.name)}
+                onClick={() => setDraftLocation(loc.name)}
                 className={`p-3.5 rounded-xl border text-left transition-all cursor-pointer ${
                   isSelected
                     ? "bg-[#DC2626] text-white border-[#DC2626] shadow-sm"
@@ -117,12 +115,32 @@ export default function Diwali({ onOpenForm }) {
             );
           })}
         </div>
+        <div className="flex flex-wrap gap-2 mt-4">
+          <button
+            type="button"
+            disabled={!draftLocation}
+            onClick={() => setSelectedLocation(draftLocation)}
+            className="bg-[#DC2626] hover:bg-[#B91C1C] disabled:bg-gray-300 disabled:cursor-not-allowed text-white text-xs font-semibold px-4 py-2.5 rounded-lg cursor-pointer"
+          >
+            Apply Filter
+          </button>
+          <button
+            type="button"
+            onClick={() => {
+              setDraftLocation("");
+              setSelectedLocation("");
+            }}
+            className="border border-[#E5E7EB] hover:bg-[#FEF2F2] text-[#1F2937] text-xs font-semibold px-4 py-2.5 rounded-lg cursor-pointer"
+          >
+            Clear Filter
+          </button>
+        </div>
       </section>
 
       {/* B & C. Mart Listings for Selected Location */}
       <section>
         <h2 className="text-xl font-bold text-[#1F2937] mb-2">
-          {selectedLocation} — Market &amp; Store Listings
+          {selectedLocation ? `${selectedLocation} — Market & Store Listings` : "All Market & Store Listings"}
         </h2>
         {activeLocationObj && (
           <p className="text-xs text-[#6B7280] mb-5">{activeLocationObj.note}</p>

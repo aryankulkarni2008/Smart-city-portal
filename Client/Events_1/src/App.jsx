@@ -38,8 +38,7 @@ export default function App() {
       address: formData.address,
       organizer: `${formData.organizer} (User-Provided Demo)`,
       image:
-        formData.imagePreview ||
-        "[https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=800&q=80](https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=800&q=80)",
+        "https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=800&q=80",
       isDemo: true,
       isUserSubmitted: true,
     };

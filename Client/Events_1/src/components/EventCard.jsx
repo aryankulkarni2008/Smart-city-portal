@@ -4,7 +4,7 @@ import { getEventStatus, downloadICS } from "../data/eventsData";
 
 const FALLBACK_IMG = "[https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=800&q=80](https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=800&q=80)";
 
-export default function EventCard({ event, onSelectEvent }) {
+export default function EventCard({ event, onSelectEvent, hideImage = false }) {
   const status = event.status || getEventStatus(event.date);
 
   const badgeStyle =
@@ -16,22 +16,24 @@ export default function EventCard({ event, onSelectEvent }) {
 
   return (
     <article className="bg-white border border-[#E5E7EB] rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-all flex flex-col">
-      <div className="relative h-44 w-full bg-[#FFF7F7]">
-        <img
-          src={event.image || FALLBACK_IMG}
-          alt={event.title}
-          onError={(e) => {
-            e.currentTarget.src = FALLBACK_IMG;
-          }}
-          className="w-full h-full object-cover"
-        />
-        <span className={`absolute top-3 left-3 text-xs font-semibold px-2.5 py-1 rounded-full border ${badgeStyle}`}>
-          {status}
-        </span>
-        <span className="absolute top-3 right-3 text-[11px] font-medium bg-white/95 text-[#1F2937] px-2.5 py-1 rounded-full border border-[#E5E7EB]">
-          Sample Demo
-        </span>
-      </div>
+      {!hideImage && (
+        <div className="relative h-44 w-full bg-[#FFF7F7]">
+          <img
+            src={event.image || FALLBACK_IMG}
+            alt={event.title}
+            onError={(e) => {
+              e.currentTarget.src = FALLBACK_IMG;
+            }}
+            className="w-full h-full object-cover"
+          />
+          <span className={`absolute top-3 left-3 text-xs font-semibold px-2.5 py-1 rounded-full border ${badgeStyle}`}>
+            {status}
+          </span>
+          <span className="absolute top-3 right-3 text-[11px] font-medium bg-white/95 text-[#1F2937] px-2.5 py-1 rounded-full border border-[#E5E7EB]">
+            Sample Demo
+          </span>
+        </div>
+      )}
 
       <div className="p-4 flex-1 flex flex-col justify-between">
         <div>
