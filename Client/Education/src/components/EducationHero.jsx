@@ -14,14 +14,12 @@ export default function EducationHero({ institutions = [] }) {
         "Colleges",
         "Engineering Colleges",
         "Polytechnic Colleges",
-        "B.Sc. Colleges",
         "Universities",
       ].includes(i.category) ||
       [
         "Colleges",
         "Engineering Colleges",
         "Polytechnic Colleges",
-        "B.Sc. Colleges",
         "Universities",
       ].includes(i.institutionType)
   ).length;
@@ -45,7 +43,7 @@ export default function EducationHero({ institutions = [] }) {
           <div className="flex flex-wrap items-center gap-3 pt-1 text-xs font-medium text-[#1F2937]">
             <span className="inline-flex items-center gap-1.5 bg-white px-3 py-1.5 rounded-lg border border-[#E5E7EB]">
               <BookOpen className="w-4 h-4 text-[#DC2626]" />
-              17 Learning Categories
+              12 Learning Categories
             </span>
             <span className="inline-flex items-center gap-1.5 bg-white px-3 py-1.5 rounded-lg border border-[#E5E7EB]">
               <GraduationCap className="w-4 h-4 text-[#DC2626]" />

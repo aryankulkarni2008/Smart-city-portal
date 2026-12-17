@@ -86,7 +86,7 @@ export default function EducationHomePage() {
         )}
       </section>
 
-      <EducationCategoryGrid onSelectCategory={(slug) => navigate(`/education/category/${slug}`)} />
+      <EducationCategoryGrid />
 
       <GovernmentPolytechnicFeatured
         onExploreCourses={() => {

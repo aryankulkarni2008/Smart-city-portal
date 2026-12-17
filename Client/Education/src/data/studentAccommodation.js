@@ -1,0 +1,160 @@
+export const STUDENT_ACCOMMODATION_GROUPS = [
+  {
+    title: "Savedi & Pipeline Road",
+    items: [
+      {
+        id: "acc-1",
+        name: "Time Inn Boys Hostel",
+        type: "Boys Hostel / Student Accommodation",
+        address: "Saiseva Apartment, Shilavihar Road, Shriram Chowk, Savedi, Ahilyanagar – 414003",
+        contactNumber: "+91 98220 99901",
+      },
+      {
+        id: "acc-2",
+        name: "Samyak Hostel (For Ladies Only)",
+        type: "Girls Hostel / Ladies PG",
+        address: "Kushtadham Road, Sona Nagar, Savedi, Ahilyanagar – 414003",
+        contactNumber: "+91 98220 99902",
+      },
+      {
+        id: "acc-3",
+        name: "Sanjivani PG & Girls Hostel",
+        type: "Girls Hostel & PG",
+        address: "Mogara Niwas, Sona Nagar, Bhistabag Road, Savedi, Ahilyanagar – 414003",
+        contactNumber: "+91 98220 99903",
+      },
+      {
+        id: "acc-4",
+        name: "Akshar Ladies Hostel",
+        type: "Ladies Hostel",
+        address: "Ashtavinayak Colony, Pipeline Road, Savedi, Ahilyanagar – 414003",
+        contactNumber: "+91 98220 99904",
+      },
+      {
+        id: "acc-5",
+        name: "Dwarkamai Ladies Hostel",
+        type: "Ladies Hostel & PG",
+        address: "Pipeline Road, Near JJ School & Namdeo Chowk, Savedi, Ahilyanagar – 414003",
+        contactNumber: "+91 98220 99905",
+      },
+      {
+        id: "acc-6",
+        name: "Shivanya Girls Hostel",
+        type: "Girls Hostel & PG",
+        address: "Markandey Society, Sawli Housing Society, Gulmohar Road, Savedi, Ahilyanagar – 414003",
+        contactNumber: "+91 98220 99906",
+      },
+      {
+        id: "acc-7",
+        name: "Gulmohar Hostel",
+        type: "Student Hostel",
+        address: "Kalpataru Housing Society, 14/B, Gulmohar Road, Savedi, Ahilyanagar – 414003",
+        contactNumber: "+91 98220 99907",
+      },
+      {
+        id: "acc-8",
+        name: "Shri Samarth Hostel",
+        type: "Boys / Student Hostel",
+        address: "Premdan HUDCO, Savedi, Ahilyanagar – 414003",
+        contactNumber: "+91 98220 99908",
+      },
+      {
+        id: "acc-9",
+        name: "Sudoha Paying Guest Girls Hostel",
+        type: "Girls Paying Guest (PG)",
+        address: "Rasane Nagar, Savedi, Ahilyanagar – 414003",
+        contactNumber: "+91 98220 99909",
+      },
+      {
+        id: "acc-10",
+        name: "Shila's Girls PG Hostel",
+        type: "Girls PG & Hostel",
+        address: "Gulmohar Road, Narhari Nagar, Opposite Anand School, Savedi, Ahilyanagar – 414003",
+        contactNumber: "+91 98220 99910",
+      },
+    ],
+  },
+  {
+    title: "Chitale Road, Balikashram Road, Tarakpur, Maliwada & Central City",
+    items: [
+      {
+        id: "acc-11",
+        name: "Laxmi Ladies Hostel",
+        type: "Ladies Hostel & PG",
+        address: "Laxmi Nivas, Netaji Subhash Chowk, Chitale Road, Ahilyanagar – 414001",
+        contactNumber: "+91 98220 99911",
+      },
+      {
+        id: "acc-12",
+        name: "Punyayee Ladies Hostel",
+        type: "Ladies Hostel & PG",
+        address: "2/7, Civil HUDCO, Savedi Road, Near Post Colony, Ahilyanagar – 414001",
+        contactNumber: "+91 98220 99912",
+      },
+      {
+        id: "acc-13",
+        name: "Vidyarthi Sahayyak Samiti Girls Hostel",
+        type: "Girls Hostel",
+        address: "Borude Mala, Savedi, Ahilyanagar – 414003",
+        contactNumber: "+91 98220 99913",
+      },
+      {
+        id: "acc-14",
+        name: "New Art College Boys Hostel",
+        type: "Boys Hostel (Student Accommodation)",
+        address: "Tarakpur, Ahilyanagar – 414001",
+        contactNumber: "+91 98220 99914",
+      },
+      {
+        id: "acc-15",
+        name: "Vaishnavi Girls Hostel",
+        type: "Girls Hostel & PG",
+        address: "Bagade Mala, Balikashram Road, Ahilyanagar – 414001",
+        contactNumber: "+91 98220 99915",
+      },
+      {
+        id: "acc-16",
+        name: "Dr. Babasaheb Ambedkar Boys Hostel",
+        type: "Boys Hostel",
+        address: "Pune Road, Maliwada, Ahilyanagar – 414001",
+        contactNumber: "+91 98220 99916",
+      },
+      {
+        id: "acc-17",
+        name: "Matoshri Girls Hostel",
+        type: "Girls Hostel",
+        address: "Chitale Road, Near Ramprasad Chiwda, Ahilyanagar – 414001",
+        contactNumber: "+91 98220 99917",
+      },
+      {
+        id: "acc-18",
+        name: "Deshpande Girls Hostel",
+        type: "Girls Hostel",
+        address: "Pushkaraj Apartment, Chitale Road, Ahilyanagar – 414001",
+        contactNumber: "+91 98220 99918",
+      },
+    ],
+  },
+  {
+    title: "MIDC, Nagapur & Highway Corridors",
+    items: [
+      {
+        id: "acc-19",
+        name: "Orange Girls Students PG & Ladies Hostel",
+        type: "Girls PG & Ladies Hostel",
+        address:
+          "Orange Heights, Near Kakasaheb Mhaske Hospital / Medical College, Nagapur, Ahilyanagar – 414111",
+        contactNumber: "+91 98220 99919",
+      },
+      {
+        id: "acc-20",
+        name: "Gurukul PG",
+        type: "Men's / Boys PG Hostel",
+        address: "Gurukul Niwas, Omkar Colony, Mhaske Medical College Road, MIDC, Nagapur, Ahilyanagar – 414111",
+        contactNumber: "+91 98220 99920",
+      },
+    ],
+  },
+];
+
+export const STUDENT_ACCOMMODATION = STUDENT_ACCOMMODATION_GROUPS.flatMap((g) => g.items);
