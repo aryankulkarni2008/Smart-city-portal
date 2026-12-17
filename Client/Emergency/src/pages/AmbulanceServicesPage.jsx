@@ -35,10 +35,6 @@ export default function AmbulanceServicesPage() {
         </button>
       </div>
 
-      <p className="text-xs text-[#6B7280] bg-[#FEF2F2] border border-[#E5E7EB] rounded-xl px-4 py-2.5 mb-6">
-        {UNVERIFIED_NOTICE}
-      </p>
-
       <div className="flex flex-wrap gap-3 mb-6">
         <div className="relative flex-1 min-w-60">
           <Search className="w-4 h-4 text-[#6B7280] absolute left-3 top-1/2 -translate-y-1/2" />
@@ -70,6 +66,10 @@ export default function AmbulanceServicesPage() {
           ))}
         </div>
       )}
+
+      <p className="mt-6 text-xs text-[#6B7280] bg-[#FFF7F7] border border-[#E5E7EB] rounded-xl px-4 py-2.5">
+        {UNVERIFIED_NOTICE}
+      </p>
 
       <RegistrationModal
         mode="ambulance"

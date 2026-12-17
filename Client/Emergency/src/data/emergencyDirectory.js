@@ -1,3 +1,6 @@
+import indianAmbulanceImg from "../assets/indian-ambulance.jpg";
+import bloodBankImg from "../assets/blood-bank.jpg";
+
 export const UNVERIFIED_NOTICE =
   "Directory details below are provided as unverified reference entries until confirmed with official municipal or service authorities.";
 
@@ -16,16 +19,14 @@ export const CATEGORY_POSTERS = [
     title: "Ambulance Services",
     description: "Cardiac, oxygen, ventilator, and patient transfer ambulances in Ahilyanagar.",
     route: "/emergency/ambulances",
-    image:
-      "https://images.unsplash.com/photo-1587745416684-47953f16f02f?auto=format&fit=crop&w=900&q=80",
+    image: indianAmbulanceImg,
   },
   {
     id: "blood-banks",
     title: "Blood Bank Services",
     description: "District blood centres, hospital blood banks, and availability references.",
     route: "/emergency/blood-banks",
-    image:
-      "https://images.unsplash.com/photo-1615461066841-6116e610a0a4?auto=format&fit=crop&w=900&q=80",
+    image: bloodBankImg,
   },
   {
     id: "police-stations",

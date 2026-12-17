@@ -18,10 +18,6 @@ export default function PoliceStationsPage() {
         <p className="text-sm text-[#6B7280]">Ahilyanagar city, rural, camp, and MIDC police stations.</p>
       </div>
 
-      <p className="text-xs text-[#6B7280] bg-[#FEF2F2] border border-[#E5E7EB] rounded-xl px-4 py-2.5 mb-6">
-        {UNVERIFIED_NOTICE}
-      </p>
-
       <div className="relative max-w-md mb-6">
         <Search className="w-4 h-4 text-[#6B7280] absolute left-3 top-1/2 -translate-y-1/2" />
         <input
@@ -42,6 +38,10 @@ export default function PoliceStationsPage() {
           ))}
         </div>
       )}
+
+      <p className="mt-6 text-xs text-[#6B7280] bg-[#FFF7F7] border border-[#E5E7EB] rounded-xl px-4 py-2.5">
+        {UNVERIFIED_NOTICE}
+      </p>
 
       {selected && (
         <div role="dialog" aria-modal="true" className="fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4">
