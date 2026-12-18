@@ -244,8 +244,16 @@ export default function PropertyFooter({ onPostPropertyClick, onSelectLocality }
       </div>
 
       {legalModal && (
-        <div className="fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-4">
-          <div className="bg-white text-[#1F2937] rounded-2xl max-w-md w-full p-6 shadow-2xl border border-[#E5E7EB]">
+        <div
+          className="fixed inset-0 z-50 bg-text-heading/60 backdrop-blur-sm flex items-center justify-center p-4"
+          role="dialog"
+          aria-modal="true"
+          onClick={() => setLegalModal(null)}
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="bg-surface-white text-text-heading rounded-2xl max-w-md w-full p-6 shadow-2xl border border-line"
+          >
             <div className="flex items-center justify-between mb-3">
               <h3 className="text-base font-bold">{legalModal.title}</h3>
               <button

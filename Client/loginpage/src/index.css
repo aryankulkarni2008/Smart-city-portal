@@ -1,5 +1,13 @@
 
 @import "tailwindcss";
+@source "../../Emergency/src";
+@source "../../properties/src";
+@source "../../home_services/src";
+@source "../../Healthcare/src";
+@source "../../Events_1/src";
+@source "../../Education/src";
+@source "../../Hotels/src";
+@source "../../Tourism/src";
 
 /* =========================================
    SMART CITY - AHILYANAGAR COLOR THEME
@@ -17,6 +25,16 @@
   --color-blush: #FEF2F2;
   --color-border: #FEE2E2;
   --color-light-bg: #FFF7F7;
+  --color-brand-primary: #DC2626;
+  --color-brand-dark: #B91C1C;
+  --color-brand-light: #EF4444;
+  --color-surface-white: #FFFFFF;
+  --color-surface-soft: #FEF2F2;
+  --color-surface-pale: #FEE2E2;
+  --color-surface-veryLight: #FFF7F7;
+  --color-text-heading: #1F2937;
+  --color-text-muted: #6B7280;
+  --color-line: #E5E7EB;
 }
 
 /* ROOT VARIABLES */
@@ -179,4 +197,244 @@ textarea::placeholder {
   body {
     overflow-x: hidden;
   }
+}
+
+.app-shell {
+  min-height: 100vh;
+  background: #F8FAFC;
+}
+
+.common-sidebar {
+  position: fixed;
+  inset: 0 auto 0 0;
+  z-index: 80;
+  width: 260px;
+  display: flex;
+  flex-direction: column;
+  background: #FFFFFF;
+  border-right: 1px solid #E5E7EB;
+  box-shadow: 8px 0 24px rgba(31, 41, 55, 0.05);
+}
+
+.sidebar-brand {
+  height: 72px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 16px;
+  border-bottom: 1px solid #FEE2E2;
+}
+
+.sidebar-brand-icon {
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  border-radius: 12px;
+  background: #DC2626;
+  color: #FFFFFF;
+}
+
+.sidebar-brand-icon svg { width: 22px; }
+.sidebar-brand strong,
+.sidebar-brand span { display: block; }
+.sidebar-brand strong { color: #1F2937; font-size: 15px; }
+.sidebar-brand span { color: #6B7280; font-size: 11px; margin-top: 2px; }
+
+.sidebar-nav {
+  flex: 1;
+  padding: 14px 10px;
+  overflow-y: auto;
+}
+
+.sidebar-link,
+.sidebar-action {
+  min-height: 46px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  margin: 3px 0;
+  padding: 10px 12px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: #1F2937;
+  font-size: 14px;
+  font-weight: 650;
+  text-align: left;
+  text-decoration: none;
+}
+
+.sidebar-link svg,
+.sidebar-action svg { width: 19px; height: 19px; color: #6B7280; }
+.sidebar-link:hover,
+.sidebar-action:hover { background: #FEF2F2; color: #B91C1C; }
+.sidebar-link:hover svg,
+.sidebar-action:hover svg { color: #DC2626; }
+.sidebar-link.active { background: #FEF2F2; color: #B91C1C; box-shadow: inset 3px 0 #DC2626; }
+.sidebar-link.active svg { color: #DC2626; }
+
+.sidebar-footer {
+  padding: 10px;
+  border-top: 1px solid #FEE2E2;
+}
+
+.sidebar-footer .logout-action {
+  color: #B91C1C;
+  border-bottom: 1px solid #FEE2E2;
+  border-radius: 10px 10px 0 0;
+  margin-bottom: 0;
+}
+
+.mobile-menu-button,
+.drawer-close,
+.drawer-backdrop { display: none; }
+
+.app-main {
+  min-height: 100vh;
+  margin-left: 260px;
+  width: calc(100% - 260px);
+  overflow-x: hidden;
+}
+
+.account-page {
+  min-height: 100vh;
+  display: grid;
+  place-items: start center;
+  padding: 48px 24px;
+  background: #FFF7F7;
+}
+
+.account-card {
+  width: 100%;
+  max-width: 760px;
+  background: #FFFFFF;
+  border: 1px solid #FEE2E2;
+  border-radius: 18px;
+  box-shadow: 0 18px 40px rgba(31, 41, 55, 0.08);
+  padding: 28px;
+}
+
+.account-heading {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding-bottom: 22px;
+  border-bottom: 1px solid #FEE2E2;
+}
+
+.account-avatar {
+  width: 52px;
+  height: 52px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #FEF2F2;
+  color: #DC2626;
+}
+
+.account-avatar svg { width: 32px; height: 32px; }
+.account-heading h1 { margin: 0; color: #1F2937; font-size: 24px; }
+.account-heading p { margin: 4px 0 0; color: #6B7280; font-size: 13px; }
+
+.account-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 20px 0;
+}
+
+.account-grid div {
+  min-height: 92px;
+  padding: 14px;
+  border: 1px solid #E5E7EB;
+  border-radius: 12px;
+  background: #FFFFFF;
+}
+
+.account-grid dt {
+  color: #6B7280;
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.account-grid dd {
+  margin: 8px 0 0;
+  color: #1F2937;
+  font-size: 14px;
+  font-weight: 650;
+  overflow-wrap: anywhere;
+}
+
+.account-logout {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid #DC2626;
+  border-radius: 10px;
+  background: #DC2626;
+  color: #FFFFFF;
+  padding: 10px 16px;
+  font-weight: 750;
+}
+
+.account-logout:hover { background: #B91C1C; }
+.account-logout svg { width: 18px; height: 18px; }
+
+@media (max-width: 900px) {
+  .common-sidebar {
+    transform: translateX(-100%);
+    transition: transform 0.25s ease;
+  }
+  .common-sidebar.drawer-open { transform: translateX(0); }
+  .drawer-backdrop {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 79;
+    border: 0;
+    background: rgba(31, 41, 55, 0.38);
+  }
+  .drawer-close {
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    margin-left: auto;
+    border: 0;
+    border-radius: 8px;
+    background: #FEF2F2;
+    color: #DC2626;
+  }
+  .drawer-close svg { width: 19px; }
+  .mobile-menu-button {
+    display: grid;
+    place-items: center;
+    position: fixed;
+    z-index: 70;
+    left: 12px;
+    top: 12px;
+    width: 42px;
+    height: 42px;
+    border: 1px solid #FEE2E2;
+    border-radius: 10px;
+    background: #FFFFFF;
+    color: #DC2626;
+    box-shadow: 0 4px 14px rgba(31, 41, 55, 0.12);
+  }
+  .mobile-menu-button svg { width: 22px; }
+  .app-main {
+    margin-left: 0;
+    width: 100%;
+  }
+}
+
+@media (max-width: 640px) {
+  .account-page { padding: 72px 12px 24px; }
+  .account-card { padding: 18px; }
+  .account-grid { grid-template-columns: 1fr; }
 }

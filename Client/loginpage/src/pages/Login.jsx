@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { Mail, Lock } from 'lucide-react';
 import FormInput from '../components/FormInput.jsx';
 import PrimaryButton from '../components/PrimaryButton.jsx';
@@ -9,6 +9,7 @@ import { validateEmail, validateLoginPassword } from '../utils/validators.js';
 import { loginUser } from '../services/authService.js';
 
 export default function Login() {
+  const navigate = useNavigate();
   const [values, setValues] = useState({ email: '', password: '' });
   const [remember, setRemember] = useState(false);
   const [touched, setTouched] = useState({});
@@ -28,6 +29,7 @@ export default function Login() {
     try {
       const res = await loginUser({ ...values, remember });
       setFeedback({ type: 'success', text: res.message });
+      navigate('/emergency', { replace: true });
     } catch (err) {
       setFeedback({ type: 'error', text: err.message || 'Unable to sign in. Please try again.' });
     } finally { setLoading(false); }

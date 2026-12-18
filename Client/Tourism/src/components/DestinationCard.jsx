@@ -1,22 +1,13 @@
 import React, { useState } from "react";
 import { Link } from "react-router-dom";
 import { MapPin, Star, Clock, Navigation, ArrowRight } from "lucide-react";
-import { FALLBACK_IMAGES, getGoogleMapsSearchUrl } from "../data/tourismData";
-
-function getFallbackForCategory(category) {
-  if (category === "Famous Temples") return FALLBACK_IMAGES.temple;
-  if (category === "Gardens & Parks") return FALLBACK_IMAGES.garden;
-  if (category === "Trekking Places") return FALLBACK_IMAGES.trek;
-  if (category === "Photography Locations") return FALLBACK_IMAGES.photo;
-  if (category === "Waterparks, Agro Tourism & Resorts") return FALLBACK_IMAGES.resort;
-  if (category === "Lakes & Dams") return FALLBACK_IMAGES.water;
-  return FALLBACK_IMAGES.fort;
-}
+import { getFallbackForCategory, getGoogleMapsSearchUrl } from "../data/tourismData";
 
 export default function DestinationCard({ destination, compact = false }) {
-  const [imgSrc, setImgSrc] = useState(
-    destination.image || getFallbackForCategory(destination.category)
-  );
+  const [failedSrc, setFailedSrc] = useState(null);
+  const fallbackSrc = getFallbackForCategory(destination.category);
+  const primarySrc = destination.image || fallbackSrc;
+  const imgSrc = failedSrc === primarySrc ? fallbackSrc : primarySrc;
 
   return (
     <article className="group flex flex-col justify-between rounded-xl border border-[#E5E7EB] bg-white shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-[#FCA5A5] hover:shadow-md overflow-hidden">
@@ -25,7 +16,7 @@ export default function DestinationCard({ destination, compact = false }) {
           <img
             src={imgSrc}
             alt={destination.name}
-            onError={() => setImgSrc(getFallbackForCategory(destination.category))}
+            onError={() => setFailedSrc(primarySrc)}
             className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
             loading="lazy"
           />

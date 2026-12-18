@@ -51,15 +51,8 @@ export default function App() {
       <Navbar />
 
       <Routes>
-        {/* Default page: Home Services */}
         <Route
-          path="/"
-          element={<Navigate to="/home-services" replace />}
-        />
-
-        {/* Home Services */}
-        <Route
-          path="/home-services"
+          index
           element={
             <>
               {viewMode === "home" && (
@@ -101,33 +94,31 @@ export default function App() {
           }
         />
 
-        {/* Emergency Module */}
         <Route
-          path="/emergency"
+          path="emergency"
           element={<EmergencyHomePage />}
         />
 
         <Route
-          path="/emergency/ambulances"
+          path="emergency/ambulances"
           element={<AmbulanceServicesPage />}
         />
 
         <Route
-          path="/emergency/blood-banks"
+          path="emergency/blood-banks"
           element={<BloodBankServicesPage />}
         />
 
         <Route
-          path="/emergency/police-stations"
+          path="emergency/police-stations"
           element={<PoliceStationsPage />}
         />
 
         <Route
-          path="/emergency/medical-services"
+          path="emergency/medical-services"
           element={<MedicalServicesPage />}
         />
 
-        {/* Unknown URLs */}
         <Route
           path="*"
           element={<Navigate to="/home-services" replace />}

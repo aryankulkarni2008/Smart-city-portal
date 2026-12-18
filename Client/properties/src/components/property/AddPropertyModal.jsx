@@ -104,10 +104,6 @@ export default function AddPropertyModal({ categoryId, onClose, onAddProperty })
     categoryId === "choose" ? "" : categoryId
   );
 
-  useEffect(() => {
-    setSelectedCategory(categoryId === "choose" ? "" : categoryId);
-  }, [categoryId]);
-
   const activeCatId = selectedCategory || "houses-villas";
   const cfg = CATEGORY_FORM_CONFIG[activeCatId] || CATEGORY_FORM_CONFIG["houses-villas"];
 
@@ -133,8 +129,18 @@ export default function AddPropertyModal({ categoryId, onClose, onAddProperty })
   const [submitted, setSubmitted] = useState(false);
 
   useEffect(() => {
-    setForm((prev) => ({ ...prev, listingType: cfg.listingOptions[0] }));
-  }, [activeCatId]);
+    const handleKey = (e) => {
+      if (e.key === "Escape") onClose();
+    };
+    window.addEventListener("keydown", handleKey);
+    return () => window.removeEventListener("keydown", handleKey);
+  }, [onClose]);
+
+  const handleSelectCategory = (catId) => {
+    const nextCfg = CATEGORY_FORM_CONFIG[catId] || CATEGORY_FORM_CONFIG["houses-villas"];
+    setSelectedCategory(catId);
+    setForm((prev) => ({ ...prev, listingType: nextCfg.listingOptions[0] }));
+  };
 
   const handleFiles = (e) => {
     const files = Array.from(e.target.files || []);
@@ -221,8 +227,16 @@ export default function AddPropertyModal({ categoryId, onClose, onAddProperty })
   };
 
   return (
-    <div className="fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4 overflow-y-auto">
-      <div className="bg-white rounded-2xl max-w-xl w-full border border-[#E5E7EB] shadow-2xl overflow-hidden my-8">
+    <div
+      className="fixed inset-0 z-50 bg-text-heading/60 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto"
+      role="dialog"
+      aria-modal="true"
+      onClick={() => onClose()}
+    >
+      <div
+        onClick={(e) => e.stopPropagation()}
+        className="bg-surface-white rounded-2xl max-w-xl w-full border border-line shadow-2xl overflow-hidden my-8"
+      >
         <div className="flex items-center justify-between px-6 py-4 border-b border-[#E5E7EB] bg-[#FFF7F7]">
           <div className="flex items-center gap-2">
             <Building2 className="w-5 h-5 text-[#DC2626]" />
@@ -250,8 +264,8 @@ export default function AddPropertyModal({ categoryId, onClose, onAddProperty })
                 <button
                   key={cat.id}
                   type="button"
-                  onClick={() => setSelectedCategory(cat.id)}
-                  className="text-left rounded-xl border border-[#E5E7EB] hover:border-[#DC2626] hover:bg-[#FFF7F7] p-3.5 transition"
+                  onClick={() => handleSelectCategory(cat.id)}
+                  className="text-left rounded-xl border border-line hover:border-brand-primary hover:bg-surface-veryLight p-3.5 transition"
                 >
                   <p className="text-sm font-bold text-[#1F2937]">{cat.title}</p>
                   <p className="text-[11px] text-[#6B7280] mt-0.5 line-clamp-2">{cat.description}</p>

@@ -32,6 +32,7 @@ export function PropertyProvider({ children }) {
 
   const [selectedItem, setSelectedItem] = useState(null);
   const [addModalCategory, setAddModalCategory] = useState(null); // string categoryId | "choose" | null
+  const [savedModalOpen, setSavedModalOpen] = useState(false);
 
   useEffect(() => {
     try {
@@ -82,6 +83,8 @@ export function PropertyProvider({ children }) {
     setSelectedItem,
     addModalCategory,
     setAddModalCategory,
+    savedModalOpen,
+    setSavedModalOpen,
   };
 
   return <PropertyContext.Provider value={value}>{children}</PropertyContext.Provider>;

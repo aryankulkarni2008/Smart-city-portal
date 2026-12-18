@@ -1,14 +1,24 @@
 export const AHILYANAGAR_CENTER = [19.0948, 74.748];
 
 export const FALLBACK_IMAGES = {
-  fort: "https://images.unsplash.com/photo-1587474260584-136574528ed5?auto=format&fit=crop&w=1200&q=80",
-  temple: "https://images.unsplash.com/photo-1561361513-2d000a50f0dc?auto=format&fit=crop&w=1200&q=80",
-  garden: "https://images.unsplash.com/photo-1585320806297-9794b3e4eeae?auto=format&fit=crop&w=1200&q=80",
-  trek: "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1200&q=80",
-  photo: "https://images.unsplash.com/photo-1452587925148-ce544e77e70d?auto=format&fit=crop&w=1200&q=80",
-  resort: "https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=1200&q=80",
-  water: "https://images.unsplash.com/photo-1439066615861-d1af74d74000?auto=format&fit=crop&w=1200&q=80",
+  fort: "/tourism-photos/fort-main-gate.jpg",
+  temple: "/tourism-photos/vishal-ganpati-mandir.jpg",
+  garden: "/tourism-photos/garden-ganga-udyan.jpg",
+  trek: "/tourism-photos/kalsubai.jpg",
+  photo: "/tourism-photos/chand-bibi-mahal.jpg",
+  resort: "/tourism-photos/waterpark-anandban.jpg",
+  water: "/tourism-photos/bhandardara-lake.jpg",
 };
+
+export function getFallbackForCategory(category) {
+  if (category === "Famous Temples") return FALLBACK_IMAGES.temple;
+  if (category === "Gardens & Parks") return FALLBACK_IMAGES.garden;
+  if (category === "Trekking Places") return FALLBACK_IMAGES.trek;
+  if (category === "Photography Locations") return FALLBACK_IMAGES.photo;
+  if (category === "Waterparks, Agro Tourism & Resorts") return FALLBACK_IMAGES.resort;
+  if (category === "Lakes & Dams") return FALLBACK_IMAGES.water;
+  return FALLBACK_IMAGES.fort;
+}
 
 export const TOURISM_CATEGORIES = [
   {
@@ -16,63 +26,63 @@ export const TOURISM_CATEGORIES = [
     name: "Historical Places",
     shortDescription:
       "Forts, Nizam Shahi palaces, tombs, mosques, gates, museums and heritage temples.",
-    image: FALLBACK_IMAGES.fort,
+    image: "/tourism-photos/salabat-khan-tomb-2.jpg",
     fallbackImage:
-      "https://images.unsplash.com/photo-1524492412937-b28074a5d7da?auto=format&fit=crop&w=1200&q=80",
+      "/tourism-photos/fort-main-gate.jpg",
   },
   {
     id: "famous-temples",
     name: "Famous Temples",
     shortDescription:
       "Sacred shrines and spiritual landmarks across Ahilyanagar city and district.",
-    image: FALLBACK_IMAGES.temple,
+    image: "/tourism-photos/vishal-ganpati-mandir.jpg",
     fallbackImage:
-      "https://images.unsplash.com/photo-1609947017136-9daf32a5eb16?auto=format&fit=crop&w=1200&q=80",
+      "/tourism-photos/shani-navagraha.jpg",
   },
   {
     id: "gardens-parks",
     name: "Gardens & Parks",
     shortDescription:
       "Urban parks, riverside gardens, temple gardens and agro-recreation spaces.",
-    image: FALLBACK_IMAGES.garden,
+    image: "/tourism-photos/garden-ganga-udyan.jpg",
     fallbackImage:
-      "https://images.unsplash.com/photo-1519331379826-f10be5486c6f?auto=format&fit=crop&w=1200&q=80",
+      "/tourism-photos/garden-siddhi-baag.jpg",
   },
   {
     id: "trekking-places",
     name: "Trekking Places",
     shortDescription:
       "Sahyadri summits, valleys, forts and seasonal waterfalls across the district.",
-    image: FALLBACK_IMAGES.trek,
+    image: "/tourism-photos/kalsubai.jpg",
     fallbackImage:
-      "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1200&q=80",
+      "/tourism-photos/harishchandragad.jpg",
   },
   {
     id: "photography-locations",
     name: "Photography Locations",
     shortDescription:
       "Scenic viewpoints, heritage sites, lakes, falls and local photography studios.",
-    image: FALLBACK_IMAGES.photo,
+    image: "/tourism-photos/chand-bibi-mahal.jpg",
     fallbackImage:
-      "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1200&q=80",
+      "/tourism-photos/bhandardara-lake.jpg",
   },
   {
     id: "waterparks-agro-tourism-resorts",
     name: "Waterparks, Agro Tourism & Resorts",
     shortDescription:
       "Water parks, Hurda gatherings, agro-tourism farms and family resorts.",
-    image: FALLBACK_IMAGES.resort,
+    image: "/tourism-photos/waterpark-anandban.jpg",
     fallbackImage:
-      "https://images.unsplash.com/photo-1540541338287-41700207dee6?auto=format&fit=crop&w=1200&q=80",
+      "/tourism-photos/agro-hurda-mh16.jpg",
   },
   {
     id: "lakes-dams",
     name: "Lakes & Dams",
     shortDescription:
       "Reservoirs, lakes and dams across Akole, Rahuri, Parner and Ahilyanagar.",
-    image: FALLBACK_IMAGES.water,
+    image: "/tourism-photos/wilson-dam.jpg",
     fallbackImage:
-      "https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=1200&q=80",
+      "/tourism-photos/bhandardara-lake.jpg",
   },
 ];
 
@@ -99,9 +109,9 @@ export const DESTINATIONS = [
       "Some areas may have restricted access because of military use.",
       "Photography restrictions must be respected.",
     ],
-    image: FALLBACK_IMAGES.fort,
+    image: "/tourism-photos/fort-main-gate.jpg",
     featured: true,
-    coordinates: { lat: 19.0948, lng: 74.748 },
+    coordinates: { lat: 19.0948, lng: 74.7555 },
     googleMapsQuery: "Ahilyanagar Fort Bhuikot Fort",
   },
   {
@@ -122,9 +132,9 @@ export const DESTINATIONS = [
     activities: ["Viewing historical armoured vehicles and tanks"],
     safetyAndTravelNotes: ["Follow museum visitor guidelines and exhibit boundaries."],
     image:
-      "https://images.unsplash.com/photo-1524492412937-b28074a5d7da?auto=format&fit=crop&w=1200&q=80",
+      "/tourism-photos/cavalry-tank-museum.jpg",
     featured: false,
-    coordinates: { lat: 19.096, lng: 74.752 },
+    coordinates: { lat: 19.0719, lng: 74.7492 },
     googleMapsQuery: "Cavalry Tank Museum Ahilyanagar",
   },
   {
@@ -146,7 +156,7 @@ export const DESTINATIONS = [
     safetyAndTravelNotes: [
       "Stay away from steep cliff edges and avoid solo night treks.",
     ],
-    image: FALLBACK_IMAGES.trek,
+    image: "/tourism-photos/harishchandragad-view.jpg",
     featured: false,
     coordinates: { lat: 19.3879, lng: 73.7768 },
     googleMapsQuery: "Harishchandragad Fort Maharashtra",
@@ -167,9 +177,9 @@ export const DESTINATIONS = [
     activities: ["Fort trail walk", "Mountain views"],
     safetyAndTravelNotes: ["Wear sturdy footwear and carry sufficient water."],
     image:
-      "https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=1200&q=80",
+      "/tourism-photos/ratangad-from-ratanwadi.jpg",
     featured: false,
-    coordinates: null,
+    coordinates: { lat: 19.5, lng: 73.69 },
     googleMapsQuery: "Ratangad Fort Ratanwadi Maharashtra",
   },
   {
@@ -190,9 +200,9 @@ export const DESTINATIONS = [
     entryFee: "Check on site",
     activities: ["Architectural viewing", "Hilltop vistas"],
     safetyAndTravelNotes: ["Watch your step on stone stairs and uneven ground."],
-    image: FALLBACK_IMAGES.fort,
+    image: "/tourism-photos/salabat-khan-tomb-2.jpg",
     featured: true,
-    coordinates: null,
+    coordinates: { lat: 19.0934, lng: 74.8401 },
     googleMapsQuery: "Chand Bibi Mahal Salabat Khan Tomb Ahilyanagar",
   },
   {
@@ -212,9 +222,9 @@ export const DESTINATIONS = [
     entryFee: "Not specified",
     activities: ["Heritage garden walk", "Architectural observation"],
     safetyAndTravelNotes: ["Respect monument structures and garden premises."],
-    image: FALLBACK_IMAGES.garden,
+    image: "/tourism-photos/faria-bagh-palace.jpg",
     featured: false,
-    coordinates: null,
+    coordinates: { lat: 19.0683, lng: 74.7521 },
     googleMapsQuery: "Farah Bagh Ahilyanagar",
   },
   {
@@ -235,9 +245,9 @@ export const DESTINATIONS = [
     activities: ["Historical site visit"],
     safetyAndTravelNotes: ["Keep safe distance from the riverbank."],
     image:
-      "https://images.unsplash.com/photo-1524492412937-b28074a5d7da?auto=format&fit=crop&w=1200&q=80",
+      "/tourism-photos/bagh-rauza.jpg",
     featured: false,
-    coordinates: null,
+    coordinates: { lat: 19.101, lng: 74.7279 },
     googleMapsQuery: "Bagh Rauza Sina River Ahilyanagar",
   },
   {
@@ -255,9 +265,9 @@ export const DESTINATIONS = [
     entryFee: "Not specified",
     activities: ["Heritage architecture visit"],
     safetyAndTravelNotes: ["Dress modestly and maintain quiet conduct."],
-    image: FALLBACK_IMAGES.fort,
+    image: "/tourism-photos/damdi-masjid.jpg",
     featured: false,
-    coordinates: null,
+    coordinates: { lat: 19.1037, lng: 74.7603 },
     googleMapsQuery: "Damdi Masjid Ahilyanagar",
   },
   {
@@ -276,9 +286,9 @@ export const DESTINATIONS = [
     activities: ["Street and heritage landmark viewing"],
     safetyAndTravelNotes: ["Be mindful of surrounding city traffic."],
     image:
-      "https://images.unsplash.com/photo-1524492412937-b28074a5d7da?auto=format&fit=crop&w=1200&q=80",
+      "/tourism-photos/fort-inside-gate.jpg",
     featured: false,
-    coordinates: null,
+    coordinates: { lat: 19.0969, lng: 74.7319 },
     googleMapsQuery: "Delhi Gate Ahilyanagar",
   },
   {
@@ -299,7 +309,7 @@ export const DESTINATIONS = [
     entryFee: "Check museum counter",
     activities: ["Viewing manuscripts, coins, weapons and sculptures"],
     safetyAndTravelNotes: ["Follow museum handling and photography rules."],
-    image: FALLBACK_IMAGES.fort,
+    image: "/tourism-photos/farah-bagh-view.jpg",
     featured: false,
     coordinates: null,
     googleMapsQuery: "Historical Museum Research Centre Ahilyanagar",
@@ -324,9 +334,9 @@ export const DESTINATIONS = [
     safetyAndTravelNotes: [
       "Follow temple etiquette and check monsoon path conditions.",
     ],
-    image: FALLBACK_IMAGES.temple,
+    image: "/tourism-photos/amruteshwar-ratanwadi.jpg",
     featured: false,
-    coordinates: null,
+    coordinates: { lat: 19.5177, lng: 73.723 },
     googleMapsQuery: "Amruteshwar Temple Ratanwadi Maharashtra",
   },
   {
@@ -346,7 +356,7 @@ export const DESTINATIONS = [
     activities: ["Temple visit"],
     safetyAndTravelNotes: ["Observe temple customs and local timings."],
     image:
-      "https://images.unsplash.com/photo-1609947017136-9daf32a5eb16?auto=format&fit=crop&w=1200&q=80",
+      "/tourism-photos/amruteshwar-details.jpg",
     featured: false,
     coordinates: null,
     googleMapsQuery: "Parner Shiva Temples Maharashtra",
@@ -370,7 +380,7 @@ export const DESTINATIONS = [
     safetyAndTravelNotes: [
       "Expect larger crowds during festivals and follow queue guidance.",
     ],
-    image: FALLBACK_IMAGES.temple,
+    image: "/tourism-photos/vishal-ganpati-mandir.jpg",
     featured: true,
     coordinates: { lat: 19.0952, lng: 74.7385 },
     googleMapsQuery: "Shri Vishal Ganpati Mandir Ahilyanagar",
@@ -396,7 +406,7 @@ export const DESTINATIONS = [
       "Observe quiet hours during midday closure between 11:30 AM and 3:00 PM.",
     ],
     image:
-      "https://images.unsplash.com/photo-1609947017136-9daf32a5eb16?auto=format&fit=crop&w=1200&q=80",
+      "/tourism-photos/datta-devasthan-marble.jpg",
     featured: true,
     coordinates: null,
     googleMapsQuery: "Shri Datta Devasthan Trust Vedantnagar Ahilyanagar",
@@ -417,7 +427,7 @@ export const DESTINATIONS = [
     entryFee: "Free darshan",
     activities: ["Morning and evening darshan"],
     safetyAndTravelNotes: ["Follow temple premises and crowd rules."],
-    image: FALLBACK_IMAGES.temple,
+    image: "/tourism-photos/mahadev-stone-temple.jpg",
     featured: false,
     coordinates: null,
     googleMapsQuery: "Shukleshwar Mahadev Temple Ahilyanagar",
@@ -438,7 +448,7 @@ export const DESTINATIONS = [
     activities: ["Darshan and prayer"],
     safetyAndTravelNotes: ["Maintain peaceful temple decorum."],
     image:
-      "https://images.unsplash.com/photo-1609947017136-9daf32a5eb16?auto=format&fit=crop&w=1200&q=80",
+      "/tourism-photos/shani-navagraha.jpg",
     featured: false,
     coordinates: null,
     googleMapsQuery: "Siddheshwar Temple Ahilyanagar",
@@ -460,7 +470,7 @@ export const DESTINATIONS = [
     entryFee: "Free darshan",
     activities: ["Darshan", "Aarti and devotional sessions"],
     safetyAndTravelNotes: ["Follow temple dress and conduct guidelines."],
-    image: FALLBACK_IMAGES.temple,
+    image: "/tourism-photos/iskcon-temple-india.jpg",
     featured: false,
     coordinates: null,
     googleMapsQuery: "ISKCON Ahilyanagar",
@@ -482,7 +492,7 @@ export const DESTINATIONS = [
     activities: ["Darshan"],
     safetyAndTravelNotes: ["Follow temple queue instructions during peak hours."],
     image:
-      "https://images.unsplash.com/photo-1609947017136-9daf32a5eb16?auto=format&fit=crop&w=1200&q=80",
+      "/tourism-photos/devi-temple-maharashtra.jpg",
     featured: false,
     coordinates: null,
     googleMapsQuery: "Tulja Bhavani Mandir Burhanagar Ahilyanagar",
@@ -506,9 +516,9 @@ export const DESTINATIONS = [
     entryFee: "Free darshan",
     activities: ["Darshan", "Pilgrimage visit"],
     safetyAndTravelNotes: ["Plan ahead for heavy weekend and festival crowds."],
-    image: FALLBACK_IMAGES.temple,
+    image: "/tourism-photos/shani-shingnapur.jpg",
     featured: false,
-    coordinates: { lat: 19.4855, lng: 74.8087 },
+    coordinates: { lat: 19.4, lng: 74.8167 },
     googleMapsQuery: "Shani Shingnapur Temple Maharashtra",
   },
   {
@@ -529,9 +539,9 @@ export const DESTINATIONS = [
     activities: ["Darshan", "Heritage temple visit"],
     safetyAndTravelNotes: ["Check road and weather conditions during heavy monsoon rain."],
     image:
-      "https://images.unsplash.com/photo-1609947017136-9daf32a5eb16?auto=format&fit=crop&w=1200&q=80",
+      "/tourism-photos/amruteshwar-ratanwadi.jpg",
     featured: false,
-    coordinates: null,
+    coordinates: { lat: 19.5177, lng: 73.723 },
     googleMapsQuery: "Amruteshwar Temple Ratanwadi",
   },
   {
@@ -551,9 +561,9 @@ export const DESTINATIONS = [
     entryFee: "Free darshan",
     activities: ["Darshan"],
     safetyAndTravelNotes: ["Follow temple safety guidelines during busy days."],
-    image: FALLBACK_IMAGES.temple,
+    image: "/tourism-photos/mohata-devi-temple.jpg",
     featured: false,
-    coordinates: null,
+    coordinates: { lat: 19.1242, lng: 75.2239 },
     googleMapsQuery: "Mohata Devi Temple Pathardi Maharashtra",
   },
   {
@@ -574,7 +584,7 @@ export const DESTINATIONS = [
     activities: ["Darshan and temple visit"],
     safetyAndTravelNotes: ["Respect local temple customs and timings."],
     image:
-      "https://images.unsplash.com/photo-1609947017136-9daf32a5eb16?auto=format&fit=crop&w=1200&q=80",
+      "/tourism-photos/amruteshwar-details.jpg",
     featured: false,
     coordinates: null,
     googleMapsQuery: "Vriddheshwar Temple Ghatshiras Maharashtra",
@@ -598,9 +608,9 @@ export const DESTINATIONS = [
     entryFee: "Approx. ₹10 for adults and ₹5 for children",
     activities: ["Walking", "Relaxation in 7.9-acre green grounds"],
     safetyAndTravelNotes: ["Keep park grounds clean and follow garden rules."],
-    image: FALLBACK_IMAGES.garden,
+    image: "/tourism-photos/garden-ganga-udyan.jpg",
     featured: false,
-    coordinates: null,
+    coordinates: { lat: 19.117, lng: 74.733 },
     googleMapsQuery: "Ganga Udyan Ahilyanagar",
   },
   {
@@ -619,9 +629,9 @@ export const DESTINATIONS = [
     activities: ["Leisure stroll"],
     safetyAndTravelNotes: ["Follow garden guidelines."],
     image:
-      "https://images.unsplash.com/photo-1519331379826-f10be5486c6f?auto=format&fit=crop&w=1200&q=80",
+      "/tourism-photos/garden-siddhi-baag.jpg",
     featured: false,
-    coordinates: null,
+    coordinates: { lat: 19.095, lng: 74.743 },
     googleMapsQuery: "Siddhi Baag Ahilyanagar",
   },
   {
@@ -640,7 +650,7 @@ export const DESTINATIONS = [
     entryFee: "Not specified",
     activities: ["Family garden visit"],
     safetyAndTravelNotes: ["Observe garden closing time at 8:00 PM."],
-    image: FALLBACK_IMAGES.garden,
+    image: "/tourism-photos/garden-existing-1.jpg",
     featured: false,
     coordinates: null,
     googleMapsQuery: "Shambho Garden Ahilyanagar",
@@ -661,7 +671,7 @@ export const DESTINATIONS = [
     activities: ["Leisure walk"],
     safetyAndTravelNotes: ["Follow garden rules."],
     image:
-      "https://images.unsplash.com/photo-1519331379826-f10be5486c6f?auto=format&fit=crop&w=1200&q=80",
+      "/tourism-photos/garden-shilpa.jpg",
     featured: false,
     coordinates: null,
     googleMapsQuery: "Shilpa Garden Ahilyanagar",
@@ -682,7 +692,7 @@ export const DESTINATIONS = [
     entryFee: "Not specified",
     activities: ["Morning walk", "Evening relaxation"],
     safetyAndTravelNotes: ["Follow garden timings and cleanliness rules."],
-    image: FALLBACK_IMAGES.garden,
+    image: "/tourism-photos/garden-existing-2.jpg",
     featured: false,
     coordinates: null,
     googleMapsQuery: "MahaLaxmi Garden Ahilyanagar",
@@ -707,9 +717,9 @@ export const DESTINATIONS = [
       "Wear safety gear for boating and adventure activities.",
     ],
     image:
-      "https://images.unsplash.com/photo-1519331379826-f10be5486c6f?auto=format&fit=crop&w=1200&q=80",
+      "/tourism-photos/saiban-nakshatra-van.jpg",
     featured: false,
-    coordinates: null,
+    coordinates: { lat: 19.145, lng: 74.69 },
     googleMapsQuery: "Saiban Krushi Paryatan Kendra Nimblak",
   },
   {
@@ -729,9 +739,9 @@ export const DESTINATIONS = [
     entryFee: "Not specified",
     activities: ["Garden walk", "Heritage sightseeing"],
     safetyAndTravelNotes: ["Respect garden and monument surroundings."],
-    image: FALLBACK_IMAGES.garden,
+    image: "/tourism-photos/farah-bagh.jpg",
     featured: false,
-    coordinates: null,
+    coordinates: { lat: 19.0683, lng: 74.7521 },
     googleMapsQuery: "Farah Bagh Ahilyanagar",
   },
   {
@@ -751,9 +761,9 @@ export const DESTINATIONS = [
     activities: ["Quiet garden walk"],
     safetyAndTravelNotes: ["Maintain peaceful surroundings."],
     image:
-      "https://images.unsplash.com/photo-1519331379826-f10be5486c6f?auto=format&fit=crop&w=1200&q=80",
+      "/tourism-photos/meherabad.jpg",
     featured: false,
-    coordinates: null,
+    coordinates: { lat: 19.528, lng: 74.925 },
     googleMapsQuery: "Dnyaneshwar Mandir Garden Newasa",
   },
 
@@ -781,7 +791,7 @@ export const DESTINATIONS = [
       "Recommended season: October to March.",
       "Carry water, sturdy shoes and a flashlight; avoid hazardous weather.",
     ],
-    image: FALLBACK_IMAGES.trek,
+    image: "/tourism-photos/kalsubai.jpg",
     featured: false,
     coordinates: { lat: 19.6012, lng: 73.7091 },
     googleMapsQuery: "Kalsubai Peak Bari Maharashtra",
@@ -808,7 +818,7 @@ export const DESTINATIONS = [
       "Check weather and trail conditions before starting.",
     ],
     image:
-      "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1200&q=80",
+      "/tourism-photos/harishchandragad.jpg",
     featured: false,
     coordinates: { lat: 19.3879, lng: 73.7768 },
     googleMapsQuery: "Harishchandragad Konkan Kada Maharashtra",
@@ -835,9 +845,9 @@ export const DESTINATIONS = [
       "Recommended season: September to May.",
       "Observe water-level and trekking safety precautions inside narrow gorge sections.",
     ],
-    image: FALLBACK_IMAGES.trek,
+    image: "/tourism-photos/sandhan-valley.jpg",
     featured: false,
-    coordinates: null,
+    coordinates: { lat: 19.5188, lng: 73.6866 },
     googleMapsQuery: "Sandhan Valley Samrad Maharashtra",
   },
   {
@@ -860,9 +870,9 @@ export const DESTINATIONS = [
       "Watch footing on rocky ascents and carry sufficient drinking water.",
     ],
     image:
-      "https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=1200&q=80",
+      "/tourism-photos/ratangad-nedhe.jpg",
     featured: false,
-    coordinates: null,
+    coordinates: { lat: 19.5, lng: 73.69 },
     googleMapsQuery: "Ratangad Fort Maharashtra",
   },
   {
@@ -884,9 +894,9 @@ export const DESTINATIONS = [
     safetyAndTravelNotes: [
       "Requires technical climbing/rappelling preparation and experienced guidance.",
     ],
-    image: FALLBACK_IMAGES.trek,
+    image: "/tourism-photos/kalbhairav-pinnacle.jpg",
     featured: false,
-    coordinates: null,
+    coordinates: { lat: 19.5827, lng: 73.6612 },
     googleMapsQuery: "Alang Fort Maharashtra",
   },
   {
@@ -908,7 +918,7 @@ export const DESTINATIONS = [
       "Avoid slippery rocks, strong currents and deep water pools.",
     ],
     image:
-      "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1200&q=80",
+      "/tourism-photos/waterfall-sahyadri.jpg",
     featured: false,
     coordinates: null,
     googleMapsQuery: "Gavali Wada Waterfall Vilad Maharashtra",
@@ -935,9 +945,9 @@ export const DESTINATIONS = [
     safetyAndTravelNotes: [
       "Photography restrictions and military-use access rules must be respected.",
     ],
-    image: FALLBACK_IMAGES.fort,
+    image: "/tourism-photos/fort-inside-gate.jpg",
     featured: false,
-    coordinates: { lat: 19.0948, lng: 74.748 },
+    coordinates: { lat: 19.0948, lng: 74.7555 },
     googleMapsQuery: "Ahilyanagar Fort",
   },
   {
@@ -959,9 +969,9 @@ export const DESTINATIONS = [
     activities: ["Architectural and hilltop photography"],
     safetyAndTravelNotes: ["Watch footing on stone steps and slopes."],
     image:
-      "https://images.unsplash.com/photo-1524492412937-b28074a5d7da?auto=format&fit=crop&w=1200&q=80",
+      "/tourism-photos/chand-bibi-mahal.jpg",
     featured: false,
-    coordinates: null,
+    coordinates: { lat: 19.0934, lng: 74.8401 },
     googleMapsQuery: "Salabat Khan Tomb Ahilyanagar",
   },
   {
@@ -982,9 +992,9 @@ export const DESTINATIONS = [
     entryFee: "Not specified",
     activities: ["Garden and architecture photography"],
     safetyAndTravelNotes: ["Follow monument and garden rules."],
-    image: FALLBACK_IMAGES.garden,
+    image: "/tourism-photos/farah-bagh.jpg",
     featured: false,
-    coordinates: null,
+    coordinates: { lat: 19.0683, lng: 74.7521 },
     googleMapsQuery: "Farah Bagh Ahilyanagar",
   },
   {
@@ -1006,9 +1016,9 @@ export const DESTINATIONS = [
     activities: ["Museum exhibit photography where permitted"],
     safetyAndTravelNotes: ["Follow museum visitor and camera regulations."],
     image:
-      "https://images.unsplash.com/photo-1524492412937-b28074a5d7da?auto=format&fit=crop&w=1200&q=80",
+      "/tourism-photos/cavalry-rolls-royce.jpg",
     featured: false,
-    coordinates: { lat: 19.096, lng: 74.752 },
+    coordinates: { lat: 19.0719, lng: 74.7492 },
     googleMapsQuery: "Cavalry Tank Museum Ahilyanagar",
   },
   {
@@ -1027,9 +1037,9 @@ export const DESTINATIONS = [
     entryFee: "Not specified",
     activities: ["Calm landscape photography"],
     safetyAndTravelNotes: ["Maintain quiet respect for visitors."],
-    image: FALLBACK_IMAGES.photo,
+    image: "/tourism-photos/meherabad-tower.jpg",
     featured: false,
-    coordinates: null,
+    coordinates: { lat: 19.0295, lng: 74.719 },
     googleMapsQuery: "Meherabad Ahilyanagar Maharashtra",
   },
   {
@@ -1050,7 +1060,7 @@ export const DESTINATIONS = [
     entryFee: "Free darshan",
     activities: ["Pilgrimage visit and photography where allowed"],
     safetyAndTravelNotes: ["Follow temple premises photography rules."],
-    image: FALLBACK_IMAGES.temple,
+    image: "/tourism-photos/shirdi-samadhi.jpg",
     featured: false,
     coordinates: { lat: 19.7645, lng: 74.4766 },
     googleMapsQuery: "Shirdi Sai Baba Temple Maharashtra",
@@ -1072,7 +1082,7 @@ export const DESTINATIONS = [
     entryFee: "Not specified",
     activities: ["Lakeside and landscape photography"],
     safetyAndTravelNotes: ["Stay away from deep water edges."],
-    image: FALLBACK_IMAGES.water,
+    image: "/tourism-photos/bhandardara-lake.jpg",
     featured: false,
     coordinates: { lat: 19.5458, lng: 73.7606 },
     googleMapsQuery: "Bhandardara Lake Maharashtra",
@@ -1094,9 +1104,9 @@ export const DESTINATIONS = [
     activities: ["Waterfall photography"],
     safetyAndTravelNotes: ["Keep safe distance from cliff edges and wet rocks."],
     image:
-      "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1200&q=80",
+      "/tourism-photos/randha-falls.jpg",
     featured: false,
-    coordinates: null,
+    coordinates: { lat: 19.5412, lng: 73.8049 },
     googleMapsQuery: "Randha Falls Maharashtra",
   },
   {
@@ -1117,7 +1127,7 @@ export const DESTINATIONS = [
     entryFee: "None reported",
     activities: ["Mountain and heritage photography"],
     safetyAndTravelNotes: ["Avoid leaning over steep cliffs."],
-    image: FALLBACK_IMAGES.trek,
+    image: "/tourism-photos/harishchandragad-top.jpg",
     featured: false,
     coordinates: { lat: 19.3879, lng: 73.7768 },
     googleMapsQuery: "Harishchandragad Maharashtra",
@@ -1138,9 +1148,9 @@ export const DESTINATIONS = [
     entryFee: "Check local rules",
     activities: ["Valley photography"],
     safetyAndTravelNotes: ["Follow water-level and trekking safety precautions."],
-    image: FALLBACK_IMAGES.photo,
+    image: "/tourism-photos/sandhan-valley.jpg",
     featured: false,
-    coordinates: null,
+    coordinates: { lat: 19.5188, lng: 73.6866 },
     googleMapsQuery: "Sandhan Valley Maharashtra",
   },
   {
@@ -1162,7 +1172,7 @@ export const DESTINATIONS = [
     activities: ["Location photography", "Group shoots"],
     safetyAndTravelNotes: ["Confirm shoot permissions and timings in advance."],
     image:
-      "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1200&q=80",
+      "/tourism-photos/faria-bagh-palace.jpg",
     featured: false,
     coordinates: null,
     googleMapsQuery: "Samarth Agro Tourism Sandve Nagar Jamkhed Road",
@@ -1187,7 +1197,7 @@ export const DESTINATIONS = [
     entryFee: "Service rates on inquiry",
     activities: ["Portrait, event and commercial photography services"],
     safetyAndTravelNotes: ["Book directly with the studio for availability and packages."],
-    image: FALLBACK_IMAGES.photo,
+    image: "/tourism-photos/kalsubai-peak.jpg",
     featured: false,
     coordinates: null,
     googleMapsQuery: "Hemant Sharma Photography Ahilyanagar",
@@ -1211,7 +1221,7 @@ export const DESTINATIONS = [
     activities: ["Event, portrait and studio photography services"],
     safetyAndTravelNotes: ["Confirm booking slots in advance."],
     image:
-      "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1200&q=80",
+      "/tourism-photos/ratangad-entrance.jpg",
     featured: false,
     coordinates: null,
     googleMapsQuery: "Classic Capture Photography Ahilyanagar",
@@ -1232,7 +1242,7 @@ export const DESTINATIONS = [
     entryFee: "Service rates on inquiry",
     activities: ["Studio and event photography services"],
     safetyAndTravelNotes: ["Contact studio directly for hours and bookings."],
-    image: FALLBACK_IMAGES.photo,
+    image: "/tourism-photos/farah-bagh-view.jpg",
     featured: false,
     coordinates: null,
     googleMapsQuery: "PiXL The Photography Studio Ahilyanagar",
@@ -1255,7 +1265,7 @@ export const DESTINATIONS = [
     activities: ["Photography studio services"],
     safetyAndTravelNotes: ["Confirm appointments ahead of time."],
     image:
-      "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1200&q=80",
+      "/tourism-photos/harishchandragad-view.jpg",
     featured: false,
     coordinates: null,
     googleMapsQuery: "Elements Studio Ahilyanagar",
@@ -1287,9 +1297,9 @@ export const DESTINATIONS = [
       "Hurda experiences",
     ],
     safetyAndTravelNotes: ["Follow pool, ride and adventure safety rules."],
-    image: FALLBACK_IMAGES.resort,
+    image: "/tourism-photos/waterpark-anandban.jpg",
     featured: false,
-    coordinates: null,
+    coordinates: { lat: 19.0653, lng: 74.7975 },
     googleMapsQuery: "AnandBan Waterpark Nimbodi Jamkhed Road",
   },
   {
@@ -1310,9 +1320,9 @@ export const DESTINATIONS = [
     activities: ["Water park recreation"],
     safetyAndTravelNotes: ["Follow lifeguards and pool safety instructions."],
     image:
-      "https://images.unsplash.com/photo-1540541338287-41700207dee6?auto=format&fit=crop&w=1200&q=80",
+      "/tourism-photos/waterpark-rainbow.jpg",
     featured: false,
-    coordinates: null,
+    coordinates: { lat: 19.135, lng: 74.745 },
     googleMapsQuery: "Rainbow Water World Kalyan Road Nepti Ahilyanagar",
   },
   {
@@ -1332,9 +1342,9 @@ export const DESTINATIONS = [
     entryFee: "Check park and stay rates",
     activities: ["Water park and resort stay"],
     safetyAndTravelNotes: ["Follow water and property safety rules."],
-    image: FALLBACK_IMAGES.resort,
+    image: "/tourism-photos/resort-existing-1.jpg",
     featured: false,
-    coordinates: null,
+    coordinates: { lat: 19.1725, lng: 75.1741 },
     googleMapsQuery: "S&S Water Park Resort Kherda Phata Pathardi",
   },
   {
@@ -1355,7 +1365,7 @@ export const DESTINATIONS = [
     activities: ["Hurda party", "Resort leisure"],
     safetyAndTravelNotes: ["Confirm seasonal availability in advance."],
     image:
-      "https://images.unsplash.com/photo-1540541338287-41700207dee6?auto=format&fit=crop&w=1200&q=80",
+      "/tourism-photos/agro-hurda-mh16.jpg",
     featured: false,
     coordinates: null,
     googleMapsQuery: "MH16 Hurda Party Resort Nimbodi Gaon",
@@ -1377,7 +1387,7 @@ export const DESTINATIONS = [
     entryFee: "Check agro-tourism charges",
     activities: ["Agro-tourism farm visit", "Rural leisure"],
     safetyAndTravelNotes: ["Follow farm and group guidelines."],
-    image: FALLBACK_IMAGES.resort,
+    image: "/tourism-photos/ratangad-from-ratanwadi.jpg",
     featured: false,
     coordinates: null,
     googleMapsQuery: "Samarth Agro Tourism Sandve Mandave",
@@ -1409,9 +1419,9 @@ export const DESTINATIONS = [
       "Follow safety instructions for water and horse-riding activities.",
     ],
     image:
-      "https://images.unsplash.com/photo-1540541338287-41700207dee6?auto=format&fit=crop&w=1200&q=80",
+      "/tourism-photos/arthur-lake-02.jpg",
     featured: false,
-    coordinates: null,
+    coordinates: { lat: 19.6195, lng: 74.6603 },
     googleMapsQuery: "Laxmi Agri Tourism Holiday Homes Shrirampur",
   },
   {
@@ -1431,9 +1441,9 @@ export const DESTINATIONS = [
     entryFee: "Check resort rates",
     activities: ["Resort dining and leisure"],
     safetyAndTravelNotes: ["Verify room or day-visit availability beforehand."],
-    image: FALLBACK_IMAGES.resort,
+    image: "/tourism-photos/garden-existing-1.jpg",
     featured: false,
-    coordinates: null,
+    coordinates: { lat: 19.167, lng: 74.7204 },
     googleMapsQuery: "Vanrai Village Resort Wadgaon Gupta Ahilyanagar",
   },
   {
@@ -1455,9 +1465,9 @@ export const DESTINATIONS = [
     activities: ["Family recreation and entertainment"],
     safetyAndTravelNotes: ["Follow attraction guidelines and age/height rules."],
     image:
-      "https://images.unsplash.com/photo-1540541338287-41700207dee6?auto=format&fit=crop&w=1200&q=80",
+      "/tourism-photos/garden-shilpa.jpg",
     featured: false,
-    coordinates: null,
+    coordinates: { lat: 19.1242, lng: 74.7399 },
     googleMapsQuery: "FUNKI LAND Manmad Road Savedi Ahilyanagar",
   },
 
@@ -1480,7 +1490,7 @@ export const DESTINATIONS = [
     safetyAndTravelNotes: [
       "Follow dam safety barriers and avoid entering restricted water zones.",
     ],
-    image: FALLBACK_IMAGES.water,
+    image: "/tourism-photos/wilson-dam.jpg",
     featured: false,
     coordinates: { lat: 19.5458, lng: 73.7606 },
     googleMapsQuery: "Bhandardara Lake Wilson Dam Akole Maharashtra",
@@ -1505,9 +1515,9 @@ export const DESTINATIONS = [
       "Observe restricted dam zones and water safety warnings.",
     ],
     image:
-      "https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=1200&q=80",
+      "/tourism-photos/bhandardara-dam.jpg",
     featured: false,
-    coordinates: null,
+    coordinates: { lat: 19.3293, lng: 74.5296 },
     googleMapsQuery: "Mula Dam Dnyaneshwar Sagar Rahuri Maharashtra",
   },
   {
@@ -1526,9 +1536,9 @@ export const DESTINATIONS = [
     entryFee: "Check local rules",
     activities: ["Scenic dam area visit"],
     safetyAndTravelNotes: ["Follow local safety and restricted area signage."],
-    image: FALLBACK_IMAGES.water,
+    image: "/tourism-photos/nilwande-dam.jpg",
     featured: false,
-    coordinates: null,
+    coordinates: { lat: 19.5461, lng: 73.9014 },
     googleMapsQuery: "Nilwande Dam Pravara Basin Maharashtra",
   },
   {
@@ -1548,9 +1558,9 @@ export const DESTINATIONS = [
     activities: ["Lakeside and dam views"],
     safetyAndTravelNotes: ["Stay away from deep water and restricted embankments."],
     image:
-      "https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=1200&q=80",
+      "/tourism-photos/mandohol-dam.jpg",
     featured: false,
-    coordinates: null,
+    coordinates: { lat: 19.1989, lng: 74.3078 },
     googleMapsQuery: "Mandohol Dam Shindewadi Parner",
   },
   {
@@ -1568,9 +1578,9 @@ export const DESTINATIONS = [
     entryFee: "Not specified",
     activities: ["Water body sightseeing"],
     safetyAndTravelNotes: ["Exercise caution near water edges."],
-    image: FALLBACK_IMAGES.water,
+    image: "/tourism-photos/arthur-lake.jpg",
     featured: false,
-    coordinates: null,
+    coordinates: { lat: 18.8036, lng: 74.5827 },
     googleMapsQuery: "Visapur Dam Pimpalgaon Pisa Maharashtra",
   },
   {
@@ -1591,7 +1601,7 @@ export const DESTINATIONS = [
     activities: ["Dam and surrounding landscape visit"],
     safetyAndTravelNotes: ["Follow local safety restrictions around the reservoir."],
     image:
-      "https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=1200&q=80",
+      "/tourism-photos/bhandardara-lake.jpg",
     featured: false,
     coordinates: null,
     googleMapsQuery: "Bhatodi Dam Pargaon Bhatodi Maharashtra",
@@ -1613,7 +1623,7 @@ export const DESTINATIONS = [
     entryFee: "Not specified",
     activities: ["Lakeside views", "Nature photography"],
     safetyAndTravelNotes: ["Do not swim or enter unsafe water areas."],
-    image: FALLBACK_IMAGES.water,
+    image: "/tourism-photos/arthur-lake-02.jpg",
     featured: false,
     coordinates: { lat: 19.5458, lng: 73.7606 },
     googleMapsQuery: "Arthur Hill Lake Bhandardara Muthkhel",
@@ -1636,7 +1646,7 @@ export const DESTINATIONS = [
     activities: ["Lakeside walk", "Relaxation"],
     safetyAndTravelNotes: ["Stay on safe banks and respect closing hours."],
     image:
-      "https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=1200&q=80",
+      "/tourism-photos/arthur-lake.jpg",
     featured: false,
     coordinates: null,
     googleMapsQuery: "Kapurwadi Lake Ahilyanagar Maharashtra",
@@ -1658,7 +1668,7 @@ export const DESTINATIONS = [
     entryFee: "Not specified",
     activities: ["Reservoir scenery"],
     safetyAndTravelNotes: ["Follow local safety signage near water."],
-    image: FALLBACK_IMAGES.water,
+    image: "/tourism-photos/wilson-dam.jpg",
     featured: false,
     coordinates: null,
     googleMapsQuery: "Deothan Reservoir Maharashtra",

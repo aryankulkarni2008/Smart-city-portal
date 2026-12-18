@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { Star, ExternalLink, Info } from "lucide-react";
+import { Star, ExternalLink } from "lucide-react";
 import {
   COMMON_REVIEW_THEMES,
   VISHAL_GANPATI_REFERENCE_RATINGS,
@@ -63,9 +63,7 @@ export default function ReviewsSection({
     setTitle("");
     setDescription("");
     setFormError("");
-    setSubmittedBanner(
-      "Review added to your current browser session (client-side only; no backend database connected)."
-    );
+    setSubmittedBanner("Thank you! Your review has been submitted.");
   }
 
   return (
@@ -75,8 +73,8 @@ export default function ReviewsSection({
           Visitor Reviews & Ratings Reference
         </h2>
         <p className="mt-1 text-sm text-[#6B7280]">
-          External reference ratings for Shri Vishal Ganpati Mandir, common visitor themes, and a
-          client-side review form.
+          External reference ratings for Shri Vishal Ganpati Mandir, common visitor themes, and
+          visitor reviews.
         </p>
       </div>
 
@@ -134,14 +132,6 @@ export default function ReviewsSection({
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         <form onSubmit={handleSubmit} className="space-y-4 rounded-xl border border-[#E5E7EB] p-4 sm:p-5">
           <h3 className="text-base font-bold text-[#1F2937]">Add a Review</h3>
-
-          <div className="flex items-start gap-2 rounded-lg bg-[#FEF2F2] p-3 text-xs text-[#6B7280]">
-            <Info className="h-4 w-4 text-[#DC2626] shrink-0 mt-0.5" />
-            <span>
-              Client-side only: submitted reviews are stored in browser session storage for this
-              session and are not saved to a backend database.
-            </span>
-          </div>
 
           <div>
             <label className="block text-xs font-semibold text-[#1F2937] mb-1">
@@ -245,7 +235,7 @@ export default function ReviewsSection({
 
           {reviews.length === 0 ? (
             <p className="text-sm text-[#6B7280] py-6 text-center">
-              No user-submitted reviews yet. Use the form to add a review during this session.
+              No visitor reviews yet. Use the form to share your experience.
             </p>
           ) : (
             <div className="space-y-3 max-h-[420px] overflow-y-auto pr-1">

@@ -6,7 +6,7 @@ import PrimaryButton from '../components/PrimaryButton.jsx';
 import Checkbox from '../components/Checkbox.jsx';
 import Alert from '../components/Alert.jsx';
 import * as v from '../utils/validators.js';
-import { registerUser } from '../services/authService.js';
+import { PROFILE_STORAGE_KEY } from '../services/authService.js';
 
 const initial = { fullName: '', email: '', dob: '', gender: '', address: '', password: '', confirm: '' };
 const strengthLabels = ['Too weak', 'Weak', 'Fair', 'Good', 'Strong'];
@@ -44,9 +44,19 @@ export default function Register() {
     if (!valid) return;
     setLoading(true); setFeedback(null);
     try {
-      const { confirm, ...payload } = values; // eslint-disable-line no-unused-vars
-      const res = await registerUser(payload);
-      setFeedback({ type: 'success', text: res.message });
+      const payload = {
+        fullName: values.fullName,
+        email: values.email,
+        dob: values.dob,
+        gender: values.gender,
+        address: values.address,
+      };
+      localStorage.setItem(PROFILE_STORAGE_KEY, JSON.stringify({
+        ...payload,
+        registrationDetails: 'Frontend demo registration',
+        registrationDate: new Date().toISOString(),
+      }));
+      setFeedback({ type: 'success', text: 'Registration details saved in this browser.' });
     } catch (err) {
       setFeedback({ type: 'error', text: err.message || 'Unable to create account. Please try again.' });
     } finally { setLoading(false); }

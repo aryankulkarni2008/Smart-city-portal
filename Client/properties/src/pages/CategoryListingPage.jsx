@@ -19,6 +19,8 @@ import BuilderCard from "../components/property/BuilderCard";
 import PropertyDetailsModal from "../components/property/PropertyDetailsModal";
 import AddPropertyModal from "../components/property/AddPropertyModal";
 import PropertyFooter from "../components/property/PropertyFooter";
+import PropertyHeader from "../components/property/PropertyHeader";
+import SavedPropertiesModal from "../components/property/SavedPropertiesModal";
 
 export default function CategoryListingPage() {
   const { categoryId } = useParams();
@@ -34,6 +36,8 @@ export default function CategoryListingPage() {
     setSelectedItem,
     addModalCategory,
     setAddModalCategory,
+    savedModalOpen,
+    setSavedModalOpen,
   } = usePropertyData();
 
   const [query, setQuery] = useState("");
@@ -42,10 +46,12 @@ export default function CategoryListingPage() {
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: "smooth" });
-    setQuery("");
-    setLocality("");
-    setListingType("");
   }, [categoryId]);
+
+  const savedProperties = useMemo(
+    () => properties.filter((p) => savedIds.includes(p.id)),
+    [properties, savedIds]
+  );
 
   const categoryMeta = PROPERTY_CATEGORIES.find((c) => c.id === categoryId);
 
@@ -137,8 +143,15 @@ export default function CategoryListingPage() {
   }
 
   return (
-    <div className="min-h-screen bg-white text-[#1F2937] flex flex-col justify-between">
+    <div className="min-h-screen bg-surface-white text-text-heading flex flex-col justify-between">
       <div>
+        <PropertyHeader
+          savedCount={savedIds.length}
+          onOpenSaved={() => setSavedModalOpen(true)}
+          onPostPropertyClick={() =>
+            setAddModalCategory(categoryMeta.supportsAddForm ? categoryMeta.id : "choose")
+          }
+        />
         {/* Top Category Header Banner */}
         <div className="bg-[#FFF7F7] border-b border-[#FEE2E2]">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
@@ -327,6 +340,14 @@ export default function CategoryListingPage() {
       <PropertyFooter onPostPropertyClick={() => setAddModalCategory("choose")} />
 
       <PropertyDetailsModal item={selectedItem} onClose={() => setSelectedItem(null)} />
+
+      <SavedPropertiesModal
+        isOpen={savedModalOpen}
+        savedProperties={savedProperties}
+        onClose={() => setSavedModalOpen(false)}
+        onRemove={toggleSave}
+        onViewDetails={setSelectedItem}
+      />
 
       {addModalCategory && (
         <AddPropertyModal

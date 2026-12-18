@@ -10,7 +10,7 @@ import {
   ShieldAlert,
   Sparkles,
 } from "lucide-react";
-import { FALLBACK_IMAGES, getGoogleMapsSearchUrl } from "../data/tourismData";
+import { getFallbackForCategory, getGoogleMapsSearchUrl } from "../data/tourismData";
 import DestinationCard from "../components/DestinationCard";
 
 export default function DestinationDetailsPage({ destinations }) {
@@ -20,7 +20,10 @@ export default function DestinationDetailsPage({ destinations }) {
     [destinations, slug]
   );
 
-  const [imgSrc, setImgSrc] = useState(destination?.image || FALLBACK_IMAGES.fort);
+  const [failedSrc, setFailedSrc] = useState(null);
+  const fallbackSrc = getFallbackForCategory(destination?.category);
+  const primarySrc = destination?.image || fallbackSrc;
+  const imgSrc = failedSrc === primarySrc ? fallbackSrc : primarySrc;
 
   if (!destination) {
     return (
@@ -57,9 +60,9 @@ export default function DestinationDetailsPage({ destinations }) {
       <div className="overflow-hidden rounded-2xl border border-[#E5E7EB] bg-white shadow-sm">
         <div className="h-64 sm:h-96 w-full overflow-hidden bg-[#FEF2F2]">
           <img
-            src={destination.image || imgSrc}
+            src={imgSrc}
             alt={destination.name}
-            onError={() => setImgSrc(FALLBACK_IMAGES.fort)}
+            onError={() => setFailedSrc(primarySrc)}
             className="h-full w-full object-cover"
           />
         </div>

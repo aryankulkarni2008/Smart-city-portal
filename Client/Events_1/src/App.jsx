@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { Routes, Route } from "react-router-dom";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
 import EventDetails from "./components/EventDetails";
@@ -59,7 +59,6 @@ export default function App() {
   };
 
   return (
-    <BrowserRouter>
       <div className="min-h-screen flex flex-col bg-white text-[#1F2937]">
         <Navbar onOpenRegister={() => setFormModal({ open: true, category: "Public Event Registration" })} />
 
@@ -97,6 +96,5 @@ export default function App() {
           />
         )}
       </div>
-    </BrowserRouter>
   );
 }

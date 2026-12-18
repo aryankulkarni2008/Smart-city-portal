@@ -1,5 +1,5 @@
 import React from "react";
-import { Routes, Route, Navigate } from "react-router-dom";
+import { Routes, Route } from "react-router-dom";
 import Navbar from "./components/Navbar";
 import EmergencyHomePage from "./pages/EmergencyHomePage";
 import AmbulanceServicesPage from "./pages/AmbulanceServicesPage";
@@ -12,12 +12,11 @@ export default function App() {
     <div className="min-h-screen bg-white text-[#1F2937]">
       <Navbar />
       <Routes>
-        <Route path="/" element={<Navigate to="/emergency" replace />} />
-        <Route path="/emergency" element={<EmergencyHomePage />} />
-        <Route path="/emergency/ambulances" element={<AmbulanceServicesPage />} />
-        <Route path="/emergency/blood-banks" element={<BloodBankServicesPage />} />
-        <Route path="/emergency/police-stations" element={<PoliceStationsPage />} />
-        <Route path="/emergency/medical-services" element={<MedicalServicesPage />} />
+        <Route index element={<EmergencyHomePage />} />
+        <Route path="ambulances" element={<AmbulanceServicesPage />} />
+        <Route path="blood-banks" element={<BloodBankServicesPage />} />
+        <Route path="police-stations" element={<PoliceStationsPage />} />
+        <Route path="medical-services" element={<MedicalServicesPage />} />
         <Route path="*" element={<EmergencyHomePage />} />
       </Routes>
     </div>

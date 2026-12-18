@@ -13,13 +13,12 @@ export default function App() {
     <div className="min-h-screen bg-white text-[#1F2937]">
       <Navbar />
       <Routes>
-        <Route path="/" element={<Navigate to="/education" replace />} />
-        <Route path="/education" element={<EducationHomePage />} />
-        <Route path="/education/category/:category" element={<InstitutionListingPage />} />
-        <Route path="/education/institution/:id" element={<InstitutionDetailsPage />} />
-        <Route path="/education/courses" element={<ExploreCoursesSection />} />
-        <Route path="/education/advertisements" element={<EducationAdvertisementSection />} />
-        <Route path="/education/reviews" element={<StudentReviewSection />} />
+        <Route index element={<EducationHomePage />} />
+        <Route path="category/:category" element={<InstitutionListingPage />} />
+        <Route path="institution/:id" element={<InstitutionDetailsPage />} />
+        <Route path="courses" element={<ExploreCoursesSection />} />
+        <Route path="advertisements" element={<EducationAdvertisementSection />} />
+        <Route path="reviews" element={<StudentReviewSection />} />
         <Route path="*" element={<Navigate to="/education" replace />} />
       </Routes>
     </div>

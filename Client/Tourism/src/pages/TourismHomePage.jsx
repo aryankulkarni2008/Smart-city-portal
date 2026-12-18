@@ -4,7 +4,6 @@ import { Search, Compass, ArrowRight, Camera, MapPin } from "lucide-react";
 import {
   TOURISM_CATEGORIES,
   computeTourismStats,
-  FALLBACK_IMAGES,
 } from "../data/tourismData";
 import DestinationCard from "../components/DestinationCard";
 import TouristMap from "../components/TouristMap";
@@ -82,8 +81,11 @@ export default function TourismHomePage({ destinations, reviews, onAddReview }) 
     <div className="bg-white text-[#1F2937]">
       <section className="relative overflow-hidden border-b border-[#E5E7EB]">
         <img
-          src={FALLBACK_IMAGES.fort}
-          alt="Ahilyanagar heritage and landscape"
+          src="/tourism-photos/vishal-ganpati-mandir.jpg"
+          alt="Shri Vishal Ganpati Mandir and Ahilyanagar tourism heritage"
+          onError={(e) => {
+            e.currentTarget.src = "/tourism-photos/salabat-khan-tomb-2.jpg";
+          }}
           className="h-[480px] sm:h-[540px] w-full object-cover"
         />
         <div className="absolute inset-0 bg-[#1F2937]/70" />

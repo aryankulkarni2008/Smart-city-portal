@@ -1,24 +1,37 @@
-/**
- * Auth service placeholder.
- * Nothing here talks to a server yet, so NO real authentication or account creation happens.
- * Later, replace the bodies with calls to your Express API, e.g.:
- *   const res = await fetch(`${API_BASE}/api/auth/login`, {
- *     method: 'POST', headers: { 'Content-Type': 'application/json' },
- *     credentials: 'include', body: JSON.stringify(payload) });
- *   if (!res.ok) throw new Error((await res.json()).message || 'Request failed');
- *   return res.json();
- */
-// eslint-disable-next-line no-unused-vars
-const API_BASE = import.meta.env.VITE_API_URL ?? 'http://localhost:5000';
+// Temporary frontend-only demo authentication. Replace with backend auth before production.
+export const DEMO_AUTH = Object.freeze({
+  email: 'kulkarniaryan852@gmail.com',
+  password: 'Aryan@2008',
+});
 
-const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+export const AUTH_SESSION_KEY = 'ahilyanagar_auth_session_v1';
+export const PROFILE_STORAGE_KEY = 'ahilyanagar_registered_profile_v1';
 
-export async function loginUser(/* { email, password, remember } */) {
-  await wait(1200);
-  return { demo: true, message: 'Demo mode: your details passed validation. No backend is connected yet, so you have not been signed in.' };
+const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
+export function getAuthenticatedSession() {
+  const stored = sessionStorage.getItem(AUTH_SESSION_KEY) || localStorage.getItem(AUTH_SESSION_KEY);
+  if (!stored) return null;
+  try {
+    return JSON.parse(stored);
+  } catch {
+    return null;
+  }
 }
 
-export async function registerUser(/* { fullName, email, dob, gender, address, password } */) {
-  await wait(1400);
-  return { demo: true, message: 'Demo mode: your details passed validation. No backend is connected yet, so no account was created.' };
+export async function loginUser({ email, password, remember }) {
+  await wait(350);
+  if (email.trim().toLowerCase() !== DEMO_AUTH.email.toLowerCase()) {
+    throw new Error('Incorrect email address.');
+  }
+  if (password !== DEMO_AUTH.password) {
+    throw new Error('Incorrect password.');
+  }
+
+  const session = { email: DEMO_AUTH.email, authenticatedAt: new Date().toISOString() };
+  const storage = remember ? localStorage : sessionStorage;
+  storage.setItem(AUTH_SESSION_KEY, JSON.stringify(session));
+  if (remember) sessionStorage.removeItem(AUTH_SESSION_KEY);
+  else localStorage.removeItem(AUTH_SESSION_KEY);
+  return { demo: true, message: 'Signed in successfully.' };
 }

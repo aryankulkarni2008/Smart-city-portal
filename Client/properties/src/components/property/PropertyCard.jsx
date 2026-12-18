@@ -22,92 +22,92 @@ export default function PropertyCard({ property, isSaved, onToggleSave, onViewDe
     : "Not provided";
 
   return (
-    <div className="bg-white rounded-xl border border-[#E5E7EB] shadow-sm hover:shadow-md transition overflow-hidden flex flex-col justify-between">
+    <div className="flex flex-col justify-between overflow-hidden rounded-xl border border-line bg-surface-white shadow-sm transition hover:-translate-y-0.5 hover:border-brand-primary hover:shadow-md">
       <div>
-        <div className="relative h-48 w-full bg-[#FFF7F7]">
+        <div className="relative h-48 w-full bg-surface-veryLight">
           <img
             src={property.image}
             alt={property.name}
-            className="w-full h-full object-cover"
+            className="h-full w-full object-cover"
             loading="lazy"
           />
-          <span className="absolute top-3 left-3 bg-[#DC2626] text-white text-xs font-semibold px-2.5 py-1 rounded-md">
+          <span className="absolute left-3 top-3 rounded-md bg-brand-primary px-2.5 py-1 text-xs font-semibold text-surface-white shadow-sm">
             {badgeText}
           </span>
           <button
             type="button"
             onClick={() => onToggleSave(property.id)}
             aria-label={isSaved ? "Remove from saved" : "Save property"}
-            className={`absolute top-3 right-3 p-2 rounded-full border transition ${
+            className={`absolute right-3 top-3 rounded-full border p-2 transition focus:outline-none focus:ring-2 focus:ring-brand-primary/30 ${
               isSaved
-                ? "bg-[#DC2626] text-white border-[#DC2626]"
-                : "bg-white/95 text-[#1F2937] border-[#E5E7EB] hover:bg-[#FEF2F2]"
+                ? "border-brand-primary bg-brand-primary text-surface-white"
+                : "border-line bg-surface-white/95 text-text-heading hover:bg-surface-soft"
             }`}
           >
-            <Heart className={`w-4 h-4 ${isSaved ? "fill-current" : ""}`} />
+            <Heart className={`h-4 w-4 ${isSaved ? "fill-current" : ""}`} />
           </button>
         </div>
 
-        <div className="p-4 space-y-2">
+        <div className="space-y-2 p-4">
           <div className="flex items-start justify-between gap-2">
-            <h3 className="text-base font-bold text-[#1F2937] leading-snug">{property.name}</h3>
+            <h3 className="text-base font-bold leading-snug text-text-heading">{property.name}</h3>
           </div>
 
-          <p className="text-base font-extrabold text-[#DC2626]">
+          <p className="text-base font-extrabold text-brand-primary">
             {property.priceLabel || "Not provided"}
           </p>
 
-          <p className="text-xs font-medium text-[#1F2937]">
-            <span className="text-[#6B7280]">Config: </span>
+          <p className="text-xs font-medium text-text-heading">
+            <span className="text-text-muted">Config: </span>
             {property.configuration || property.bhk || "Not provided"}
           </p>
 
-          <p className="text-xs text-[#6B7280]">
-            <span className="font-semibold text-[#1F2937]">Area: </span>
+          <p className="text-xs text-text-muted">
+            <span className="font-semibold text-text-heading">Area: </span>
             {areaDisplay}
           </p>
 
-          <p className="text-xs text-[#6B7280] flex items-start gap-1">
-            <MapPin className="w-3.5 h-3.5 text-[#DC2626] shrink-0 mt-0.5" />
+          <p className="flex items-start gap-1 text-xs text-text-muted">
+            <MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0 text-brand-primary" />
             <span>
-              <strong className="text-[#1F2937]">{property.locality || "Not provided"}:</strong>{" "}
+              <strong className="text-text-heading">{property.locality || "Not provided"}:</strong>{" "}
               {property.address || "Not provided"}
             </span>
           </p>
 
-          <div className="pt-2 border-t border-[#E5E7EB] text-xs text-[#6B7280] space-y-0.5">
+          <div className="space-y-0.5 border-t border-line pt-2 text-xs text-text-muted">
             <p>
-              <span className="font-semibold text-[#1F2937]">Owner:</span>{" "}
+              <span className="font-semibold text-text-heading">Owner:</span>{" "}
               {property.ownerName || "Not provided"}
             </p>
             <p>
-              <span className="font-semibold text-[#1F2937]">Contact:</span>{" "}
+              <span className="font-semibold text-text-heading">Contact:</span>{" "}
               {property.contact || "Not provided"}
             </p>
           </div>
         </div>
       </div>
 
-      <div className="p-4 pt-0 grid grid-cols-2 gap-2">
+      <div className="grid grid-cols-2 gap-2 p-4 pt-0">
         <button
           type="button"
           onClick={() => onViewDetails(property)}
-          className="col-span-2 inline-flex items-center justify-center gap-1.5 rounded-lg bg-[#DC2626] hover:bg-[#B91C1C] text-white text-xs font-semibold py-2.5 transition"
+          className="col-span-2 inline-flex items-center justify-center gap-1.5 rounded-lg bg-brand-primary py-2.5 text-xs font-semibold text-surface-white transition hover:bg-brand-dark focus:outline-none focus:ring-2 focus:ring-brand-primary/30"
         >
-          <Eye className="w-3.5 h-3.5" />
+          <Eye className="h-3.5 w-3.5" />
           View Details
         </button>
 
         {telHref ? (
           <a
             href={`tel:${telHref}`}
-            className="inline-flex items-center justify-center gap-1.5 rounded-lg bg-[#FEF2F2] hover:bg-[#FEE2E2] text-[#DC2626] text-xs font-semibold py-2 border border-[#FEE2E2] transition"
+            className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-surface-pale bg-surface-soft py-2 text-xs font-semibold text-brand-primary transition hover:bg-surface-pale"
           >
-            <Phone className="w-3.5 h-3.5" />
+            <Phone className="h-3.5 w-3.5" />
             Call Owner
           </a>
         ) : (
-          <span className="inline-flex items-center justify-center rounded-lg bg-gray-100 text-[#6B7280] text-xs py-2">
+          <span className="inline-flex items-center justify-center rounded-lg bg-surface-veryLight py-2 text-xs text-text-muted">
             No Phone
           </span>
         )}

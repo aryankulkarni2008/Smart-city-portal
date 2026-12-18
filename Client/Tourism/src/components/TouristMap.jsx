@@ -2,13 +2,16 @@ import React, { useEffect, useMemo, useRef } from "react";
 import { Link } from "react-router-dom";
 import { MapContainer, TileLayer, Marker, Popup, useMap } from "react-leaflet";
 import L from "leaflet";
+import markerIconPng from "leaflet/dist/images/marker-icon.png";
+import markerIcon2xPng from "leaflet/dist/images/marker-icon-2x.png";
+import markerShadowPng from "leaflet/dist/images/marker-shadow.png";
 import { RotateCcw, MapPin } from "lucide-react";
-import { AHILYANAGAR_CENTER } from "../data/tourismData";
+import { AHILYANAGAR_CENTER, getFallbackForCategory } from "../data/tourismData";
 
 const markerIcon = new L.Icon({
-  iconUrl: "[https://unpkg.com/leaflet@1.9.4/dist/images/marker-icon.png](https://unpkg.com/leaflet@1.9.4/dist/images/marker-icon.png)",
-  iconRetinaUrl: "[https://unpkg.com/leaflet@1.9.4/dist/images/marker-icon-2x.png](https://unpkg.com/leaflet@1.9.4/dist/images/marker-icon-2x.png)",
-  shadowUrl: "[https://unpkg.com/leaflet@1.9.4/dist/images/marker-shadow.png](https://unpkg.com/leaflet@1.9.4/dist/images/marker-shadow.png)",
+  iconUrl: markerIconPng,
+  iconRetinaUrl: markerIcon2xPng,
+  shadowUrl: markerShadowPng,
   iconSize: [25, 41],
   iconAnchor: [12, 41],
   popupAnchor: [1, -34],
@@ -143,7 +146,7 @@ export default function TouristMap({
             className="h-full w-full"
           >
             <TileLayer
-              attribution='&copy; <a href="[https://www.openstreetmap.org/copyright](https://www.openstreetmap.org/copyright)">OpenStreetMap</a> contributors'
+              attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
               url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
             />
             <MapController selectedDestination={selectedDestination} resetNonce={resetNonce} />
@@ -165,6 +168,9 @@ export default function TouristMap({
                     <img
                       src={dest.image}
                       alt={dest.name}
+                      onError={(e) => {
+                        e.currentTarget.src = getFallbackForCategory(dest.category);
+                      }}
                       className="h-24 w-full rounded-md object-cover"
                     />
                     <p className="text-xs font-semibold text-[#B91C1C]">{dest.category}</p>

@@ -1,4 +1,4 @@
-import React, { useState, useMemo, useEffect, useRef } from "react";
+import React, { useState, useMemo, useRef } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import { Plus, X } from "lucide-react";
 import { PROPERTY_CATEGORIES } from "../data/ahilyanagarPropertyData";
@@ -10,6 +10,8 @@ import CuratedAdPosters from "../components/property/CuratedAdPosters";
 import AhilyanagarGISMap from "../components/property/AhilyanagarGISMap";
 import BuildersSection from "../components/property/BuildersSection";
 import PropertyFooter from "../components/property/PropertyFooter";
+import PropertyHeader from "../components/property/PropertyHeader";
+import SavedPropertiesModal from "../components/property/SavedPropertiesModal";
 import PropertyCard from "../components/property/PropertyCard";
 import PropertyDetailsModal from "../components/property/PropertyDetailsModal";
 import AddPropertyModal from "../components/property/AddPropertyModal";
@@ -42,21 +44,22 @@ export default function HousingPropertyPage() {
     setSelectedItem,
     addModalCategory,
     setAddModalCategory,
+    savedModalOpen,
+    setSavedModalOpen,
   } = usePropertyData();
 
-  const [draftFilters, setDraftFilters] = useState(DEFAULT_FILTERS);
-  const [appliedFilters, setAppliedFilters] = useState(DEFAULT_FILTERS);
+  const locParam = searchParams.get("locality") || "";
+  const [draftFilters, setDraftFilters] = useState(() =>
+    locParam ? { ...DEFAULT_FILTERS, locality: locParam } : DEFAULT_FILTERS
+  );
+  const [appliedFilters, setAppliedFilters] = useState(() =>
+    locParam ? { ...DEFAULT_FILTERS, locality: locParam } : DEFAULT_FILTERS
+  );
 
-  // Support locality deep-links from footer or query string
-  useEffect(() => {
-    const locParam = searchParams.get("locality");
-    if (locParam) {
-      const next = { ...DEFAULT_FILTERS, locality: locParam };
-      setDraftFilters(next);
-      setAppliedFilters(next);
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    }
-  }, [searchParams]);
+  const savedProperties = useMemo(
+    () => properties.filter((p) => savedIds.includes(p.id)),
+    [properties, savedIds]
+  );
 
   const hasActiveSearch = useMemo(() => {
     return Boolean(
@@ -145,20 +148,26 @@ export default function HousingPropertyPage() {
   };
 
   return (
-    <div className="min-h-screen bg-white text-[#1F2937] flex flex-col justify-between">
+    <div className="min-h-screen bg-surface-white text-text-heading flex flex-col justify-between">
       <div>
+        <PropertyHeader
+          savedCount={savedIds.length}
+          onOpenSaved={() => setSavedModalOpen(true)}
+          onPostPropertyClick={() => setAddModalCategory("choose")}
+        />
+
         {/* Hero Band */}
-        <div className="bg-gradient-to-b from-[#FFF7F7] via-[#FEF2F2]/60 to-white border-b border-[#FEE2E2]">
+        <div className="bg-gradient-to-b from-surface-veryLight via-surface-soft/70 to-surface-white border-b border-surface-pale">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-10">
             <header className="mb-6 flex flex-wrap items-start justify-between gap-4">
               <div className="max-w-3xl">
-                <span className="inline-block text-[11px] font-bold uppercase tracking-wider text-[#DC2626] bg-white border border-[#FEE2E2] px-3 py-1 rounded-full mb-2.5">
+                <span className="inline-block text-[11px] font-bold uppercase tracking-wider text-brand-primary bg-surface-white border border-surface-pale px-3 py-1 rounded-full mb-2.5">
                   Ahilyanagar Smart City Portal · Housing &amp; Property
                 </span>
-                <h1 className="text-3xl sm:text-4xl font-extrabold text-[#1F2937] tracking-tight">
-                  Find Your Perfect Property in Ahilyanagar
+                <h1 className="text-3xl sm:text-4xl font-extrabold text-text-heading tracking-tight">
+                  Find Your Perfect Property in <span className="text-brand-primary">Ahilyanagar</span>
                 </h1>
-                <p className="text-sm sm:text-base text-[#6B7280] mt-2">
+                <p className="text-sm sm:text-base text-text-muted mt-2">
                   Discover flats, houses, residential properties, apartments, plots and commercial spaces according to your requirements.
                 </p>
               </div>
@@ -166,7 +175,7 @@ export default function HousingPropertyPage() {
               <button
                 type="button"
                 onClick={() => setAddModalCategory("choose")}
-                className="inline-flex items-center gap-2 rounded-xl bg-[#DC2626] hover:bg-[#B91C1C] text-white text-xs sm:text-sm font-bold px-5 py-3 shadow-md transition shrink-0"
+                className="inline-flex items-center gap-2 rounded-xl bg-brand-primary hover:bg-brand-dark text-surface-white text-xs sm:text-sm font-bold px-5 py-3 shadow-md transition shrink-0"
               >
                 <Plus className="w-4 h-4" />
                 Post Your Property FREE
@@ -245,21 +254,29 @@ export default function HousingPropertyPage() {
           )}
 
           {/* 10-Category Directory (Navigates to Dedicated Category Pages) */}
-          <CategoryDirectoryGrid
-            categories={PROPERTY_CATEGORIES}
-            countsByCategory={countsByCategory}
-            activeCategory={null}
-            onSelectCategory={(id) => navigate(`/category/${id}`)}
-          />
+          <div id="categories-section" className="scroll-mt-20">
+            <CategoryDirectoryGrid
+              categories={PROPERTY_CATEGORIES}
+              countsByCategory={countsByCategory}
+              activeCategory={null}
+              onSelectCategory={(id) => navigate(`/category/${id}`)}
+            />
+          </div>
 
           {/* 4 Curated & MahaRERA Verified Property Posters */}
-          <CuratedAdPosters properties={properties} onViewDetails={setSelectedItem} />
+          <div id="featured-posters" className="scroll-mt-20">
+            <CuratedAdPosters properties={properties} onViewDetails={setSelectedItem} />
+          </div>
 
           {/* Ahilyanagar Interactive GIS Ward Map */}
-          <AhilyanagarGISMap properties={properties} onViewDetails={setSelectedItem} />
+          <div id="gis-map" className="scroll-mt-20">
+            <AhilyanagarGISMap properties={properties} onViewDetails={setSelectedItem} />
+          </div>
 
           {/* Builders & Construction Services Advertisements */}
-          <BuildersSection builders={builders} />
+          <div id="builders-section" className="scroll-mt-20">
+            <BuildersSection builders={builders} />
+          </div>
         </main>
       </div>
 
@@ -270,6 +287,14 @@ export default function HousingPropertyPage() {
       />
 
       <PropertyDetailsModal item={selectedItem} onClose={() => setSelectedItem(null)} />
+
+      <SavedPropertiesModal
+        isOpen={savedModalOpen}
+        savedProperties={savedProperties}
+        onClose={() => setSavedModalOpen(false)}
+        onRemove={toggleSave}
+        onViewDetails={setSelectedItem}
+      />
 
       {addModalCategory && (
         <AddPropertyModal

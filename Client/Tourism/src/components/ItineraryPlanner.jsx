@@ -1,6 +1,9 @@
 import React, { useMemo, useState } from "react";
 import { MapContainer, TileLayer, Marker, Polyline, Popup } from "react-leaflet";
 import L from "leaflet";
+import markerIconPng from "leaflet/dist/images/marker-icon.png";
+import markerIcon2xPng from "leaflet/dist/images/marker-icon-2x.png";
+import markerShadowPng from "leaflet/dist/images/marker-shadow.png";
 import {
   Plus,
   Trash2,
@@ -13,13 +16,14 @@ import {
 } from "lucide-react";
 import {
   calculateStraightLineKm,
+  getFallbackForCategory,
   getGoogleMapsDirectionsUrl,
 } from "../data/tourismData";
 
 const stopIcon = new L.Icon({
-  iconUrl: "[https://unpkg.com/leaflet@1.9.4/dist/images/marker-icon.png](https://unpkg.com/leaflet@1.9.4/dist/images/marker-icon.png)",
-  iconRetinaUrl: "[https://unpkg.com/leaflet@1.9.4/dist/images/marker-icon-2x.png](https://unpkg.com/leaflet@1.9.4/dist/images/marker-icon-2x.png)",
-  shadowUrl: "[https://unpkg.com/leaflet@1.9.4/dist/images/marker-shadow.png](https://unpkg.com/leaflet@1.9.4/dist/images/marker-shadow.png)",
+  iconUrl: markerIconPng,
+  iconRetinaUrl: markerIcon2xPng,
+  shadowUrl: markerShadowPng,
   iconSize: [25, 41],
   iconAnchor: [12, 41],
   popupAnchor: [1, -34],
@@ -311,6 +315,9 @@ export default function ItineraryPlanner({ destinations }) {
                     <img
                       src={dest.image}
                       alt={dest.name}
+                      onError={(e) => {
+                        e.currentTarget.src = getFallbackForCategory(dest.category);
+                      }}
                       className="h-12 w-16 rounded-md object-cover shrink-0"
                       loading="lazy"
                     />
@@ -417,7 +424,7 @@ export default function ItineraryPlanner({ destinations }) {
               className="h-full w-full"
             >
               <TileLayer
-                attribution='&copy; <a href="[https://www.openstreetmap.org/copyright](https://www.openstreetmap.org/copyright)">OpenStreetMap</a> contributors'
+                attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
                 url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
               />
               {mappedStops.map((stop, index) => (

@@ -1,19 +1,36 @@
-
 @import "leaflet/dist/leaflet.css";
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
+:root {
+  --color-brand-primary: #DC2626;
+  --color-brand-dark: #B91C1C;
+  --color-brand-light: #EF4444;
+  --color-surface-white: #FFFFFF;
+  --color-text-heading: #1F2937;
+  --color-text-muted: #6B7280;
+  --color-surface-soft: #FEF2F2;
+  --color-surface-pale: #FEE2E2;
+  --color-surface-very-light: #FFF7F7;
+  --color-border-grey: #E5E7EB;
+}
+
 @layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
   html,
   body {
     margin: 0;
     padding: 0;
-    background: #ffffff;
-    color: #1f2937;
+    background-color: var(--color-surface-white);
+    color: var(--color-text-heading);
     font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
   }
 
   button {
