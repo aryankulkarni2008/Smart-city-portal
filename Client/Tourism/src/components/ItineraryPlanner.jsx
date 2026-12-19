@@ -316,6 +316,7 @@ export default function ItineraryPlanner({ destinations }) {
                       src={dest.image}
                       alt={dest.name}
                       onError={(e) => {
+                        e.currentTarget.onerror = null;
                         e.currentTarget.src = getFallbackForCategory(dest.category);
                       }}
                       className="h-12 w-16 rounded-md object-cover shrink-0"

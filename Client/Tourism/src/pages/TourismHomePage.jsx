@@ -5,6 +5,7 @@ import {
   TOURISM_CATEGORIES,
   computeTourismStats,
 } from "../data/tourismData";
+import { HERO_IMAGE, HERO_FALLBACK_IMAGE } from "../data/tourismImages";
 import DestinationCard from "../components/DestinationCard";
 import TouristMap from "../components/TouristMap";
 import ItineraryPlanner from "../components/ItineraryPlanner";
@@ -81,10 +82,11 @@ export default function TourismHomePage({ destinations, reviews, onAddReview }) 
     <div className="bg-white text-[#1F2937]">
       <section className="relative overflow-hidden border-b border-[#E5E7EB]">
         <img
-          src="/tourism-photos/vishal-ganpati-mandir.jpg"
+          src={HERO_IMAGE}
           alt="Shri Vishal Ganpati Mandir and Ahilyanagar tourism heritage"
           onError={(e) => {
-            e.currentTarget.src = "/tourism-photos/salabat-khan-tomb-2.jpg";
+            e.currentTarget.onerror = null;
+            e.currentTarget.src = HERO_FALLBACK_IMAGE;
           }}
           className="h-[480px] sm:h-[540px] w-full object-cover"
         />
@@ -211,6 +213,7 @@ export default function TourismHomePage({ destinations, reviews, onAddReview }) 
                         src={cat.image}
                         alt={cat.name}
                         onError={(e) => {
+                          e.currentTarget.onerror = null;
                           e.currentTarget.src = cat.fallbackImage;
                         }}
                         className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"

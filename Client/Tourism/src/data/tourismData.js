@@ -1,6 +1,8 @@
+import { resolveTourismImage } from "./tourismImages";
+
 export const AHILYANAGAR_CENTER = [19.0948, 74.748];
 
-export const FALLBACK_IMAGES = {
+const FALLBACK_IMAGE_PATHS = {
   fort: "/tourism-photos/fort-main-gate.jpg",
   temple: "/tourism-photos/vishal-ganpati-mandir.jpg",
   garden: "/tourism-photos/garden-ganga-udyan.jpg",
@@ -10,17 +12,31 @@ export const FALLBACK_IMAGES = {
   water: "/tourism-photos/bhandardara-lake.jpg",
 };
 
-export function getFallbackForCategory(category) {
-  if (category === "Famous Temples") return FALLBACK_IMAGES.temple;
-  if (category === "Gardens & Parks") return FALLBACK_IMAGES.garden;
-  if (category === "Trekking Places") return FALLBACK_IMAGES.trek;
-  if (category === "Photography Locations") return FALLBACK_IMAGES.photo;
-  if (category === "Waterparks, Agro Tourism & Resorts") return FALLBACK_IMAGES.resort;
-  if (category === "Lakes & Dams") return FALLBACK_IMAGES.water;
-  return FALLBACK_IMAGES.fort;
+export const FALLBACK_IMAGES = {
+  fort: resolveTourismImage(FALLBACK_IMAGE_PATHS.fort),
+  temple: resolveTourismImage(FALLBACK_IMAGE_PATHS.temple),
+  garden: resolveTourismImage(FALLBACK_IMAGE_PATHS.garden),
+  trek: resolveTourismImage(FALLBACK_IMAGE_PATHS.trek),
+  photo: resolveTourismImage(FALLBACK_IMAGE_PATHS.photo),
+  resort: resolveTourismImage(FALLBACK_IMAGE_PATHS.resort),
+  water: resolveTourismImage(FALLBACK_IMAGE_PATHS.water),
+};
+
+function getFallbackPathForCategory(category) {
+  if (category === "Famous Temples") return FALLBACK_IMAGE_PATHS.temple;
+  if (category === "Gardens & Parks") return FALLBACK_IMAGE_PATHS.garden;
+  if (category === "Trekking Places") return FALLBACK_IMAGE_PATHS.trek;
+  if (category === "Photography Locations") return FALLBACK_IMAGE_PATHS.photo;
+  if (category === "Waterparks, Agro Tourism & Resorts") return FALLBACK_IMAGE_PATHS.resort;
+  if (category === "Lakes & Dams") return FALLBACK_IMAGE_PATHS.water;
+  return FALLBACK_IMAGE_PATHS.fort;
 }
 
-export const TOURISM_CATEGORIES = [
+export function getFallbackForCategory(category) {
+  return resolveTourismImage(getFallbackPathForCategory(category));
+}
+
+const RAW_TOURISM_CATEGORIES = [
   {
     id: "historical-places",
     name: "Historical Places",
@@ -86,7 +102,13 @@ export const TOURISM_CATEGORIES = [
   },
 ];
 
-export const DESTINATIONS = [
+export const TOURISM_CATEGORIES = RAW_TOURISM_CATEGORIES.map((category) => ({
+  ...category,
+  image: resolveTourismImage(category.image, category.fallbackImage),
+  fallbackImage: resolveTourismImage(category.fallbackImage),
+}));
+
+const RAW_DESTINATIONS = [
   // 1. Historical Places
   {
     slug: "ahilyanagar-fort-bhuikot-fort",
@@ -1674,6 +1696,14 @@ export const DESTINATIONS = [
     googleMapsQuery: "Deothan Reservoir Maharashtra",
   },
 ];
+
+export const DESTINATIONS = RAW_DESTINATIONS.map((destination) => ({
+  ...destination,
+  image: resolveTourismImage(
+    destination.image,
+    getFallbackPathForCategory(destination.category)
+  ),
+}));
 
 export const VISHAL_GANPATI_REFERENCE_RATINGS = [
   {

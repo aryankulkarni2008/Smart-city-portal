@@ -169,6 +169,7 @@ export default function TouristMap({
                       src={dest.image}
                       alt={dest.name}
                       onError={(e) => {
+                        e.currentTarget.onerror = null;
                         e.currentTarget.src = getFallbackForCategory(dest.category);
                       }}
                       className="h-24 w-full rounded-md object-cover"
