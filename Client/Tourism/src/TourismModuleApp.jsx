@@ -2,9 +2,15 @@ import React, { useEffect, useState } from "react";
 import { Link, NavLink, Route, Routes, useLocation } from "react-router-dom";
 import { Compass } from "lucide-react";
 import { DESTINATIONS } from "./data/tourismData";
+import { DonationProvider } from "./context/DonationContext";
 import TourismHomePage from "./pages/TourismHomePage";
 import DestinationsListingPage from "./pages/DestinationsListingPage";
 import DestinationDetailsPage from "./pages/DestinationDetailsPage";
+import TempleDonationFormPage from "./pages/TempleDonationFormPage";
+import DemoPaymentPage from "./pages/DemoPaymentPage";
+import DemoConfirmationPage from "./pages/DemoConfirmationPage";
+import DonationSuccessPage from "./pages/DonationSuccessPage";
+import DonationReceiptPage from "./pages/DonationReceiptPage";
 
 const SESSION_REVIEWS_KEY = "ahilyanagar_tourism_session_reviews_v1";
 
@@ -85,40 +91,62 @@ export default function TourismModuleApp() {
       </header>
 
       <main className="flex-1">
-        <Routes>
-          <Route
-            index
-            element={
-              <TourismHomePage
-                destinations={DESTINATIONS}
-                reviews={reviews}
-                onAddReview={handleAddReview}
-              />
-            }
-          />
-          <Route
-            path="destinations"
-            element={<DestinationsListingPage destinations={DESTINATIONS} />}
-          />
-          <Route
-            path="category/:categorySlug"
-            element={<DestinationsListingPage destinations={DESTINATIONS} />}
-          />
-          <Route
-            path="destinations/:slug"
-            element={<DestinationDetailsPage destinations={DESTINATIONS} />}
-          />
-          <Route
-            path="*"
-            element={
-              <TourismHomePage
-                destinations={DESTINATIONS}
-                reviews={reviews}
-                onAddReview={handleAddReview}
-              />
-            }
-          />
-        </Routes>
+        <DonationProvider>
+          <Routes>
+            <Route
+              index
+              element={
+                <TourismHomePage
+                  destinations={DESTINATIONS}
+                  reviews={reviews}
+                  onAddReview={handleAddReview}
+                />
+              }
+            />
+            <Route
+              path="destinations"
+              element={<DestinationsListingPage destinations={DESTINATIONS} />}
+            />
+            <Route
+              path="category/:categorySlug"
+              element={<DestinationsListingPage destinations={DESTINATIONS} />}
+            />
+            <Route
+              path="destinations/:slug"
+              element={<DestinationDetailsPage destinations={DESTINATIONS} />}
+            />
+            <Route
+              path="donate/:slug"
+              element={<TempleDonationFormPage destinations={DESTINATIONS} />}
+            />
+            <Route
+              path="donate/:slug/payment"
+              element={<DemoPaymentPage destinations={DESTINATIONS} />}
+            />
+            <Route
+              path="donate/:slug/confirm"
+              element={<DemoConfirmationPage destinations={DESTINATIONS} />}
+            />
+            <Route
+              path="donate/:slug/success"
+              element={<DonationSuccessPage destinations={DESTINATIONS} />}
+            />
+            <Route
+              path="donate/:slug/receipt"
+              element={<DonationReceiptPage destinations={DESTINATIONS} />}
+            />
+            <Route
+              path="*"
+              element={
+                <TourismHomePage
+                  destinations={DESTINATIONS}
+                  reviews={reviews}
+                  onAddReview={handleAddReview}
+                />
+              }
+            />
+          </Routes>
+        </DonationProvider>
       </main>
 
       <footer className="border-t border-[#E5E7EB] bg-[#FFF7F7]">

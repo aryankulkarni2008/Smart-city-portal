@@ -98,17 +98,31 @@ export default function DestinationsListingPage({ destinations }) {
         </div>
       </div>
 
+      {selectedCategory === "Famous Temples" && (
+        <div className="rounded-2xl border border-[#FEE2E2] bg-[#FEF2F2] px-4 py-3.5 sm:px-5 flex flex-wrap items-center justify-between gap-2">
+          <p className="text-xs sm:text-sm font-medium text-[#1F2937]">
+            Explore all 10 renowned temples in Ahilyanagar. Click{" "}
+            <strong className="text-[#B91C1C]">View Details</strong> on any temple to read visitor
+            information or try the <strong className="text-[#B91C1C]">Demo Temple Donation</strong>{" "}
+            feature.
+          </p>
+          <span className="rounded-full bg-white border border-[#FCA5A5] px-3 py-1 text-[11px] font-bold uppercase tracking-wide text-[#B91C1C]">
+            Demo Donation Enabled
+          </span>
+        </div>
+      )}
+
       <div className="rounded-2xl border border-[#E5E7EB] bg-[#FFF7F7] p-4 sm:p-5 space-y-4">
         <div className="tourism-listing-filters">
           <div className="tourism-listing-search relative">
-            <Search className="h-4 w-4 text-[#6B7280] absolute left-3 top-1/2 -translate-y-1/2" />
+            <Search className="h-4 w-4 text-[#6B7280] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
             <input
               type="text"
               value={searchText}
               onChange={(e) => setSearchText(e.target.value)}
               placeholder="Search by name, category or location..."
               aria-label="Search destinations"
-              className="w-full rounded-lg border border-[#E5E7EB] bg-white pl-9 pr-3 py-2 text-sm text-[#1F2937] focus:border-[#DC2626] focus:outline-none"
+              className="h-[42px] w-full rounded-lg border border-[#E5E7EB] bg-white pl-9 pr-3 text-sm text-[#1F2937] focus:border-[#DC2626] focus:outline-none"
             />
           </div>
 
@@ -117,7 +131,7 @@ export default function DestinationsListingPage({ destinations }) {
               value={selectedCategory}
               onChange={(e) => setSelectedCategory(e.target.value)}
               aria-label="Filter by category"
-              className="w-full rounded-lg border border-[#E5E7EB] bg-white px-3 py-2 text-sm text-[#1F2937] focus:border-[#DC2626] focus:outline-none"
+              className="h-[42px] w-full rounded-lg border border-[#E5E7EB] bg-white px-3 text-sm text-[#1F2937] focus:border-[#DC2626] focus:outline-none"
             >
               <option value="All">All Categories</option>
               {TOURISM_CATEGORIES.map((c) => (
@@ -128,12 +142,12 @@ export default function DestinationsListingPage({ destinations }) {
             </select>
           </div>
 
-          <div className="flex gap-2">
+          <div className="flex items-center gap-2">
             <select
               value={sortBy}
               onChange={(e) => setSortBy(e.target.value)}
               aria-label="Sort destinations"
-              className="w-full rounded-lg border border-[#E5E7EB] bg-white px-3 py-2 text-sm text-[#1F2937] focus:border-[#DC2626] focus:outline-none"
+              className="h-[42px] min-w-0 flex-1 rounded-lg border border-[#E5E7EB] bg-white px-3 text-sm text-[#1F2937] focus:border-[#DC2626] focus:outline-none"
             >
               <option value="default">Default Order</option>
               <option value="alpha-asc">Name: A to Z</option>
@@ -144,7 +158,7 @@ export default function DestinationsListingPage({ destinations }) {
             <button
               type="button"
               onClick={handleResetAll}
-              className="tourism-btn-secondary shrink-0 inline-flex items-center gap-1.5 rounded-lg px-3.5 py-2 text-xs sm:text-sm font-semibold"
+              className="tourism-btn-secondary h-[42px] shrink-0 inline-flex items-center gap-1.5 rounded-lg px-3.5 text-xs sm:text-sm font-semibold whitespace-nowrap"
             >
               <RotateCcw className="h-3.5 w-3.5" />
               <span>Reset</span>
