@@ -83,7 +83,7 @@ export default function DestinationsListingPage({ destinations }) {
         <div>
           <Link
             to="/tourism"
-            className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-[#DC2626] hover:text-[#B91C1C]"
+            className="tourism-btn-text inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1 text-xs sm:text-sm font-semibold"
           >
             <ArrowLeft className="h-4 w-4" />
             <span>Back to Tourism Home</span>
@@ -99,8 +99,8 @@ export default function DestinationsListingPage({ destinations }) {
       </div>
 
       <div className="rounded-2xl border border-[#E5E7EB] bg-[#FFF7F7] p-4 sm:p-5 space-y-4">
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-3">
-          <div className="md:col-span-2 relative">
+        <div className="tourism-listing-filters">
+          <div className="tourism-listing-search relative">
             <Search className="h-4 w-4 text-[#6B7280] absolute left-3 top-1/2 -translate-y-1/2" />
             <input
               type="text"
@@ -144,7 +144,7 @@ export default function DestinationsListingPage({ destinations }) {
             <button
               type="button"
               onClick={handleResetAll}
-              className="shrink-0 inline-flex items-center gap-1 rounded-lg border border-[#E5E7EB] bg-white px-3 py-2 text-xs font-semibold text-[#1F2937] hover:border-[#DC2626] hover:text-[#DC2626]"
+              className="tourism-btn-secondary shrink-0 inline-flex items-center gap-1.5 rounded-lg px-3.5 py-2 text-xs sm:text-sm font-semibold"
             >
               <RotateCcw className="h-3.5 w-3.5" />
               <span>Reset</span>
@@ -164,10 +164,8 @@ export default function DestinationsListingPage({ destinations }) {
                 key={tab.id}
                 type="button"
                 onClick={() => setPhotoFilter(tab.id)}
-                className={`rounded-full px-3 py-1 text-xs font-semibold transition ${
-                  photoFilter === tab.id
-                    ? "bg-[#DC2626] text-white"
-                    : "bg-white text-[#1F2937] border border-[#E5E7EB] hover:bg-[#FEF2F2]"
+                className={`rounded-full px-3.5 py-1.5 text-xs font-semibold ${
+                  photoFilter === tab.id ? "tourism-btn-primary" : "tourism-pill-secondary"
                 }`}
               >
                 {tab.label}
@@ -186,14 +184,14 @@ export default function DestinationsListingPage({ destinations }) {
           <button
             type="button"
             onClick={handleResetAll}
-            className="inline-flex items-center gap-1.5 rounded-lg bg-[#DC2626] px-4 py-2 text-sm font-semibold text-white hover:bg-[#B91C1C]"
+            className="tourism-btn-primary inline-flex items-center gap-1.5 rounded-lg px-4 py-2 text-sm font-semibold"
           >
             <RotateCcw className="h-4 w-4" />
             <span>Reset All Filters</span>
           </button>
         </div>
       ) : (
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="tourism-cards-grid-3">
           {filteredDestinations.map((dest) => (
             <DestinationCard key={dest.slug} destination={dest} />
           ))}

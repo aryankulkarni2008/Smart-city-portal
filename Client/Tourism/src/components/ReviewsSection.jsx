@@ -88,7 +88,7 @@ export default function ReviewsSection({
           </span>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+        <div className="tourism-ratings-grid">
           {VISHAL_GANPATI_REFERENCE_RATINGS.map((ref) => (
             <div
               key={ref.source}
@@ -105,7 +105,7 @@ export default function ReviewsSection({
                 href={ref.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-3 inline-flex items-center gap-1 text-xs font-semibold text-[#DC2626] hover:text-[#B91C1C]"
+                className="tourism-btn-text mt-3 inline-flex items-center gap-1 self-start rounded-md px-2 py-1 text-xs font-semibold"
               >
                 <span>Source link</span>
                 <ExternalLink className="h-3.5 w-3.5" />
@@ -129,7 +129,7 @@ export default function ReviewsSection({
         </div>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <div className="tourism-two-col-lg">
         <form onSubmit={handleSubmit} className="space-y-4 rounded-xl border border-[#E5E7EB] p-4 sm:p-5">
           <h3 className="text-base font-bold text-[#1F2937]">Add a Review</h3>
 
@@ -146,7 +146,7 @@ export default function ReviewsSection({
             />
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div className="tourism-two-col-sm">
             <div>
               <label className="block text-xs font-semibold text-[#1F2937] mb-1">
                 Select Destination *
@@ -222,7 +222,7 @@ export default function ReviewsSection({
 
           <button
             type="submit"
-            className="rounded-lg bg-[#DC2626] px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-[#B91C1C]"
+            className="tourism-btn-primary rounded-lg px-4 py-2.5 text-sm font-semibold"
           >
             Submit Review
           </button>

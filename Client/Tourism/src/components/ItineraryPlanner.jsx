@@ -146,9 +146,9 @@ export default function ItineraryPlanner({ destinations }) {
         </p>
       </div>
 
-      <div className="mt-5 grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <div className="tourism-two-col-lg mt-5">
         <form onSubmit={handleGenerateItinerary} className="space-y-4">
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div className="tourism-two-col-sm">
             <div>
               <label className="block text-xs font-semibold text-[#1F2937] mb-1.5">
                 <span className="inline-flex items-center gap-1">
@@ -205,7 +205,7 @@ export default function ItineraryPlanner({ destinations }) {
                   href={getGoogleMapsDirectionsUrl(startingLocation, selectedStops)}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 text-xs font-semibold text-[#DC2626] hover:text-[#B91C1C]"
+                  className="tourism-btn-text inline-flex items-center gap-1 rounded-md px-2 py-1 text-xs font-semibold"
                 >
                   <Navigation className="h-3.5 w-3.5" />
                   <span>Open Google Maps</span>
@@ -236,7 +236,7 @@ export default function ItineraryPlanner({ destinations }) {
                         onClick={() => handleMoveStop(idx, -1)}
                         disabled={idx === 0}
                         aria-label="Move up"
-                        className="rounded p-1 text-[#6B7280] hover:bg-[#FEF2F2] hover:text-[#DC2626] disabled:opacity-35"
+                        className="tourism-icon-btn rounded p-1 disabled:opacity-35"
                       >
                         <ArrowUp className="h-3.5 w-3.5" />
                       </button>
@@ -245,7 +245,7 @@ export default function ItineraryPlanner({ destinations }) {
                         onClick={() => handleMoveStop(idx, 1)}
                         disabled={idx === selectedStops.length - 1}
                         aria-label="Move down"
-                        className="rounded p-1 text-[#6B7280] hover:bg-[#FEF2F2] hover:text-[#DC2626] disabled:opacity-35"
+                        className="tourism-icon-btn rounded p-1 disabled:opacity-35"
                       >
                         <ArrowDown className="h-3.5 w-3.5" />
                       </button>
@@ -253,7 +253,7 @@ export default function ItineraryPlanner({ destinations }) {
                         type="button"
                         onClick={() => handleRemoveStop(stop.slug)}
                         aria-label="Remove stop"
-                        className="rounded p-1 text-[#6B7280] hover:bg-[#FEE2E2] hover:text-[#B91C1C]"
+                        className="tourism-icon-btn rounded p-1"
                       >
                         <Trash2 className="h-3.5 w-3.5" />
                       </button>
@@ -273,7 +273,7 @@ export default function ItineraryPlanner({ destinations }) {
           <div className="flex flex-wrap gap-3">
             <button
               type="submit"
-              className="inline-flex items-center gap-2 rounded-lg bg-[#DC2626] px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-[#B91C1C]"
+              className="tourism-btn-primary inline-flex items-center gap-2 rounded-lg px-4 py-2.5 text-sm font-semibold"
             >
               <Compass className="h-4 w-4" />
               <span>Generate Itinerary</span>
@@ -283,9 +283,9 @@ export default function ItineraryPlanner({ destinations }) {
               href={getGoogleMapsDirectionsUrl(startingLocation, selectedStops)}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-lg border border-[#E5E7EB] bg-white px-4 py-2.5 text-sm font-semibold text-[#1F2937] transition hover:border-[#DC2626] hover:text-[#DC2626]"
+              className="tourism-btn-secondary inline-flex items-center gap-2 rounded-lg px-4 py-2.5 text-sm font-semibold"
             >
-              <Navigation className="h-4 w-4 text-[#DC2626]" />
+              <Navigation className="h-4 w-4" />
               <span>Google Maps Navigation</span>
             </a>
           </div>
@@ -332,10 +332,8 @@ export default function ItineraryPlanner({ destinations }) {
                     type="button"
                     disabled={added}
                     onClick={() => handleAddStop(dest)}
-                    className={`shrink-0 inline-flex items-center gap-1 rounded-lg px-2.5 py-1.5 text-xs font-semibold transition ${
-                      added
-                        ? "bg-[#FEF2F2] text-[#6B7280] cursor-default"
-                        : "bg-[#DC2626] text-white hover:bg-[#B91C1C]"
+                    className={`shrink-0 inline-flex items-center gap-1 rounded-lg px-2.5 py-1.5 text-xs font-semibold ${
+                      added ? "tourism-btn-added" : "tourism-btn-primary"
                     }`}
                   >
                     <Plus className="h-3.5 w-3.5" />
@@ -368,14 +366,14 @@ export default function ItineraryPlanner({ destinations }) {
               )}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 rounded-lg bg-[#DC2626] px-3.5 py-2 text-xs font-semibold text-white hover:bg-[#B91C1C]"
+              className="tourism-btn-primary inline-flex items-center gap-1.5 rounded-lg px-3.5 py-2 text-xs font-semibold"
             >
               <Navigation className="h-3.5 w-3.5" />
               <span>Open Route in Google Maps</span>
             </a>
           </div>
 
-          <ol className="grid grid-cols-1 md:grid-cols-2 gap-3">
+          <ol className="tourism-two-col-md">
             {generatedPlan.stops.map((stop, index) => (
               <li
                 key={stop.slug}

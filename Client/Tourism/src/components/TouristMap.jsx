@@ -108,7 +108,7 @@ export default function TouristMap({
         <button
           type="button"
           onClick={onResetMap}
-          className="inline-flex items-center gap-1.5 rounded-lg border border-[#E5E7EB] bg-[#FFF7F7] px-3 py-2 text-xs sm:text-sm font-semibold text-[#B91C1C] transition hover:bg-[#FEE2E2]"
+          className="tourism-btn-secondary inline-flex items-center gap-1.5 rounded-lg px-3.5 py-2 text-xs sm:text-sm font-semibold"
         >
           <RotateCcw className="h-4 w-4" />
           <span>Reset Map</span>
@@ -125,10 +125,8 @@ export default function TouristMap({
               key={cat}
               type="button"
               onClick={() => onSelectCategory(cat)}
-              className={`rounded-full px-3.5 py-1.5 text-xs font-semibold transition ${
-                active
-                  ? "bg-[#DC2626] text-white"
-                  : "bg-[#FEF2F2] text-[#1F2937] hover:bg-[#FEE2E2]"
+              className={`rounded-full px-3.5 py-1.5 text-xs font-semibold ${
+                active ? "tourism-btn-primary" : "tourism-pill-soft"
               }`}
             >
               {shortLabel}
@@ -137,8 +135,8 @@ export default function TouristMap({
         })}
       </div>
 
-      <div className="mt-4 grid grid-cols-1 lg:grid-cols-3 gap-4">
-        <div className="lg:col-span-2 h-[380px] sm:h-[440px] w-full overflow-hidden rounded-xl border border-[#E5E7EB] z-0">
+      <div className="tourism-map-grid mt-4">
+        <div className="h-[380px] sm:h-[440px] w-full overflow-hidden rounded-xl border border-[#E5E7EB] z-0">
           <MapContainer
             center={AHILYANAGAR_CENTER}
             zoom={9}
@@ -178,7 +176,7 @@ export default function TouristMap({
                     <h4 className="text-sm font-bold text-[#1F2937] leading-tight">{dest.name}</h4>
                     <Link
                       to={`/tourism/destinations/${dest.slug}`}
-                      className="inline-block rounded-md bg-[#DC2626] px-2.5 py-1 text-xs font-semibold text-white hover:bg-[#B91C1C]"
+                      className="tourism-btn-primary inline-block rounded-md px-2.5 py-1 text-xs font-semibold"
                     >
                       View Details
                     </Link>
@@ -205,10 +203,8 @@ export default function TouristMap({
                 key={dest.slug}
                 type="button"
                 onClick={() => onSelectDestination && onSelectDestination(dest)}
-                className={`w-full text-left rounded-lg border p-2.5 transition ${
-                  isSelected
-                    ? "border-[#DC2626] bg-[#FEF2F2]"
-                    : "border-[#E5E7EB] bg-white hover:border-[#FCA5A5]"
+                className={`w-full text-left rounded-lg p-2.5 transition ${
+                  isSelected ? "tourism-map-item-active" : "tourism-map-item"
                 }`}
               >
                 <div className="flex items-start justify-between gap-2">

@@ -34,7 +34,7 @@ export default function DestinationDetailsPage({ destinations }) {
         </p>
         <Link
           to="/tourism/destinations"
-          className="inline-flex items-center gap-1.5 rounded-lg bg-[#DC2626] px-4 py-2 text-sm font-semibold text-white hover:bg-[#B91C1C]"
+          className="tourism-btn-primary inline-flex items-center gap-1.5 rounded-lg px-4 py-2 text-sm font-semibold"
         >
           <ArrowLeft className="h-4 w-4" />
           <span>Back to Destinations</span>
@@ -51,7 +51,7 @@ export default function DestinationDetailsPage({ destinations }) {
     <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-8 space-y-8">
       <Link
         to="/tourism/destinations"
-        className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#DC2626] hover:text-[#B91C1C]"
+        className="tourism-btn-text inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1 text-sm font-semibold"
       >
         <ArrowLeft className="h-4 w-4" />
         <span>Back to Destinations</span>
@@ -99,7 +99,7 @@ export default function DestinationDetailsPage({ destinations }) {
                 href={getGoogleMapsSearchUrl(destination)}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-lg bg-[#DC2626] px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-[#B91C1C]"
+                className="tourism-btn-primary inline-flex items-center gap-2 rounded-lg px-4 py-2.5 text-sm font-semibold"
               >
                 <Navigation className="h-4 w-4" />
                 <span>Get Directions</span>
@@ -107,7 +107,7 @@ export default function DestinationDetailsPage({ destinations }) {
             </div>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 rounded-xl border border-[#E5E7EB] bg-[#FFF7F7] p-4">
+          <div className="tourism-two-col-sm rounded-xl border border-[#E5E7EB] bg-[#FFF7F7] p-4">
             {destination.visitingHours && (
               <div className="flex items-start gap-2.5">
                 <Clock className="h-4 w-4 text-[#DC2626] shrink-0 mt-0.5" />
@@ -178,7 +178,7 @@ export default function DestinationDetailsPage({ destinations }) {
       {relatedDestinations.length > 0 && (
         <section className="space-y-4">
           <h2 className="text-xl sm:text-2xl font-bold text-[#1F2937]">Related Destinations</h2>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          <div className="tourism-cards-grid-3">
             {relatedDestinations.map((rel) => (
               <DestinationCard key={rel.slug} destination={rel} />
             ))}

@@ -36,33 +36,29 @@ export default function TourismModuleApp() {
   }
 
   return (
-    <div className="min-h-screen flex flex-col bg-white text-[#1F2937]">
-      <header className="sticky top-0 z-30 border-b border-[#E5E7EB] bg-white/95 backdrop-blur-sm">
-        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 sm:px-6 lg:px-8 py-3">
-          <Link to="/tourism" className="flex items-center gap-2">
-            <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#DC2626] text-white">
+    <div className="tourism-module-root min-h-screen flex flex-col bg-white text-[#1F2937]">
+      <header className="sticky top-0 z-30 border-b border-[#E5E7EB] bg-white/95 backdrop-blur-sm shadow-2xs">
+        <div className="tourism-navbar-inner mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <Link to="/tourism" className="tourism-brand-link">
+            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#DC2626] text-white shadow-xs">
               <Compass className="h-5 w-5" />
             </span>
             <div>
-              <p className="text-sm font-extrabold text-[#1F2937] leading-none">
+              <p className="text-sm sm:text-base font-extrabold text-[#1F2937] leading-tight">
                 Ahilyanagar Tourism
               </p>
-              <p className="text-[11px] font-medium text-[#6B7280]">
+              <p className="text-xs font-medium text-[#6B7280] leading-tight mt-0.5">
                 Smart City Tourism Module
               </p>
             </div>
           </Link>
 
-          <nav aria-label="Tourism Navigation" className="flex flex-wrap items-center gap-1 sm:gap-2">
+          <nav aria-label="Tourism Navigation" className="tourism-nav-links">
             <NavLink
               to="/tourism"
               end
               className={({ isActive }) =>
-                `rounded-lg px-3 py-1.5 text-xs sm:text-sm font-semibold transition ${
-                  isActive
-                    ? "bg-[#DC2626] text-white"
-                    : "text-[#1F2937] hover:bg-[#FEF2F2] hover:text-[#DC2626]"
-                }`
+                isActive ? "tourism-nav-link-active" : "tourism-nav-link"
               }
             >
               Home
@@ -70,31 +66,18 @@ export default function TourismModuleApp() {
             <NavLink
               to="/tourism/destinations"
               className={({ isActive }) =>
-                `rounded-lg px-3 py-1.5 text-xs sm:text-sm font-semibold transition ${
-                  isActive
-                    ? "bg-[#DC2626] text-white"
-                    : "text-[#1F2937] hover:bg-[#FEF2F2] hover:text-[#DC2626]"
-                }`
+                isActive ? "tourism-nav-link-active" : "tourism-nav-link"
               }
             >
               Destinations
             </NavLink>
-            <a
-              href="/tourism#map"
-              className="rounded-lg px-3 py-1.5 text-xs sm:text-sm font-semibold text-[#1F2937] hover:bg-[#FEF2F2] hover:text-[#DC2626]"
-            >
+            <a href="/tourism#map" className="tourism-nav-link">
               Map
             </a>
-            <a
-              href="/tourism#itinerary"
-              className="rounded-lg px-3 py-1.5 text-xs sm:text-sm font-semibold text-[#1F2937] hover:bg-[#FEF2F2] hover:text-[#DC2626]"
-            >
+            <a href="/tourism#itinerary" className="tourism-nav-link">
               Itinerary
             </a>
-            <a
-              href="/tourism#reviews"
-              className="rounded-lg px-3 py-1.5 text-xs sm:text-sm font-semibold text-[#1F2937] hover:bg-[#FEF2F2] hover:text-[#DC2626]"
-            >
+            <a href="/tourism#reviews" className="tourism-nav-link">
               Reviews
             </a>
           </nav>
@@ -139,7 +122,7 @@ export default function TourismModuleApp() {
       </main>
 
       <footer className="border-t border-[#E5E7EB] bg-[#FFF7F7]">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+        <div className="tourism-footer-inner mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-8">
           <div>
             <p className="text-sm font-bold text-[#1F2937]">
               Ahilyanagar Tourism Module • Integrated Smart City Management System
@@ -149,14 +132,20 @@ export default function TourismModuleApp() {
               timings, weather and safety rules before travel.
             </p>
           </div>
-          <div className="flex flex-wrap gap-4 text-xs font-semibold text-[#B91C1C]">
-            <Link to="/tourism" className="hover:underline">
+          <div className="flex flex-wrap gap-2 text-xs font-semibold">
+            <Link to="/tourism" className="tourism-btn-text rounded-md px-2.5 py-1 hover:underline">
               Overview
             </Link>
-            <Link to="/tourism/destinations" className="hover:underline">
+            <Link
+              to="/tourism/destinations"
+              className="tourism-btn-text rounded-md px-2.5 py-1 hover:underline"
+            >
               All Destinations
             </Link>
-            <a href="/tourism#itinerary" className="hover:underline">
+            <a
+              href="/tourism#itinerary"
+              className="tourism-btn-text rounded-md px-2.5 py-1 hover:underline"
+            >
               Itinerary Planner
             </a>
           </div>

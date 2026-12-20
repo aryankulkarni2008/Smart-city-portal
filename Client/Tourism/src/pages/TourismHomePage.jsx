@@ -80,7 +80,7 @@ export default function TourismHomePage({ destinations, reviews, onAddReview }) 
 
   return (
     <div className="bg-white text-[#1F2937]">
-      <section className="relative overflow-hidden border-b border-[#E5E7EB]">
+      <section className="tourism-hero-section">
         <img
           src={HERO_IMAGE}
           alt="Shri Vishal Ganpati Mandir and Ahilyanagar tourism heritage"
@@ -88,52 +88,55 @@ export default function TourismHomePage({ destinations, reviews, onAddReview }) 
             e.currentTarget.onerror = null;
             e.currentTarget.src = HERO_FALLBACK_IMAGE;
           }}
-          className="h-[480px] sm:h-[540px] w-full object-cover"
+          className="tourism-hero-bg"
         />
-        <div className="absolute inset-0 bg-[#1F2937]/70" />
+        <div className="tourism-hero-overlay" />
 
-        <div className="absolute inset-0 mx-auto flex max-w-6xl flex-col justify-center px-4 sm:px-6 lg:px-8">
-          <div className="max-w-3xl">
-            <span className="inline-block rounded-full bg-[#DC2626] px-3 py-1 text-xs font-semibold text-white">
+        <div className="tourism-hero-content mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="w-full max-w-4xl">
+            <span className="inline-flex items-center rounded-full bg-[#DC2626] px-3.5 py-1.5 text-xs font-semibold tracking-wide text-white shadow-sm">
               Integrated Smart City Management System • Tourism
             </span>
-            <h1 className="mt-3 text-3xl sm:text-5xl font-extrabold tracking-tight text-white">
+            <h1 className="mt-4 text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-white leading-[1.15]">
               Explore the Beauty of Ahilyanagar
             </h1>
-            <p className="mt-3 text-sm sm:text-lg text-white/90 leading-relaxed">
+            <p className="mt-4 max-w-2xl text-sm sm:text-base lg:text-lg text-white/90 leading-relaxed">
               Discover historical landmarks, spiritual destinations, beautiful gardens, adventurous
               trekking locations and unforgettable experiences across Ahilyanagar.
             </p>
 
-            <form onSubmit={handleSearchSubmit} className="relative mt-6">
-              <div className="flex flex-col sm:flex-row gap-2 rounded-xl bg-white p-2 shadow-lg">
-                <div className="relative flex-1">
-                  <Search className="h-4 w-4 text-[#6B7280] absolute left-3 top-1/2 -translate-y-1/2" />
-                  <input
-                    type="text"
-                    value={heroQuery}
-                    onFocus={() => setShowSuggestions(true)}
-                    onBlur={() => setTimeout(() => setShowSuggestions(false), 180)}
-                    onChange={(e) => {
-                      setHeroQuery(e.target.value);
-                      setShowSuggestions(true);
-                    }}
-                    placeholder="Search by destination name, category or location..."
-                    aria-label="Search destinations by name, category or location"
-                    className="w-full rounded-lg pl-9 pr-3 py-2.5 text-sm text-[#1F2937] focus:outline-none"
-                  />
+            <form onSubmit={handleSearchSubmit} className="relative mt-7 w-full">
+              <div className="tourism-hero-search-row">
+                <div className="tourism-hero-search-box">
+                  <div className="relative flex-1 min-w-0">
+                    <Search className="h-4 w-4 text-[#6B7280] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+                    <input
+                      type="text"
+                      value={heroQuery}
+                      onFocus={() => setShowSuggestions(true)}
+                      onBlur={() => setTimeout(() => setShowSuggestions(false), 180)}
+                      onChange={(e) => {
+                        setHeroQuery(e.target.value);
+                        setShowSuggestions(true);
+                      }}
+                      placeholder="Search by destination name, category or location..."
+                      aria-label="Search destinations by name, category or location"
+                      className="tourism-hero-input"
+                    />
+                  </div>
+                  <button
+                    type="submit"
+                    className="tourism-btn-primary tourism-hero-search-btn"
+                  >
+                    <Search className="h-4 w-4" />
+                    <span>Search</span>
+                  </button>
                 </div>
-                <button
-                  type="submit"
-                  className="inline-flex items-center justify-center gap-1.5 rounded-lg bg-[#DC2626] px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-[#B91C1C]"
-                >
-                  <Search className="h-4 w-4" />
-                  <span>Search</span>
-                </button>
+
                 <button
                   type="button"
                   onClick={handleScrollToCategories}
-                  className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-[#E5E7EB] bg-[#FEF2F2] px-4 py-2.5 text-sm font-semibold text-[#B91C1C] transition hover:bg-[#FEE2E2]"
+                  className="tourism-btn-secondary tourism-hero-explore-btn"
                 >
                   <Compass className="h-4 w-4" />
                   <span>Explore Destinations</span>
@@ -141,19 +144,19 @@ export default function TourismHomePage({ destinations, reviews, onAddReview }) 
               </div>
 
               {showSuggestions && suggestions.length > 0 && (
-                <div className="absolute left-0 right-0 top-full z-20 mt-1.5 rounded-xl border border-[#E5E7EB] bg-white shadow-xl overflow-hidden">
+                <div className="absolute left-0 right-0 top-full z-30 mt-2 rounded-xl border border-[#E5E7EB] bg-white shadow-xl overflow-hidden">
                   {suggestions.map((item) => (
                     <button
                       key={item.slug}
                       type="button"
                       onMouseDown={() => navigate(`/tourism/destinations/${item.slug}`)}
-                      className="flex w-full items-center justify-between gap-2 px-4 py-2.5 text-left text-sm hover:bg-[#FEF2F2] border-b last:border-b-0 border-[#E5E7EB]"
+                      className="flex w-full items-center justify-between gap-2 bg-white px-4 py-2.5 text-left text-sm text-[#1F2937] hover:bg-[#FEF2F2] border-b last:border-b-0 border-[#E5E7EB]"
                     >
                       <div>
                         <p className="font-semibold text-[#1F2937]">{item.name}</p>
                         <p className="text-xs text-[#6B7280]">{item.location}</p>
                       </div>
-                      <span className="rounded-full bg-[#FFF7F7] px-2.5 py-0.5 text-xs font-medium text-[#B91C1C]">
+                      <span className="shrink-0 rounded-full bg-[#FEF2F2] px-2.5 py-0.5 text-xs font-medium text-[#B91C1C]">
                         {item.category}
                       </span>
                     </button>
@@ -167,21 +170,22 @@ export default function TourismHomePage({ destinations, reviews, onAddReview }) 
 
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-10 space-y-14">
         <section aria-label="Tourism Statistics">
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-7 gap-3">
+          <div className="tourism-stats-grid">
             {statItems.map((s) => (
-              <div
-                key={s.label}
-                className="rounded-xl border border-[#E5E7EB] bg-[#FFF7F7] p-3.5 text-center shadow-2xs"
-              >
-                <p className="text-2xl font-extrabold text-[#DC2626]">{s.value}</p>
-                <p className="mt-1 text-xs font-medium text-[#1F2937] leading-snug">{s.label}</p>
+              <div key={s.label} className="tourism-stat-card">
+                <p className="text-2xl sm:text-3xl font-extrabold text-[#DC2626] leading-none tabular-nums">
+                  {s.value}
+                </p>
+                <p className="mt-2 text-xs font-semibold text-[#1F2937] leading-snug">
+                  {s.label}
+                </p>
               </div>
             ))}
           </div>
         </section>
 
-        <section ref={categoriesRef} id="categories" className="space-y-5">
-          <div className="flex flex-wrap items-end justify-between gap-2">
+        <section ref={categoriesRef} id="categories" className="space-y-6">
+          <div className="flex flex-wrap items-end justify-between gap-3">
             <div>
               <h2 className="text-2xl sm:text-3xl font-bold text-[#1F2937]">
                 Tourism Categories
@@ -192,23 +196,23 @@ export default function TourismHomePage({ destinations, reviews, onAddReview }) 
             </div>
             <Link
               to="/tourism/destinations"
-              className="inline-flex items-center gap-1 text-sm font-semibold text-[#DC2626] hover:text-[#B91C1C]"
+              className="tourism-btn-text inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm font-semibold"
             >
               <span>Browse All Destinations</span>
               <ArrowRight className="h-4 w-4" />
             </Link>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
+          <div className="tourism-categories-grid">
             {TOURISM_CATEGORIES.map((cat) => {
               const count = destinations.filter((d) => d.category === cat.name).length;
               return (
                 <div
                   key={cat.id}
-                  className="group flex flex-col justify-between overflow-hidden rounded-xl border border-[#E5E7EB] bg-white shadow-sm transition hover:-translate-y-0.5 hover:shadow-md"
+                  className="group flex h-full flex-col justify-between overflow-hidden rounded-xl border border-[#E5E7EB] bg-white shadow-sm transition hover:-translate-y-0.5 hover:border-[#FCA5A5] hover:shadow-md"
                 >
-                  <div>
-                    <div className="relative h-44 w-full overflow-hidden bg-[#FEF2F2]">
+                  <div className="flex flex-1 flex-col">
+                    <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#FEF2F2]">
                       <img
                         src={cat.image}
                         alt={cat.name}
@@ -219,22 +223,24 @@ export default function TourismHomePage({ destinations, reviews, onAddReview }) 
                         className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
                         loading="lazy"
                       />
-                      <div className="absolute inset-0 bg-[#1F2937]/45" />
-                      <span className="absolute bottom-3 left-3 rounded-full bg-white px-2.5 py-1 text-xs font-bold text-[#B91C1C]">
+                      <div className="absolute inset-0 bg-[#1F2937]/35" />
+                      <span className="absolute bottom-3 left-3 rounded-full bg-white/95 px-2.5 py-1 text-xs font-bold text-[#B91C1C] shadow-xs">
                         {count} {count === 1 ? "Destination" : "Destinations"}
                       </span>
                     </div>
-                    <div className="p-4">
-                      <h3 className="text-base font-bold text-[#1F2937]">{cat.name}</h3>
+                    <div className="flex-1 p-4">
+                      <h3 className="text-base font-bold text-[#1F2937] leading-snug">
+                        {cat.name}
+                      </h3>
                       <p className="mt-1.5 text-xs sm:text-sm text-[#6B7280] leading-relaxed">
                         {cat.shortDescription}
                       </p>
                     </div>
                   </div>
-                  <div className="px-4 pb-4">
+                  <div className="mt-auto px-4 pb-4">
                     <Link
                       to={`/tourism/category/${cat.id}`}
-                      className="inline-flex w-full items-center justify-center gap-1.5 rounded-lg bg-[#DC2626] px-3.5 py-2 text-xs sm:text-sm font-semibold text-white transition hover:bg-[#B91C1C]"
+                      className="tourism-btn-primary inline-flex w-full items-center justify-center gap-1.5 rounded-lg px-3.5 py-2.5 text-sm font-semibold"
                     >
                       <span>View Destinations</span>
                       <ArrowRight className="h-4 w-4" />
@@ -246,7 +252,7 @@ export default function TourismHomePage({ destinations, reviews, onAddReview }) 
           </div>
         </section>
 
-        <section className="space-y-5">
+        <section className="space-y-6">
           <div>
             <h2 className="text-2xl sm:text-3xl font-bold text-[#1F2937]">
               Featured Destinations
@@ -256,21 +262,23 @@ export default function TourismHomePage({ destinations, reviews, onAddReview }) 
             </p>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <div className="tourism-featured-grid">
             {featuredFour.map((item) => (
               <DestinationCard key={item.slug} destination={item} compact />
             ))}
           </div>
         </section>
 
-        <section className="rounded-2xl border border-[#E5E7EB] bg-[#FFF7F7] p-5 sm:p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-          <div className="flex items-start gap-3">
-            <Camera className="h-6 w-6 text-[#DC2626] shrink-0 mt-0.5" />
+        <section className="tourism-photo-banner rounded-2xl border border-[#E5E7EB] bg-[#FFF7F7] p-5 sm:p-6">
+          <div className="flex items-start gap-3.5 max-w-3xl">
+            <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#FEE2E2] text-[#DC2626]">
+              <Camera className="h-5 w-5" />
+            </span>
             <div>
-              <h3 className="text-base font-bold text-[#1F2937]">
+              <h3 className="text-base sm:text-lg font-bold text-[#1F2937]">
                 Photography Locations & Local Studios
               </h3>
-              <p className="text-xs sm:text-sm text-[#6B7280] mt-0.5">
+              <p className="text-xs sm:text-sm text-[#6B7280] mt-1 leading-relaxed">
                 The Photography Locations category separates scenic tourist spots from local
                 photography service providers so you can plan shoots or hire services clearly.
               </p>
@@ -278,7 +286,7 @@ export default function TourismHomePage({ destinations, reviews, onAddReview }) 
           </div>
           <Link
             to="/tourism/category/photography-locations"
-            className="shrink-0 inline-flex items-center gap-1.5 rounded-lg bg-[#DC2626] px-4 py-2 text-xs sm:text-sm font-semibold text-white hover:bg-[#B91C1C]"
+            className="tourism-btn-primary shrink-0 inline-flex items-center justify-center gap-2 rounded-lg px-5 py-2.5 text-sm font-semibold min-h-[44px] whitespace-nowrap"
           >
             <MapPin className="h-4 w-4" />
             <span>Open Photography</span>
