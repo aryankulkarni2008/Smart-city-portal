@@ -1,9 +1,13 @@
 import React, { useState } from 'react';
-import { MapPin, Star, Clock, Sparkles } from 'lucide-react';
+import { useNavigate } from 'react-router-dom';
+import { MapPin, Star, Clock, Sparkles, UtensilsCrossed } from 'lucide-react';
 import { POPULAR_HOTELS } from '../data/popularHotels';
+import { findOrderingHotel } from '../data/orderingHotels';
+import { getHotelPosterUrl } from '../utils/foodVisuals';
 import FoodFilterButtons from './FoodFilterButtons';
 
 export default function PopularPlaces({ onDirections }) {
+  const navigate = useNavigate();
   const [activeFilter, setActiveFilter] = useState('All');
 
   const filtered =
@@ -50,6 +54,8 @@ export default function PopularPlaces({ onDirections }) {
           >
             {filtered.map((hotel) => {
               const isOpen = hotel.status && hotel.status.toLowerCase().includes('open');
+              const orderingTarget = findOrderingHotel(hotel);
+              const fallbackPoster = getHotelPosterUrl({ ...hotel, area: 'Ahilyanagar' });
               return (
                 <article
                   key={hotel.id}
@@ -61,6 +67,10 @@ export default function PopularPlaces({ onDirections }) {
                         src={hotel.image}
                         alt={hotel.name}
                         loading="lazy"
+                        onError={(e) => {
+                          e.currentTarget.onerror = null;
+                          e.currentTarget.src = fallbackPoster;
+                        }}
                         className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
                       />
                       <div className="absolute left-3 top-3 flex flex-wrap gap-1.5">
@@ -109,27 +119,39 @@ export default function PopularPlaces({ onDirections }) {
                         <Clock className="h-3.5 w-3.5 shrink-0 text-brand-primary" aria-hidden="true" />
                         <span>{hotel.hours}</span>
                       </p>
+
+                      <div className="mt-3 flex flex-wrap gap-1">
+                        {hotel.tags.slice(0, 3).map((tag) => (
+                          <span
+                            key={tag}
+                            className="rounded-full bg-surface-pale px-2 py-0.5 text-[10px] font-semibold text-brand-dark"
+                          >
+                            {tag}
+                          </span>
+                        ))}
+                      </div>
                     </div>
                   </div>
 
-                  <div className="flex items-center justify-between border-t border-line bg-surface-veryLight/60 px-5 py-3">
-                    <div className="flex flex-wrap gap-1">
-                      {hotel.tags.slice(0, 2).map((tag) => (
-                        <span
-                          key={tag}
-                          className="rounded-full bg-surface-pale px-2 py-0.5 text-[10px] font-semibold text-brand-dark"
-                        >
-                          {tag}
-                        </span>
-                      ))}
-                    </div>
+                  <div className="flex items-center justify-between gap-3 border-t border-line bg-surface-veryLight/60 px-5 py-3">
                     <button
                       type="button"
                       onClick={() => onDirections(hotel)}
-                      className="inline-flex items-center gap-1.5 rounded-xl bg-brand-primary px-4 py-2 text-xs font-semibold text-surface-white transition-colors hover:bg-brand-dark focus:outline-none focus:ring-2 focus:ring-brand-primary focus:ring-offset-1"
+                      className="hf-btn-secondary inline-flex items-center gap-1.5 rounded-xl px-4 py-2 text-xs font-bold focus:outline-none focus:ring-2 focus:ring-brand-primary focus:ring-offset-1"
                     >
                       <MapPin className="h-3.5 w-3.5" aria-hidden="true" />
                       Directions
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={() =>
+                        navigate(`/hotels-food/order/${orderingTarget?.id || hotel.id}`)
+                      }
+                      className="hf-btn-primary inline-flex items-center gap-1.5 rounded-xl px-4 py-2 text-xs font-bold shadow-sm focus:outline-none focus:ring-2 focus:ring-brand-primary focus:ring-offset-1"
+                    >
+                      <UtensilsCrossed className="h-3.5 w-3.5" aria-hidden="true" />
+                      Order Food
                     </button>
                   </div>
                 </article>

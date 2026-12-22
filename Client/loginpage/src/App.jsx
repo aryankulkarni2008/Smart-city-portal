@@ -59,7 +59,7 @@ export default function App() {
         <Route path="/healthcare" element={<HealthcarePage />} />
         <Route path="/events/*" element={<EventsApp />} />
         <Route path="/education/*" element={<EducationApp />} />
-        <Route path="/hotels-food" element={<HotelsFoodPage />} />
+        <Route path="/hotels-food/*" element={<HotelsFoodPage />} />
         <Route path="/tourism/*" element={<TourismModuleApp />} />
         <Route path="/account" element={<AccountPage />} />
       </Route>

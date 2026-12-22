@@ -1,9 +1,13 @@
-import React, { useState, useRef } from 'react';
-import { X, Search } from 'lucide-react';
+import React, { useEffect, useState, useRef } from 'react';
+import { Link, NavLink, Route, Routes, useLocation, useNavigate } from 'react-router-dom';
+import { Hotel, Search, ShoppingBag, UtensilsCrossed, X } from 'lucide-react';
 import { CATEGORIES, SEATING_PREFERENCES } from './data/categories';
 import { INITIAL_REVIEWS } from './data/reviews';
 import { useLocalStorage } from './hooks/useLocalStorage';
+import { FoodOrderProvider } from './context/FoodOrderContext';
+import { useFoodOrder } from './context/useFoodOrder';
 import HeroBanner from './components/HeroBanner';
+import FoodOrderingPoster from './components/FoodOrderingPoster';
 import StatsStrip from './components/StatsStrip';
 import CategoryGrid from './components/CategoryGrid';
 import ListingCard from './components/ListingCard';
@@ -14,12 +18,18 @@ import HospitalityMap from './components/HospitalityMap';
 import CitizenReviews from './components/CitizenReviews';
 import FlexBusinessBanner from './components/FlexBusinessBanner';
 import MyBookingsPasses from './components/MyBookingsPasses';
+import RecentFoodOrders from './components/RecentFoodOrders';
 import DirectionsModal from './components/DirectionsModal';
 import BankDetailsModal from './components/BankDetailsModal';
 import PinModal from './components/PinModal';
 import PaymentProcessing from './components/PaymentProcessing';
 import PaymentSuccess from './components/PaymentSuccess';
 import PassModal from './components/PassModal';
+import HotelListingPage from './pages/HotelListingPage';
+import FoodMenuPage from './pages/FoodMenuPage';
+import CheckoutPage from './pages/CheckoutPage';
+import FoodDemoPaymentPage from './pages/FoodDemoPaymentPage';
+import FoodPaymentSuccessPage from './pages/FoodPaymentSuccessPage';
 
 const FOOD_TYPE_KEYWORDS = {
   Vegetarian: ['veg', 'pure veg', 'vegetarian', 'eggless', 'thali', 'paneer', 'mithai', 'dhokla'],
@@ -58,7 +68,7 @@ function generateTableAssignment(hotelName, seating, slot) {
   return { tableNo: `T-${tableNum}`, floor };
 }
 
-export default function HotelsFoodPage() {
+function HotelsPortalOverview() {
   // Search & Category State
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedLocation, setSelectedLocation] = useState('All Locations');
@@ -131,7 +141,7 @@ export default function HotelsFoodPage() {
     }, 60);
   };
 
-  // Simulated Payment Flow
+  // Simulated Table Booking Payment Flow
   const handleStartPayment = (draft) => {
     setDraftBooking(draft);
     setPaymentStage('bank');
@@ -178,7 +188,7 @@ export default function HotelsFoodPage() {
     bookings.find((b) => b.status === 'Confirmed') || bookings[0] || null;
 
   return (
-    <div className="min-h-screen bg-surface-white text-text-heading">
+    <>
       {/* Section 1: Hero Heading Box with Search Bar & Explore Now */}
       <HeroBanner
         searchQuery={searchQuery}
@@ -189,6 +199,9 @@ export default function HotelsFoodPage() {
         onFoodTypeChange={setSelectedFoodType}
         onExplore={handleExplore}
       />
+
+      {/* Online Food Ordering Poster / Card Entry */}
+      <FoodOrderingPoster />
 
       {/* Global Explore Results Panel */}
       {exploreResults !== null && (
@@ -281,24 +294,15 @@ export default function HotelsFoodPage() {
         onRegisterBusiness={(entry) => setRegistrations((prev) => [entry, ...prev])}
       />
 
-      {/* Section 10: My Bookings & Passes (LAST section) */}
+      {/* Section 10: My Bookings & Passes */}
       <MyBookingsPasses
         bookings={bookings}
         onViewPass={setActivePassBooking}
         onCancelBooking={handleCancelBooking}
       />
 
-      {/* Portal Footer */}
-      <footer className="border-t border-line bg-surface-white px-4 py-8 text-center sm:px-6 lg:px-8">
-        <div className="mx-auto max-w-7xl">
-          <p className="text-sm font-bold text-text-heading">
-            Ahilyanagar Smart City Portal · Hotels &amp; Food Module
-          </p>
-          <p className="mt-1 text-xs text-text-muted">
-            Ahilyanagar Municipal Corporation (AMC) &amp; Ahilyanagar Smart City Development Corporation Ltd. (ASDCL) · Client-side Demo
-          </p>
-        </div>
-      </footer>
+      {/* Online Food Orders History with Bill Download */}
+      <RecentFoodOrders />
 
       {/* Modals & Payment Flow Overlays */}
       <DirectionsModal place={directionsPlace} onClose={() => setDirectionsPlace(null)} />
@@ -348,6 +352,137 @@ export default function HotelsFoodPage() {
         booking={activePassBooking}
         onClose={() => setActivePassBooking(null)}
       />
+    </>
+  );
+}
+
+function HotelsModuleHeader() {
+  const { cartsByHotel, completedOrders } = useFoodOrder();
+  const navigate = useNavigate();
+
+  const totalCartItems = Object.values(cartsByHotel || {}).reduce((sum, hotelMap) => {
+    const qty = Object.values(hotelMap || {}).reduce(
+      (inner, item) => inner + Number(item.quantity || 0),
+      0
+    );
+    return sum + qty;
+  }, 0);
+
+  const handleOpenOrders = () => {
+    navigate('/hotels-food');
+    setTimeout(() => {
+      document.getElementById('my-food-orders')?.scrollIntoView({ behavior: 'smooth' });
+    }, 80);
+  };
+
+  return (
+    <header className="sticky top-0 z-30 border-b border-line bg-surface-white/95 backdrop-blur-sm">
+      <div className="hotels-navbar-inner mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6 lg:px-8">
+        <Link to="/hotels-food" className="flex items-center gap-2.5 text-text-heading no-underline">
+          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-brand-primary text-surface-white shadow-xs">
+            <Hotel className="h-5 w-5" aria-hidden="true" />
+          </span>
+          <div>
+            <p className="text-sm font-extrabold text-text-heading leading-tight">
+              Ahilyanagar Hotels &amp; Food
+            </p>
+            <p className="text-[11px] font-medium text-text-muted leading-tight">
+              Dining, Stays &amp; Online Food Ordering
+            </p>
+          </div>
+        </Link>
+
+        <nav aria-label="Hotels and Food Navigation" className="flex flex-wrap items-center gap-2">
+          <NavLink
+            to="/hotels-food"
+            end
+            className={({ isActive }) =>
+              `rounded-lg px-3 py-1.5 text-xs font-bold transition-colors sm:text-sm ${
+                isActive
+                  ? 'hf-btn-primary'
+                  : 'text-text-heading hover:bg-surface-soft hover:text-brand-primary'
+              }`
+            }
+          >
+            Portal Overview
+          </NavLink>
+
+          <NavLink
+            to="/hotels-food/hotels"
+            className={({ isActive }) =>
+              `inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-bold transition-colors sm:text-sm ${
+                isActive
+                  ? 'hf-btn-primary'
+                  : 'text-text-heading hover:bg-surface-soft hover:text-brand-primary'
+              }`
+            }
+          >
+            <UtensilsCrossed className="h-3.5 w-3.5" aria-hidden="true" />
+            <span>Order Food</span>
+            {totalCartItems > 0 && (
+              <span className="rounded-full bg-surface-pale px-1.5 py-0.5 text-[10px] font-extrabold text-brand-dark">
+                {totalCartItems}
+              </span>
+            )}
+          </NavLink>
+
+          {completedOrders.length > 0 && (
+            <button
+              type="button"
+              onClick={handleOpenOrders}
+              className="inline-flex items-center gap-1 rounded-lg border border-line bg-surface-veryLight px-3 py-1.5 text-xs font-bold text-text-heading hover:border-brand-primary hover:text-brand-primary"
+            >
+              <ShoppingBag className="h-3.5 w-3.5 text-brand-primary" aria-hidden="true" />
+              <span>Orders ({completedOrders.length})</span>
+            </button>
+          )}
+        </nav>
+      </div>
+    </header>
+  );
+}
+
+function HotelsModuleShell() {
+  const { pathname } = useLocation();
+
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }, [pathname]);
+
+  return (
+    <div className="hotels-food-module-root min-h-screen flex flex-col bg-surface-white text-text-heading">
+      <HotelsModuleHeader />
+
+      <div className="flex-1">
+        <Routes>
+          <Route index element={<HotelsPortalOverview />} />
+          <Route path="hotels" element={<HotelListingPage />} />
+          <Route path="order/:hotelId" element={<FoodMenuPage />} />
+          <Route path="order/:hotelId/checkout" element={<CheckoutPage />} />
+          <Route path="order/:hotelId/payment" element={<FoodDemoPaymentPage />} />
+          <Route path="order/:hotelId/success" element={<FoodPaymentSuccessPage />} />
+          <Route path="*" element={<HotelsPortalOverview />} />
+        </Routes>
+      </div>
+
+      <footer className="border-t border-line bg-surface-white px-4 py-8 text-center sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-7xl">
+          <p className="text-sm font-bold text-text-heading">
+            Ahilyanagar Smart City Portal · Hotels &amp; Food Module
+          </p>
+          <p className="mt-1 text-xs text-text-muted">
+            Ahilyanagar Municipal Corporation (AMC) &amp; Ahilyanagar Smart City Development Corporation Ltd. (ASDCL) · Client-side Demo
+          </p>
+        </div>
+      </footer>
     </div>
+  );
+}
+
+export default function HotelsFoodPage() {
+  return (
+    <FoodOrderProvider>
+      <HotelsModuleShell />
+    </FoodOrderProvider>
   );
 }
