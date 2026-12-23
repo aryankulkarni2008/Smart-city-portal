@@ -1,8 +1,10 @@
 import { Droplets, Phone, X } from 'lucide-react';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import AddServiceModal from '../components/healthcare/AddServiceModal';
+import AppointmentBookingFlow from '../components/healthcare/booking/AppointmentBookingFlow';
 import CategoryDetailModal from '../components/healthcare/CategoryDetailModal';
 import CategoryGrid from '../components/healthcare/CategoryGrid';
+import DiagnosticBookingFlow from '../components/healthcare/diagnostic/DiagnosticBookingFlow';
 import HealthcareFooter from '../components/healthcare/HealthcareFooter';
 import HealthCampsSection from '../components/healthcare/HealthCampsSection';
 import HealthMap from '../components/healthcare/HealthMap';
@@ -12,6 +14,15 @@ import StatsPosters from '../components/healthcare/StatsPosters';
 import SundaySpecialistSection from '../components/healthcare/SundaySpecialistSection';
 import Toast from '../components/healthcare/Toast';
 import { INITIAL_HEALTHCARE_DATA } from '../data/healthcare';
+import {
+  BOOKING_CATEGORIES,
+  loadBookedSlots,
+  saveBookedSlot,
+} from '../utils/appointmentBookingHelpers';
+import {
+  loadDiagnosticBookedSlots,
+  saveDiagnosticBookedSlot,
+} from '../utils/diagnosticBookingHelpers';
 import { getNextSunday, MAX_SLOTS_PER_SUNDAY } from '../utils/healthcareHelpers';
 
 const APPOINTMENTS_STORAGE_KEY = 'ahilyanagar_healthcare_appointments_v1';
@@ -26,7 +37,14 @@ function getSlotsStorageKey(sundayIsoKey) {
 export default function HealthcarePage() {
   const [categoriesState, setCategoriesState] = useState(INITIAL_HEALTHCARE_DATA);
   const [activeCategory, setActiveCategory] = useState(null);
+  const [activeBookingCategory, setActiveBookingCategory] = useState(null);
+  const [diagnosticBookingOpen, setDiagnosticBookingOpen] = useState(false);
+  const [bookingInitialSearch, setBookingInitialSearch] = useState('');
   const [scrollToFacilityId, setScrollToFacilityId] = useState(null);
+  const [bookedSlots, setBookedSlots] = useState(() => loadBookedSlots());
+  const [diagnosticBookedSlots, setDiagnosticBookedSlots] = useState(() =>
+    loadDiagnosticBookedSlots()
+  );
 
   const [addServiceOpen, setAddServiceOpen] = useState(false);
   const [addServiceCategory, setAddServiceCategory] = useState('hospitals');
@@ -148,14 +166,85 @@ export default function HealthcarePage() {
   };
 
   const handleSelectSearchResult = (facility) => {
+    if (facility.category === 'diagnostics') {
+      setBookingInitialSearch(facility.name);
+      setDiagnosticBookingOpen(true);
+      return;
+    }
+    if (BOOKING_CATEGORIES.includes(facility.category)) {
+      setBookingInitialSearch(facility.name);
+      setActiveBookingCategory(facility.category);
+      return;
+    }
     setActiveCategory(facility.category);
     setScrollToFacilityId(facility.id);
   };
 
   const handleOpenCategory = (categoryKey) => {
+    if (categoryKey === 'diagnostics') {
+      setBookingInitialSearch('');
+      setDiagnosticBookingOpen(true);
+      return;
+    }
+    if (BOOKING_CATEGORIES.includes(categoryKey)) {
+      setBookingInitialSearch('');
+      setActiveBookingCategory(categoryKey);
+      return;
+    }
     setActiveCategory(categoryKey);
     setScrollToFacilityId(null);
   };
+
+  const handleDiagnosticBookingCompleted = useCallback(
+    (booking) => {
+      const slotKey = saveDiagnosticBookedSlot(
+        booking.centerId,
+        booking.appointmentDate,
+        booking.appointmentTime
+      );
+      setDiagnosticBookedSlots((prev) => (prev.includes(slotKey) ? prev : [...prev, slotKey]));
+
+      setAppointments((prev) => {
+        if (prev.some((item) => item.bookingId === booking.bookingId)) {
+          return prev;
+        }
+        const next = [booking, ...prev];
+        try {
+          localStorage.setItem(APPOINTMENTS_STORAGE_KEY, JSON.stringify(next));
+        } catch {
+          // Ignore storage errors
+        }
+        return next;
+      });
+
+      showToast(`Diagnostic booking ${booking.bookingId} confirmed!`, 'success');
+    },
+    [showToast]
+  );
+
+  const handleCategoryBookingCompleted = useCallback((appointment) => {
+    const slotKey = saveBookedSlot(
+      appointment.doctorId,
+      appointment.appointmentDate,
+      appointment.appointmentTime
+    );
+    setBookedSlots((prev) => (prev.includes(slotKey) ? prev : [...prev, slotKey]));
+
+    setAppointments((prev) => {
+      if (prev.some((item) => item.appointmentId === appointment.appointmentId)) {
+        return prev;
+      }
+      const next = [appointment, ...prev];
+      try {
+        localStorage.setItem(APPOINTMENTS_STORAGE_KEY, JSON.stringify(next));
+      } catch {
+        // Ignore storage errors
+      }
+      return next;
+    });
+
+    showToast(`Appointment ${appointment.appointmentId} confirmed!`, 'success');
+  }, [showToast]);
 
   const handleOpenAddService = (categoryKey) => {
     setAddServiceCategory(categoryKey);
@@ -209,8 +298,36 @@ export default function HealthcarePage() {
     <div className="min-h-screen bg-white text-[#1F2937]">
       <Toast toast={toast} onDismiss={dismissToast} />
 
-      <main>
-        {/* 1. Hero */}
+      {diagnosticBookingOpen ? (
+        <main>
+          <DiagnosticBookingFlow
+            initialSearch={bookingInitialSearch}
+            initialArea={filters.area}
+            bookedSlots={diagnosticBookedSlots}
+            onCloseToMain={() => {
+              setDiagnosticBookingOpen(false);
+              setBookingInitialSearch('');
+            }}
+            onBookingCompleted={handleDiagnosticBookingCompleted}
+          />
+        </main>
+      ) : activeBookingCategory ? (
+        <main>
+          <AppointmentBookingFlow
+            category={activeBookingCategory}
+            initialSearch={bookingInitialSearch}
+            initialArea={filters.area}
+            bookedSlots={bookedSlots}
+            onCloseToMain={() => {
+              setActiveBookingCategory(null);
+              setBookingInitialSearch('');
+            }}
+            onAppointmentCompleted={handleCategoryBookingCompleted}
+          />
+        </main>
+      ) : (
+        <main>
+          {/* 1. Hero */}
         <HeroSection
           filters={filters}
           onFiltersChange={setFilters}
@@ -252,7 +369,8 @@ export default function HealthcarePage() {
 
         {/* 7. Upcoming Free Civic Health Camps */}
         <HealthCampsSection />
-      </main>
+        </main>
+      )}
 
       {/* 8. Footer */}
       <HealthcareFooter onSelectZone={handleSelectZoneFromFooter} />
