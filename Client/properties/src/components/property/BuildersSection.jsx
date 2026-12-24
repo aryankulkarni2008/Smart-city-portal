@@ -1,10 +1,12 @@
 import React from "react";
 import { Hammer, ArrowRight } from "lucide-react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useLocation } from "react-router-dom";
 import BuilderCard from "./BuilderCard";
+import { getPropertyCategoryPath } from "../../utils/propertyRoutes";
 
 export default function BuildersSection({ builders }) {
   const navigate = useNavigate();
+  const location = useLocation();
 
   return (
     <section className="my-12">
@@ -24,8 +26,8 @@ export default function BuildersSection({ builders }) {
 
         <button
           type="button"
-          onClick={() => navigate("/category/builders-construction")}
-          className="inline-flex items-center gap-1.5 rounded-lg bg-[#FEF2F2] hover:bg-[#FEE2E2] text-[#DC2626] border border-[#FEE2E2] text-xs font-semibold px-4 py-2.5 transition"
+          onClick={() => navigate(getPropertyCategoryPath("builders-construction", location.pathname))}
+          className="prop-btn-secondary inline-flex items-center gap-1.5 rounded-lg bg-[#FFFFFF] hover:bg-[#FEF2F2] text-[#DC2626] hover:text-[#B91C1C] border border-[#DC2626] text-xs font-semibold px-4 py-2.5 transition"
         >
           View All Builders
           <ArrowRight className="w-3.5 h-3.5" />

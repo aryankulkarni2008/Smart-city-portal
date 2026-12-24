@@ -1,17 +1,19 @@
 import React from "react";
 import { ShieldCheck, ArrowUpRight, Sparkles } from "lucide-react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useLocation } from "react-router-dom";
 import { CURATED_ADVERTISEMENTS } from "../../data/ahilyanagarPropertyData";
+import { getPropertyCategoryPath } from "../../utils/propertyRoutes";
 
 export default function CuratedAdPosters({ properties, onViewDetails }) {
   const navigate = useNavigate();
+  const location = useLocation();
 
   const handleViewProperty = (ad) => {
     const matched = properties.find((p) => p.id === ad.propertyId);
     if (matched) {
       onViewDetails(matched);
     } else {
-      navigate(`/category/${ad.categoryId}`);
+      navigate(getPropertyCategoryPath(ad.categoryId, location.pathname));
     }
   };
 
@@ -78,7 +80,7 @@ export default function CuratedAdPosters({ properties, onViewDetails }) {
               </button>
               <button
                 type="button"
-                onClick={() => navigate(`/category/${ad.categoryId}`)}
+                onClick={() => navigate(getPropertyCategoryPath(ad.categoryId, location.pathname))}
                 className="rounded-lg bg-[#FEF2F2] hover:bg-[#FEE2E2] text-[#DC2626] border border-[#FEE2E2] text-xs font-semibold px-3 py-2.5 transition"
               >
                 Explore

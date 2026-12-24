@@ -11,11 +11,33 @@ const STORAGE_SAVED_KEY = "ahilyanagar_smart_city_saved_ids_v1";
 
 const PropertyContext = createContext(null);
 
+function mergeSeedProperties(savedList) {
+  if (!Array.isArray(savedList) || savedList.length === 0) {
+    return INITIAL_PROPERTIES;
+  }
+
+  const seedById = new Map(INITIAL_PROPERTIES.map((item) => [item.id, item]));
+  const existingIds = new Set();
+
+  // Preserve custom user listings and valid cached entries while refreshing incomplete seed data.
+  const merged = savedList.map((item) => {
+    existingIds.add(item.id);
+    const seedMatch = seedById.get(item.id);
+    if (seedMatch && (!item.locality || item.locality === "Not provided" || item.priceAmount === null)) {
+      return seedMatch;
+    }
+    return item;
+  });
+
+  const missingSeeds = INITIAL_PROPERTIES.filter((seed) => !existingIds.has(seed.id));
+  return [...merged, ...missingSeeds];
+}
+
 export function PropertyProvider({ children }) {
   const [properties, setProperties] = useState(() => {
     try {
       const saved = localStorage.getItem(STORAGE_PROPERTIES_KEY);
-      return saved ? JSON.parse(saved) : INITIAL_PROPERTIES;
+      return saved ? mergeSeedProperties(JSON.parse(saved)) : INITIAL_PROPERTIES;
     } catch {
       return INITIAL_PROPERTIES;
     }

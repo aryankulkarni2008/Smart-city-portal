@@ -170,7 +170,7 @@ export default function PropertyDetailsModal({ item, onClose }) {
             {telHref && (
               <a
                 href={`tel:${telHref}`}
-                className="inline-flex items-center gap-2 rounded-lg bg-brand-primary px-4 py-2.5 text-xs font-semibold text-surface-white transition hover:bg-brand-dark"
+                className="prop-btn-primary inline-flex items-center gap-2 rounded-lg bg-brand-primary px-4 py-2.5 text-xs font-semibold text-surface-white transition hover:bg-brand-dark"
               >
                 <Phone className="h-4 w-4" aria-hidden="true" />
                 Call {item.contact}
@@ -191,7 +191,7 @@ export default function PropertyDetailsModal({ item, onClose }) {
               href={mapsDirectionsUrl}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-2 rounded-lg border border-line bg-surface-white px-4 py-2.5 text-xs font-semibold text-text-heading transition hover:border-brand-primary hover:bg-surface-veryLight hover:text-brand-primary"
+              className="prop-link-outline inline-flex items-center gap-2 rounded-lg border border-line bg-surface-white px-4 py-2.5 text-xs font-semibold text-text-heading transition hover:border-brand-primary hover:bg-surface-veryLight hover:text-brand-primary"
             >
               <ExternalLink className="h-4 w-4" aria-hidden="true" />
               Directions

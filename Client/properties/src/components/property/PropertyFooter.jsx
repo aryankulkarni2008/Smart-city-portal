@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useNavigate, useLocation } from "react-router-dom";
 import {
   Building2,
   MapPin,
@@ -9,23 +9,24 @@ import {
   X,
 } from "lucide-react";
 import { POPULAR_LOCALITIES_FOOTER } from "../../data/ahilyanagarPropertyData";
+import { getPropertyHomePath, getPropertyCategoryPath } from "../../utils/propertyRoutes";
 
 const EXPLORE_LINKS = [
-  { label: "Flats & Apartments", to: "/category/flats-apartments" },
-  { label: "Houses & Villas", to: "/category/houses-villas" },
-  { label: "Residential Houses", to: "/category/residential-houses" },
-  { label: "Land & NA Plots", to: "/category/na-plots-land" },
-  { label: "Offices & Showrooms", to: "/category/buildings-offices" },
-  { label: "Boys & Girls PG", to: "/category/boys-pg-hostels" },
+  { label: "Flats & Apartments", categoryId: "flats-apartments" },
+  { label: "Houses & Villas", categoryId: "houses-villas" },
+  { label: "Residential Houses", categoryId: "residential-houses" },
+  { label: "Land & NA Plots", categoryId: "na-plots-land" },
+  { label: "Offices & Showrooms", categoryId: "buildings-offices" },
+  { label: "Boys & Girls PG", categoryId: "boys-pg-hostels" },
 ];
 
 const SERVICE_LINKS = [
-  { label: "MahaRERA Agents", to: "/category/maharera-agents" },
-  { label: "Builders & Construction", to: "/category/builders-construction" },
-  { label: "Retail Shops & Showrooms", to: "/category/retail-shops-showrooms" },
-  { label: "Girls PG & Hostels", to: "/category/girls-pg-hostels" },
-  { label: "Interior Designers & Architects", to: "/category/builders-construction" },
-  { label: "Legal, Loans & Movers", to: "/category/maharera-agents" },
+  { label: "MahaRERA Agents", categoryId: "maharera-agents" },
+  { label: "Builders & Construction", categoryId: "builders-construction" },
+  { label: "Retail Shops & Showrooms", categoryId: "retail-shops-showrooms" },
+  { label: "Girls PG & Hostels", categoryId: "girls-pg-hostels" },
+  { label: "Interior Designers & Architects", categoryId: "builders-construction" },
+  { label: "Legal, Loans & Movers", categoryId: "maharera-agents" },
 ];
 
 const LEGAL_INFO = {
@@ -45,6 +46,8 @@ const LEGAL_INFO = {
 
 export default function PropertyFooter({ onPostPropertyClick, onSelectLocality }) {
   const navigate = useNavigate();
+  const location = useLocation();
+  const homePath = getPropertyHomePath(location.pathname);
   const [legalModal, setLegalModal] = useState(null);
 
   return (
@@ -54,7 +57,7 @@ export default function PropertyFooter({ onPostPropertyClick, onSelectLocality }
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 pb-10 border-b border-gray-700">
           {/* Column 1 — Brand */}
           <div className="space-y-4">
-            <Link to="/" className="inline-flex items-center gap-2.5">
+            <Link to={homePath} className="inline-flex items-center gap-2.5">
               <div className="w-10 h-10 rounded-xl bg-[#DC2626] flex items-center justify-center text-white shadow">
                 <Building2 className="w-5 h-5" />
               </div>
@@ -128,7 +131,7 @@ export default function PropertyFooter({ onPostPropertyClick, onSelectLocality }
               {EXPLORE_LINKS.map((item) => (
                 <li key={item.label}>
                   <Link
-                    to={item.to}
+                    to={getPropertyCategoryPath(item.categoryId, location.pathname)}
                     className="hover:text-[#EF4444] transition inline-flex items-center gap-1.5"
                   >
                     <span className="w-1.5 h-1.5 rounded-full bg-[#DC2626]" />
@@ -148,7 +151,7 @@ export default function PropertyFooter({ onPostPropertyClick, onSelectLocality }
               {SERVICE_LINKS.map((item) => (
                 <li key={item.label}>
                   <Link
-                    to={item.to}
+                    to={getPropertyCategoryPath(item.categoryId, location.pathname)}
                     className="hover:text-[#EF4444] transition inline-flex items-center gap-1.5"
                   >
                     <span className="w-1.5 h-1.5 rounded-full bg-[#DC2626]" />
@@ -202,7 +205,7 @@ export default function PropertyFooter({ onPostPropertyClick, onSelectLocality }
                   if (onSelectLocality) {
                     onSelectLocality(loc.name);
                   } else {
-                    navigate(`/?locality=${encodeURIComponent(loc.name)}`);
+                    navigate(`${homePath}?locality=${encodeURIComponent(loc.name)}`);
                   }
                 }}
                 className="rounded-full bg-gray-800 hover:bg-[#DC2626] text-gray-200 hover:text-white px-3 py-1.5 text-xs font-medium transition"

@@ -1,8 +1,10 @@
-import React, { useState, useMemo, useRef } from "react";
-import { useNavigate, useSearchParams } from "react-router-dom";
+import React, { useState, useMemo, useRef, useEffect } from "react";
+import { useNavigate, useSearchParams, useLocation, useParams } from "react-router-dom";
 import { Plus, X } from "lucide-react";
 import { PROPERTY_CATEGORIES } from "../data/ahilyanagarPropertyData";
 import { usePropertyData } from "../context/PropertyContext";
+import { getPropertyCategoryPath } from "../utils/propertyRoutes";
+import CategoryListingPage from "./CategoryListingPage";
 import PropertySearchPanel from "../components/property/PropertySearchPanel";
 import PropertyStatsRow from "../components/property/PropertyStatsRow";
 import CategoryDirectoryGrid from "../components/property/CategoryDirectoryGrid";
@@ -28,9 +30,30 @@ const DEFAULT_FILTERS = {
 };
 
 export default function HousingPropertyPage() {
+  const { categoryId } = useParams();
+  if (categoryId) {
+    return <CategoryListingPage />;
+  }
+  return <HousingPropertyDashboard />;
+}
+
+function HousingPropertyDashboard() {
   const navigate = useNavigate();
+  const location = useLocation();
   const [searchParams, setSearchParams] = useSearchParams();
   const searchResultsRef = useRef(null);
+
+  useEffect(() => {
+    if (location.state?.scrollToCategories) {
+      const timer = window.setTimeout(() => {
+        document.getElementById("categories-section")?.scrollIntoView({
+          behavior: "smooth",
+          block: "start",
+        });
+      }, 60);
+      return () => window.clearTimeout(timer);
+    }
+  }, [location.state]);
 
   const {
     properties,
@@ -148,7 +171,7 @@ export default function HousingPropertyPage() {
   };
 
   return (
-    <div className="min-h-screen bg-surface-white text-text-heading flex flex-col justify-between">
+    <div className="properties-module-root min-h-screen bg-surface-white text-text-heading flex flex-col justify-between">
       <div>
         <PropertyHeader
           savedCount={savedIds.length}
@@ -259,7 +282,7 @@ export default function HousingPropertyPage() {
               categories={PROPERTY_CATEGORIES}
               countsByCategory={countsByCategory}
               activeCategory={null}
-              onSelectCategory={(id) => navigate(`/category/${id}`)}
+              onSelectCategory={(id) => navigate(getPropertyCategoryPath(id, location.pathname))}
             />
           </div>
 
@@ -302,7 +325,7 @@ export default function HousingPropertyPage() {
           onClose={(savedCatId) => {
             setAddModalCategory(null);
             if (savedCatId) {
-              navigate(`/category/${savedCatId}`);
+              navigate(getPropertyCategoryPath(savedCatId, location.pathname));
             }
           }}
           onAddProperty={addProperty}

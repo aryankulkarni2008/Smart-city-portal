@@ -50,7 +50,7 @@ export default function CategoryDirectoryGrid({ categories, countsByCategory, ac
                     e.stopPropagation();
                     onSelectCategory(cat.id);
                   }}
-                  className="w-full inline-flex items-center justify-center gap-1.5 rounded-lg bg-[#DC2626] hover:bg-[#B91C1C] text-white text-xs font-semibold py-2.5 transition"
+                  className="prop-btn-primary w-full inline-flex items-center justify-center gap-1.5 rounded-lg bg-[#DC2626] hover:bg-[#B91C1C] text-white text-xs font-semibold py-2.5 transition"
                 >
                   Explore
                   <ArrowRight className="w-3.5 h-3.5" />

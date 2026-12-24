@@ -1,6 +1,6 @@
 
 import React, { useState } from "react";
-import { Routes, Route, Navigate } from "react-router-dom";
+import { Routes, Route, Navigate, useLocation } from "react-router-dom";
 
 import Navbar from "./components/Navbar";
 
@@ -18,6 +18,8 @@ import ProviderDetailsPage from "./pages/ProviderDetailsPage";
 
 import ServiceRequestForm from "./components/ServiceRequestForm";
 import BookingForm from "./components/BookingForm";
+import HomeServicesFooter from "./components/HomeServicesFooter";
+import EmergencyFooter from "./components/EmergencyFooter";
 
 import {
   INITIAL_DEMO_PROVIDERS,
@@ -25,6 +27,7 @@ import {
 } from "./data/homeServicesDemoData";
 
 export default function App() {
+  const location = useLocation();
   const [providers, setProviders] = useState(INITIAL_DEMO_PROVIDERS);
   const [reviews, setReviews] = useState(INITIAL_DEMO_REVIEWS);
   const [bookings, setBookings] = useState([]);
@@ -36,6 +39,9 @@ export default function App() {
 
   const [viewMode, setViewMode] = useState("home");
 
+  const isEmergencyRoute =
+    location.pathname === "/emergency" || location.pathname.startsWith("/emergency/");
+
   const openCategory = (slug) => {
     setActiveCategorySlug(slug);
     setViewMode("listing");
@@ -46,10 +52,27 @@ export default function App() {
     setViewMode("details");
   };
 
+  const navigateFromFooter = (target) => {
+    let sectionId;
+    if (target === "all-services" || target === "feedback") {
+      setViewMode("home");
+      sectionId = target === "all-services" ? "home-service-categories" : "home-service-feedback";
+    } else {
+      setActiveCategorySlug("plumber");
+      setViewMode("listing");
+      sectionId = "service-providers";
+    }
+
+    window.setTimeout(() => {
+      document.getElementById(sectionId)?.scrollIntoView({ block: "start" });
+    }, 0);
+  };
+
   return (
-    <div className="min-h-screen bg-white text-[#1F2937]">
+    <div className="min-h-screen flex flex-col bg-white text-[#1F2937]">
       <Navbar />
 
+      <div className="flex-1">
       <Routes>
         <Route
           index
@@ -124,6 +147,13 @@ export default function App() {
           element={<Navigate to="/home-services" replace />}
         />
       </Routes>
+      </div>
+
+      {isEmergencyRoute ? (
+        <EmergencyFooter />
+      ) : (
+        <HomeServicesFooter onNavigate={navigateFromFooter} />
+      )}
 
       {/* Service Request Modal */}
       {requestProvider && (

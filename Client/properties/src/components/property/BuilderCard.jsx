@@ -72,7 +72,7 @@ export default function BuilderCard({ builder }) {
       <div className="px-5 pb-5 grid grid-cols-2 gap-2.5">
         <a
           href={`tel:${telHref}`}
-          className="inline-flex items-center justify-center gap-1.5 rounded-lg bg-[#DC2626] hover:bg-[#B91C1C] text-white text-xs font-semibold py-2.5 transition"
+          className="prop-btn-primary inline-flex items-center justify-center gap-1.5 rounded-lg bg-[#DC2626] hover:bg-[#B91C1C] text-[#FFFFFF] text-xs font-semibold py-2.5 transition"
         >
           <Phone className="w-3.5 h-3.5" />
           Call {builder.contact}
@@ -83,7 +83,7 @@ export default function BuilderCard({ builder }) {
           )}`}
           target="_blank"
           rel="noreferrer"
-          className="inline-flex items-center justify-center gap-1.5 rounded-lg bg-[#FEF2F2] hover:bg-[#FEE2E2] text-[#DC2626] border border-[#FEE2E2] text-xs font-semibold py-2.5 transition"
+          className="prop-btn-secondary inline-flex items-center justify-center gap-1.5 rounded-lg bg-[#FFFFFF] hover:bg-[#FEF2F2] text-[#DC2626] hover:text-[#B91C1C] border border-[#DC2626] text-xs font-semibold py-2.5 transition"
         >
           <MessageCircle className="w-3.5 h-3.5" />
           WhatsApp

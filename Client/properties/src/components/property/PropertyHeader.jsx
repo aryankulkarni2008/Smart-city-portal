@@ -1,6 +1,7 @@
 import React from "react";
 import { Link, useLocation } from "react-router-dom";
 import { Building2, Heart, Plus } from "lucide-react";
+import { getPropertyHomePath } from "../../utils/propertyRoutes";
 
 export default function PropertyHeader({
   savedCount = 0,
@@ -8,12 +9,17 @@ export default function PropertyHeader({
   onPostPropertyClick,
 }) {
   const location = useLocation();
-  const isHome = location.pathname === "/" || location.pathname === "/housing-property";
+  const homePath = getPropertyHomePath(location.pathname);
+  const isHome =
+    location.pathname === "/" ||
+    location.pathname === "/housing-property" ||
+    location.pathname === "/properties" ||
+    location.pathname === "/properties/";
 
   return (
     <header className="sticky top-0 z-40 border-b border-line bg-surface-white/95 backdrop-blur-md">
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3 sm:px-6 lg:px-8">
-        <Link to="/" className="flex items-center gap-2.5">
+        <Link to={homePath} className="prop-brand-link flex items-center gap-2.5">
           <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand-primary text-surface-white shadow-sm">
             <Building2 className="h-5 w-5" aria-hidden="true" />
           </div>

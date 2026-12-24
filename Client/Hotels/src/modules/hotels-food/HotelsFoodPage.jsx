@@ -1,6 +1,16 @@
 import React, { useEffect, useState, useRef } from 'react';
 import { Link, NavLink, Route, Routes, useLocation, useNavigate } from 'react-router-dom';
-import { Hotel, Search, ShoppingBag, UtensilsCrossed, X } from 'lucide-react';
+import {
+  BookOpen,
+  Coffee,
+  Hotel,
+  MapPin,
+  Phone,
+  Search,
+  ShoppingBag,
+  UtensilsCrossed,
+  X,
+} from 'lucide-react';
 import { CATEGORIES, SEATING_PREFERENCES } from './data/categories';
 import { INITIAL_REVIEWS } from './data/reviews';
 import { useLocalStorage } from './hooks/useLocalStorage';
@@ -66,6 +76,15 @@ function generateTableAssignment(hotelName, seating, slot) {
   }
   const tableNum = ((hash % 24) + 1).toString().padStart(2, '0');
   return { tableNo: `T-${tableNum}`, floor };
+}
+
+function scrollToHospitalityCategories() {
+  window.setTimeout(() => {
+    document.getElementById('categories-section')?.scrollIntoView({
+      behavior: 'smooth',
+      block: 'start',
+    });
+  }, 100);
 }
 
 function HotelsPortalOverview() {
@@ -465,14 +484,91 @@ function HotelsModuleShell() {
         </Routes>
       </div>
 
-      <footer className="border-t border-line bg-surface-white px-4 py-8 text-center sm:px-6 lg:px-8">
-        <div className="mx-auto max-w-7xl">
-          <p className="text-sm font-bold text-text-heading">
-            Ahilyanagar Smart City Portal · Hotels &amp; Food Module
-          </p>
-          <p className="mt-1 text-xs text-text-muted">
-            Ahilyanagar Municipal Corporation (AMC) &amp; Ahilyanagar Smart City Development Corporation Ltd. (ASDCL) · Client-side Demo
-          </p>
+      <footer className="mt-10 w-full border-t border-[#E5E7EB]">
+        <div className="h-1 bg-[#DC2626]" />
+        <div className="bg-[#1F2937] text-white">
+          <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+            <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3">
+              <section>
+                <h2 className="text-lg font-bold">Ahilyanagar Smart City</h2>
+                <p className="mt-1 text-sm font-semibold italic text-white/80">
+                  Hotels, Dining &amp; Hospitality Module
+                </p>
+                <p className="mt-3 text-sm leading-6 text-white/70">
+                  Discover trusted hotels, family restaurants, cafes, bakeries, and local dining spots across Savedi, Tarakpur, Kedgaon, Station Road, and Maliwada.
+                </p>
+              </section>
+
+              <nav aria-label="Hotels and food footer links">
+                <h3 className="text-sm font-bold uppercase tracking-wide text-white">Quick Links</h3>
+                <ul className="mt-4 space-y-3">
+                  <li>
+                    <Link
+                      to="/hotels-food#categories-section"
+                      onClick={scrollToHospitalityCategories}
+                      className="inline-flex items-center gap-2 text-sm text-white/75 transition-colors hover:text-white hover:underline"
+                    >
+                      <Hotel className="h-4 w-4 text-[#FCA5A5]" aria-hidden="true" />
+                      Hotels &amp; Lodges
+                    </Link>
+                  </li>
+                  <li>
+                    <Link
+                      to="/hotels-food#categories-section"
+                      onClick={scrollToHospitalityCategories}
+                      className="inline-flex items-center gap-2 text-sm text-white/75 transition-colors hover:text-white hover:underline"
+                    >
+                      <UtensilsCrossed className="h-4 w-4 text-[#FCA5A5]" aria-hidden="true" />
+                      Veg &amp; Non-Veg Restaurants
+                    </Link>
+                  </li>
+                  <li>
+                    <Link
+                      to="/hotels-food#categories-section"
+                      onClick={scrollToHospitalityCategories}
+                      className="inline-flex items-center gap-2 text-sm text-white/75 transition-colors hover:text-white hover:underline"
+                    >
+                      <Coffee className="h-4 w-4 text-[#FCA5A5]" aria-hidden="true" />
+                      Cafes &amp; Bakeries
+                    </Link>
+                  </li>
+                  <li>
+                    <Link
+                      to="/hotels-food/hotels"
+                      className="inline-flex items-center gap-2 text-sm text-white/75 transition-colors hover:text-white hover:underline"
+                    >
+                      <BookOpen className="h-4 w-4 text-[#FCA5A5]" aria-hidden="true" />
+                      Breakfast &amp; Dining Menus
+                    </Link>
+                  </li>
+                </ul>
+              </nav>
+
+              <section>
+                <h3 className="text-sm font-bold uppercase tracking-wide text-white">
+                  Hospitality Support
+                </h3>
+                <p className="mt-4 flex items-center gap-2 text-sm font-semibold text-white/85">
+                  <Phone className="h-4 w-4 shrink-0 text-[#FCA5A5]" aria-hidden="true" />
+                  <span>
+                    Phone:{" "}
+                    <a href="tel:+919822099200" className="text-white underline-offset-4 hover:text-[#FCA5A5] hover:underline">
+                      +91 98220 99200
+                    </a>{" "}
+                    | Daily: 8:00 AM – 10:00 PM
+                  </span>
+                </p>
+                <p className="mt-2 flex items-center gap-2 text-xs text-white/60">
+                  <MapPin className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                  Ahilyanagar
+                </p>
+              </section>
+            </div>
+
+            <div className="mt-8 border-t border-white/15 pt-5 text-xs text-white/60">
+              © 2026 Ahilyanagar Smart City Portal. All rights reserved.
+            </div>
+          </div>
         </div>
       </footer>
     </div>

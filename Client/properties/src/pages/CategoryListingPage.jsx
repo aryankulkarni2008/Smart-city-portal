@@ -1,5 +1,5 @@
 import React, { useState, useMemo, useEffect } from "react";
-import { useParams, Link, useNavigate } from "react-router-dom";
+import { useParams, Link, useNavigate, useLocation } from "react-router-dom";
 import {
   ArrowLeft,
   ChevronRight,
@@ -21,10 +21,17 @@ import AddPropertyModal from "../components/property/AddPropertyModal";
 import PropertyFooter from "../components/property/PropertyFooter";
 import PropertyHeader from "../components/property/PropertyHeader";
 import SavedPropertiesModal from "../components/property/SavedPropertiesModal";
+import { getPropertyHomePath, getPropertyCategoryPath } from "../utils/propertyRoutes";
 
 export default function CategoryListingPage() {
   const { categoryId } = useParams();
+  return <CategoryListingContent key={categoryId} categoryId={categoryId} />;
+}
+
+function CategoryListingContent({ categoryId }) {
   const navigate = useNavigate();
+  const location = useLocation();
+  const homePath = getPropertyHomePath(location.pathname);
   const {
     properties,
     agents,
@@ -123,18 +130,19 @@ export default function CategoryListingPage() {
 
   if (!categoryMeta) {
     return (
-      <div className="min-h-screen bg-white text-[#1F2937] flex flex-col justify-between">
+      <div className="properties-module-root min-h-screen bg-white text-[#1F2937] flex flex-col justify-between">
         <div className="max-w-3xl mx-auto px-4 py-20 text-center">
           <h1 className="text-2xl font-extrabold text-[#1F2937]">Category Not Found</h1>
           <p className="text-sm text-[#6B7280] mt-2">
             The requested property category does not exist.
           </p>
           <Link
-            to="/"
-            className="mt-5 inline-flex items-center gap-2 rounded-lg bg-[#DC2626] hover:bg-[#B91C1C] text-white text-xs font-semibold px-5 py-2.5 transition"
+            to={homePath}
+            state={{ scrollToCategories: true }}
+            className="prop-btn-primary mt-5 inline-flex items-center gap-2 rounded-lg bg-[#DC2626] hover:bg-[#B91C1C] text-white text-xs font-semibold px-5 py-2.5 transition"
           >
             <ArrowLeft className="w-4 h-4" />
-            Back to Housing &amp; Property Portal
+            Back to Categories
           </Link>
         </div>
         <PropertyFooter onPostPropertyClick={() => setAddModalCategory("choose")} />
@@ -143,7 +151,7 @@ export default function CategoryListingPage() {
   }
 
   return (
-    <div className="min-h-screen bg-surface-white text-text-heading flex flex-col justify-between">
+    <div className="properties-module-root min-h-screen bg-surface-white text-text-heading flex flex-col justify-between">
       <div>
         <PropertyHeader
           savedCount={savedIds.length}
@@ -157,12 +165,12 @@ export default function CategoryListingPage() {
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
             {/* Breadcrumb Navigation */}
             <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-1.5 text-xs text-[#6B7280] mb-4">
-              <Link to="/" className="inline-flex items-center gap-1 hover:text-[#DC2626] font-medium">
+              <Link to={homePath} className="prop-link-muted inline-flex items-center gap-1 hover:text-[#DC2626] font-medium">
                 <Home className="w-3.5 h-3.5" />
                 Home
               </Link>
               <ChevronRight className="w-3.5 h-3.5" />
-              <Link to="/housing-property" className="hover:text-[#DC2626] font-medium">
+              <Link to={homePath} className="prop-link-muted hover:text-[#DC2626] font-medium">
                 Housing &amp; Property
               </Link>
               <ChevronRight className="w-3.5 h-3.5" />
@@ -173,11 +181,12 @@ export default function CategoryListingPage() {
               <div className="max-w-2xl">
                 <div className="flex flex-wrap items-center gap-2.5 mb-2">
                   <Link
-                    to="/"
-                    className="inline-flex items-center gap-1 rounded-lg bg-white border border-[#E5E7EB] hover:border-[#DC2626] text-xs font-semibold text-[#1F2937] px-3 py-1.5 transition"
+                    to={homePath}
+                    state={{ scrollToCategories: true }}
+                    className="prop-link-outline inline-flex items-center gap-1 rounded-lg bg-white border border-[#E5E7EB] hover:border-[#DC2626] text-xs font-semibold text-[#1F2937] px-3 py-1.5 transition"
                   >
                     <ArrowLeft className="w-3.5 h-3.5 text-[#DC2626]" />
-                    All Categories
+                    Back to Categories
                   </Link>
                   <span className="inline-flex items-center rounded-full bg-[#FEF2F2] border border-[#FEE2E2] text-[#DC2626] text-xs font-bold px-3 py-1">
                     {totalShown} {totalShown === 1 ? "Listing" : "Listings"}
@@ -355,7 +364,7 @@ export default function CategoryListingPage() {
           onClose={(savedCatId) => {
             setAddModalCategory(null);
             if (savedCatId && savedCatId !== categoryId) {
-              navigate(`/category/${savedCatId}`);
+              navigate(getPropertyCategoryPath(savedCatId, location.pathname));
             }
           }}
           onAddProperty={addProperty}

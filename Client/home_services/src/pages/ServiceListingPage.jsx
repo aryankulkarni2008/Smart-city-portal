@@ -111,7 +111,7 @@ export default function ServiceListingPage({
           No providers match your current search or filter criteria.
         </div>
       ) : (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+        <div id="service-providers" className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
           {displayed.map((provider) => (
             <ServiceProviderCard
               key={provider.id}

@@ -1,6 +1,13 @@
 import React, { useEffect, useState } from "react";
 import { Link, NavLink, Route, Routes, useLocation } from "react-router-dom";
-import { Compass } from "lucide-react";
+import {
+  Camera,
+  Church,
+  Compass,
+  Landmark,
+  MapPinned,
+  Phone,
+} from "lucide-react";
 import { DESTINATIONS } from "./data/tourismData";
 import { DonationProvider } from "./context/DonationContext";
 import TourismHomePage from "./pages/TourismHomePage";
@@ -13,6 +20,15 @@ import DonationSuccessPage from "./pages/DonationSuccessPage";
 import DonationReceiptPage from "./pages/DonationReceiptPage";
 
 const SESSION_REVIEWS_KEY = "ahilyanagar_tourism_session_reviews_v1";
+
+function scrollToTourismItinerary() {
+  window.setTimeout(() => {
+    document.getElementById("itinerary")?.scrollIntoView({
+      behavior: "smooth",
+      block: "start",
+    });
+  }, 100);
+}
 
 export default function TourismModuleApp() {
   const { pathname } = useLocation();
@@ -149,33 +165,84 @@ export default function TourismModuleApp() {
         </DonationProvider>
       </main>
 
-      <footer className="border-t border-[#E5E7EB] bg-[#FFF7F7]">
-        <div className="tourism-footer-inner mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-8">
-          <div>
-            <p className="text-sm font-bold text-[#1F2937]">
-              Ahilyanagar Tourism Module • Integrated Smart City Management System
-            </p>
-            <p className="text-xs text-[#6B7280] mt-1">
-              Client-side tourism directory for Ahilyanagar district, Maharashtra. Always check local
-              timings, weather and safety rules before travel.
-            </p>
-          </div>
-          <div className="flex flex-wrap gap-2 text-xs font-semibold">
-            <Link to="/tourism" className="tourism-btn-text rounded-md px-2.5 py-1 hover:underline">
-              Overview
-            </Link>
-            <Link
-              to="/tourism/destinations"
-              className="tourism-btn-text rounded-md px-2.5 py-1 hover:underline"
-            >
-              All Destinations
-            </Link>
-            <a
-              href="/tourism#itinerary"
-              className="tourism-btn-text rounded-md px-2.5 py-1 hover:underline"
-            >
-              Itinerary Planner
-            </a>
+      <footer className="mt-10 w-full border-t border-[#E5E7EB]">
+        <div className="h-1 bg-[#DC2626]" />
+        <div className="bg-[#1F2937] text-white">
+          <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+            <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3">
+              <section>
+                <h2 className="text-lg font-bold">Ahilyanagar Smart City</h2>
+                <p className="mt-1 text-sm font-semibold italic text-white/80">
+                  Tourism &amp; Heritage Module
+                </p>
+                <p className="mt-3 text-sm leading-6 text-white/70">
+                  Explore historic forts, temples, museums, scenic viewpoints, and weekend getaways across Ahilyanagar and nearby destinations.
+                </p>
+              </section>
+
+              <nav aria-label="Tourism footer links">
+                <h3 className="text-sm font-bold uppercase tracking-wide text-white">Quick Links</h3>
+                <ul className="mt-4 space-y-3">
+                  <li>
+                    <Link
+                      to="/tourism/category/historical-places"
+                      className="inline-flex items-center gap-2 text-sm text-white/75 transition-colors hover:text-white hover:underline"
+                    >
+                      <Landmark className="h-4 w-4 text-[#FCA5A5]" aria-hidden="true" />
+                      Historical Forts &amp; Monuments
+                    </Link>
+                  </li>
+                  <li>
+                    <Link
+                      to="/tourism/category/famous-temples"
+                      className="inline-flex items-center gap-2 text-sm text-white/75 transition-colors hover:text-white hover:underline"
+                    >
+                      <Church className="h-4 w-4 text-[#FCA5A5]" aria-hidden="true" />
+                      Temples &amp; Spiritual Sites
+                    </Link>
+                  </li>
+                  <li>
+                    <Link
+                      to="/tourism/category/historical-places"
+                      className="inline-flex items-center gap-2 text-sm text-white/75 transition-colors hover:text-white hover:underline"
+                    >
+                      <Camera className="h-4 w-4 text-[#FCA5A5]" aria-hidden="true" />
+                      Museums &amp; Cultural Spots
+                    </Link>
+                  </li>
+                  <li>
+                    <Link
+                      to="/tourism#itinerary"
+                      onClick={scrollToTourismItinerary}
+                      className="inline-flex items-center gap-2 text-sm text-white/75 transition-colors hover:text-white hover:underline"
+                    >
+                      <MapPinned className="h-4 w-4 text-[#FCA5A5]" aria-hidden="true" />
+                      Day Trips &amp; Travel Guides
+                    </Link>
+                  </li>
+                </ul>
+              </nav>
+
+              <section>
+                <h3 className="text-sm font-bold uppercase tracking-wide text-white">
+                  Tourism Helpdesk
+                </h3>
+                <p className="mt-4 flex items-center gap-2 text-sm font-semibold text-white/85">
+                  <Phone className="h-4 w-4 shrink-0 text-[#FCA5A5]" aria-hidden="true" />
+                  <span>
+                    Phone:{" "}
+                    <a href="tel:+919822099300" className="text-white underline-offset-4 hover:text-[#FCA5A5] hover:underline">
+                      +91 98220 99300
+                    </a>{" "}
+                    | Daily: 8:00 AM – 8:00 PM
+                  </span>
+                </p>
+              </section>
+            </div>
+
+            <div className="mt-8 border-t border-white/15 pt-5 text-xs text-white/60">
+              © 2026 Ahilyanagar Smart City Portal. All rights reserved.
+            </div>
           </div>
         </div>
       </footer>

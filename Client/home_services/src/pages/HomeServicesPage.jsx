@@ -47,7 +47,7 @@ export default function HomeServicesPage({
         </div>
       </section>
 
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+      <section id="home-service-categories" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
         <div className="flex flex-wrap items-end justify-between gap-3 mb-6">
           <div>
             <h2 className="text-xl font-bold text-[#1F2937]">Municipal Service Categories</h2>
@@ -118,7 +118,7 @@ export default function HomeServicesPage({
         </section>
       )}
 
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8">
+      <section id="home-service-feedback" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8">
         <div>
           <h2 className="text-xl font-bold text-[#1F2937]">What Citizens Say About Our Services</h2>
           <p className="text-sm text-[#6B7280] mt-1">

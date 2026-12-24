@@ -42,3 +42,116 @@
   z-index: 10;
   font-family: inherit;
 }
+
+/* ==========================================================================
+   Scoped Find Your Home Button & Link Contrast Rules
+   Unlayered specificity beats host-shell element rules (e.g. a { color: #DC2626 })
+   and preserves readable text in normal, hover, focus, and active states.
+   ========================================================================== */
+.properties-module-root .prop-brand-link,
+.properties-module-root a.prop-brand-link {
+  color: #1F2937;
+  text-decoration: none;
+}
+
+.properties-module-root .prop-link-muted,
+.properties-module-root a.prop-link-muted {
+  color: #6B7280;
+  text-decoration: none;
+}
+
+.properties-module-root .prop-link-muted:hover,
+.properties-module-root a.prop-link-muted:hover,
+.properties-module-root .prop-link-muted:focus-visible,
+.properties-module-root a.prop-link-muted:focus-visible {
+  color: #DC2626;
+}
+
+.properties-module-root .prop-link-outline,
+.properties-module-root a.prop-link-outline {
+  background-color: #FFFFFF;
+  color: #1F2937;
+  border: 1px solid #E5E7EB;
+  text-decoration: none;
+}
+
+.properties-module-root .prop-link-outline:hover,
+.properties-module-root a.prop-link-outline:hover,
+.properties-module-root .prop-link-outline:focus,
+.properties-module-root a.prop-link-outline:focus,
+.properties-module-root .prop-link-outline:focus-visible,
+.properties-module-root a.prop-link-outline:focus-visible,
+.properties-module-root .prop-link-outline:active,
+.properties-module-root a.prop-link-outline:active {
+  background-color: #FEF2F2;
+  color: #B91C1C;
+  border-color: #DC2626;
+}
+
+.properties-module-root .prop-btn-primary,
+.properties-module-root a.prop-btn-primary,
+.properties-module-root button.prop-btn-primary {
+  background-color: #DC2626;
+  color: #FFFFFF;
+  border: 1px solid #DC2626;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.properties-module-root .prop-btn-primary:hover,
+.properties-module-root a.prop-btn-primary:hover,
+.properties-module-root button.prop-btn-primary:hover,
+.properties-module-root .prop-btn-primary:focus,
+.properties-module-root a.prop-btn-primary:focus,
+.properties-module-root button.prop-btn-primary:focus,
+.properties-module-root .prop-btn-primary:focus-visible,
+.properties-module-root a.prop-btn-primary:focus-visible,
+.properties-module-root button.prop-btn-primary:focus-visible,
+.properties-module-root .prop-btn-primary:active,
+.properties-module-root a.prop-btn-primary:active,
+.properties-module-root button.prop-btn-primary:active {
+  background-color: #B91C1C;
+  color: #FFFFFF;
+  border-color: #B91C1C;
+}
+
+.properties-module-root .prop-btn-primary:focus-visible,
+.properties-module-root a.prop-btn-primary:focus-visible,
+.properties-module-root button.prop-btn-primary:focus-visible {
+  outline: 2px solid #DC2626;
+  outline-offset: 2px;
+}
+
+.properties-module-root .prop-btn-secondary,
+.properties-module-root a.prop-btn-secondary,
+.properties-module-root button.prop-btn-secondary {
+  background-color: #FFFFFF;
+  color: #DC2626;
+  border: 1px solid #DC2626;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.properties-module-root .prop-btn-secondary:hover,
+.properties-module-root a.prop-btn-secondary:hover,
+.properties-module-root button.prop-btn-secondary:hover,
+.properties-module-root .prop-btn-secondary:focus,
+.properties-module-root a.prop-btn-secondary:focus,
+.properties-module-root button.prop-btn-secondary:focus,
+.properties-module-root .prop-btn-secondary:focus-visible,
+.properties-module-root a.prop-btn-secondary:focus-visible,
+.properties-module-root button.prop-btn-secondary:focus-visible,
+.properties-module-root .prop-btn-secondary:active,
+.properties-module-root a.prop-btn-secondary:active,
+.properties-module-root button.prop-btn-secondary:active {
+  background-color: #FEF2F2;
+  color: #B91C1C;
+  border-color: #DC2626;
+}
+
+.properties-module-root .prop-btn-secondary:focus-visible,
+.properties-module-root a.prop-btn-secondary:focus-visible,
+.properties-module-root button.prop-btn-secondary:focus-visible {
+  outline: 2px solid #DC2626;
+  outline-offset: 2px;
+}
