@@ -12,6 +12,7 @@
   "dependencies": {
     "@hookform/resolvers": "^7.0.9",
     "date-fns": "^4.4.0",
+    "jspdf": "^4.2.1",
     "leaflet": "^1.9.4",
     "lucide-react": "^1.83.0",
     "react": "^19.3.1",

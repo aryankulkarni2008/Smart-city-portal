@@ -7,3 +7,175 @@
     font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   }
 }
+
+/* Override global unlayered anchor rules (e.g. portal shell `a { color: #DC2626 }`)
+   so primary/secondary Blood Bank buttons always keep crisp legible contrast. */
+.blood-btn-primary,
+a.blood-btn-primary,
+a.blood-btn-primary:link,
+a.blood-btn-primary:visited,
+button.blood-btn-primary {
+  background-color: #DC2626 !important;
+  color: #FFFFFF !important;
+  font-weight: 600 !important;
+  border: 1px solid #DC2626 !important;
+}
+
+.blood-btn-primary:hover,
+a.blood-btn-primary:hover,
+button.blood-btn-primary:hover {
+  background-color: #B91C1C !important;
+  color: #FFFFFF !important;
+  border-color: #B91C1C !important;
+}
+
+.blood-btn-primary:focus,
+.blood-btn-primary:focus-visible,
+.blood-btn-primary:active,
+a.blood-btn-primary:focus,
+a.blood-btn-primary:focus-visible,
+a.blood-btn-primary:active,
+button.blood-btn-primary:focus,
+button.blood-btn-primary:focus-visible,
+button.blood-btn-primary:active {
+  background-color: #B91C1C !important;
+  color: #FFFFFF !important;
+  border-color: #B91C1C !important;
+}
+
+.blood-btn-secondary,
+a.blood-btn-secondary,
+button.blood-btn-secondary {
+  background-color: #FFFFFF !important;
+  color: #DC2626 !important;
+  border: 1px solid #DC2626 !important;
+  font-weight: 600 !important;
+}
+
+.blood-btn-secondary:hover,
+.blood-btn-secondary:focus,
+.blood-btn-secondary:focus-visible,
+.blood-btn-secondary:active,
+a.blood-btn-secondary:hover,
+a.blood-btn-secondary:focus,
+a.blood-btn-secondary:active,
+button.blood-btn-secondary:hover,
+button.blood-btn-secondary:focus,
+button.blood-btn-secondary:active {
+  background-color: #FEF2F2 !important;
+  color: #B91C1C !important;
+  border-color: #DC2626 !important;
+}
+
+/* Blood-Drop Payment Processing Animations */
+@keyframes blood-ring-expand {
+  0% {
+    transform: scale(0.72);
+    opacity: 0.78;
+  }
+  70% {
+    transform: scale(1.65);
+    opacity: 0.12;
+  }
+  100% {
+    transform: scale(1.9);
+    opacity: 0;
+  }
+}
+
+.animate-blood-ring-1 {
+  animation: blood-ring-expand 2.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.animate-blood-ring-2 {
+  animation: blood-ring-expand 2.2s cubic-bezier(0.22, 1, 0.36, 1) 0.75s infinite;
+}
+
+.animate-blood-ring-3 {
+  animation: blood-ring-expand 2.2s cubic-bezier(0.22, 1, 0.36, 1) 1.5s infinite;
+}
+
+@keyframes blood-fill-rise {
+  0% {
+    transform: translateY(155px);
+  }
+  100% {
+    transform: translateY(4px);
+  }
+}
+
+.animate-blood-fill-rise {
+  animation: blood-fill-rise 3.8s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+}
+
+@keyframes blood-wave-drift {
+  0% {
+    transform: translateX(0px);
+  }
+  100% {
+    transform: translateX(-140px);
+  }
+}
+
+@keyframes blood-wave-drift-slow {
+  0% {
+    transform: translateX(-140px);
+  }
+  100% {
+    transform: translateX(0px);
+  }
+}
+
+.animate-blood-wave {
+  animation: blood-wave-drift 1.6s linear infinite;
+}
+
+.animate-blood-wave-back {
+  animation: blood-wave-drift-slow 2.3s linear infinite;
+}
+
+@keyframes ecg-draw-sweep {
+  0% {
+    stroke-dashoffset: 640;
+  }
+  75% {
+    stroke-dashoffset: 0;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+.animate-ecg-sweep {
+  stroke-dasharray: 640;
+  stroke-dashoffset: 640;
+  animation: ecg-draw-sweep 1.85s ease-in-out infinite;
+}
+
+@keyframes blood-progress-bar {
+  0% {
+    width: 6%;
+  }
+  100% {
+    width: 100%;
+  }
+}
+
+.animate-blood-progress {
+  animation: blood-progress-bar 3.9s ease-out forwards;
+}
+
+@keyframes blood-check-pop {
+  0% {
+    transform: scale(0.72);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.animate-blood-check-pop {
+  animation: blood-check-pop 0.38s ease-out forwards;
+}
