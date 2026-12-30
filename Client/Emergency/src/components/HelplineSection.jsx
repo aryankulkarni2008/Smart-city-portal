@@ -75,10 +75,10 @@ export default function HelplineSection() {
             type="button"
             onClick={requestLocation}
             disabled={geoState.status === "loading"}
-            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#FEF2F2] text-[#B91C1C] border border-[#DC2626]/30 hover:bg-[#DC2626] hover:text-white transition text-sm font-semibold cursor-pointer disabled:opacity-60"
+            className="emergency-btn-soft inline-flex min-h-[42px] items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#FEF2F2] text-[#B91C1C] border border-[#DC2626]/30 hover:bg-[#DC2626] hover:text-white text-sm font-semibold cursor-pointer disabled:opacity-60 whitespace-nowrap"
           >
-            <MapPin className="w-4 h-4" />
-            {geoState.status === "loading" ? "Requesting Location..." : "Share Live Location"}
+            <MapPin className="w-4 h-4 shrink-0" aria-hidden="true" />
+            <span>{geoState.status === "loading" ? "Requesting Location..." : "Share Live Location"}</span>
           </button>
         </div>
 
@@ -112,11 +112,11 @@ export default function HelplineSection() {
                 key={item.id}
                 type="button"
                 onClick={() => setActiveHelpline(item)}
-                className="flex items-center justify-between p-4 rounded-xl border border-[#E5E7EB] hover:border-[#DC2626] hover:bg-[#FEF2F2]/60 transition text-left cursor-pointer"
+                className="group flex items-center justify-between p-4 rounded-xl border border-[#E5E7EB] hover:border-[#DC2626] hover:bg-[#FEF2F2]/60 hover:shadow-sm transition-all duration-200 text-left cursor-pointer"
               >
                 <div className="flex items-center gap-3.5">
-                  <span className="p-2.5 rounded-xl bg-[#FEF2F2] text-[#DC2626]">
-                    <IconComponent className="w-5 h-5" />
+                  <span className="emergency-icon-badge p-2.5 rounded-xl bg-[#FEF2F2] border border-[#DC2626]/15 text-[#DC2626] shrink-0">
+                    <IconComponent className="w-5 h-5" aria-hidden="true" />
                   </span>
                   <div>
                     <div className="font-semibold text-[#1F2937]">{item.name}</div>
@@ -146,7 +146,7 @@ export default function HelplineSection() {
                 type="button"
                 aria-label="Close modal"
                 onClick={() => setActiveHelpline(null)}
-                className="text-[#6B7280] hover:text-[#1F2937] cursor-pointer"
+                className="emergency-icon-action text-[#6B7280] hover:text-[#DC2626] cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -162,7 +162,7 @@ export default function HelplineSection() {
               <button
                 type="button"
                 onClick={() => setActiveHelpline(null)}
-                className="px-4 py-2 rounded-xl bg-[#DC2626] hover:bg-[#B91C1C] text-white text-sm font-semibold cursor-pointer"
+                className="emergency-btn-primary inline-flex min-h-[40px] items-center justify-center px-4 py-2 rounded-xl bg-[#DC2626] hover:bg-[#B91C1C] text-white text-sm font-semibold cursor-pointer"
               >
                 Close
               </button>

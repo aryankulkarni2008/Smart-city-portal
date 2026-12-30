@@ -21,7 +21,7 @@ export const INITIAL_DIWALI_MARTS = [
     address: "Shop No. 10, Miskin Nagar, behind Ganga Udyan Road, Savedi, Ahilyanagar.",
     description: "Listed as a fireworks store offering branded fireworks and wholesale pricing.",
     reportedHours: "Open 24 hours",
-    image: "[https://images.unsplash.com/photo-1514222134-b57cbb8ce073?auto=format&fit=crop&w=800&q=80](https://images.unsplash.com/photo-1514222134-b57cbb8ce073?auto=format&fit=crop&w=800&q=80)",
+    image: "https://images.unsplash.com/photo-1514222134-b57cbb8ce073?auto=format&fit=crop&w=800&q=80",
   },
   {
     id: "dm-2",
@@ -31,7 +31,7 @@ export const INITIAL_DIWALI_MARTS = [
     address: "Shop No. 10, Professor Colony Chowk Road, near Golds Gym, opposite Sony Gifts, Upnagar Fataka Market, Savedi, Ahilyanagar.",
     description: "Firecrackers, sparklers and delivery options are listed.",
     reportedHours: "9 AM–9 PM",
-    image: "[https://images.unsplash.com/photo-1514222134-b57cbb8ce073?auto=format&fit=crop&w=800&q=80](https://images.unsplash.com/photo-1514222134-b57cbb8ce073?auto=format&fit=crop&w=800&q=80)",
+    image: "https://images.unsplash.com/photo-1514222134-b57cbb8ce073?auto=format&fit=crop&w=800&q=80",
   },
   {
     id: "dm-3",
@@ -41,7 +41,7 @@ export const INITIAL_DIWALI_MARTS = [
     address: "Shop No. 2, Manmad Road, near Rajdeep Hotel, Ahilyanagar.",
     description: "Listed fireworks supplier.",
     reportedHours: "Open 24 hours",
-    image: "[https://images.unsplash.com/photo-1514222134-b57cbb8ce073?auto=format&fit=crop&w=800&q=80](https://images.unsplash.com/photo-1514222134-b57cbb8ce073?auto=format&fit=crop&w=800&q=80)",
+    image: "https://images.unsplash.com/photo-1514222134-b57cbb8ce073?auto=format&fit=crop&w=800&q=80",
   },
   {
     id: "dm-4",
@@ -51,7 +51,7 @@ export const INITIAL_DIWALI_MARTS = [
     address: "Ahilyanagar–Daund Road, Arangaon.",
     description: "Wholesale and bulk fireworks supplier.",
     reportedHours: "9 AM–10 PM",
-    image: "[https://images.unsplash.com/photo-1514222134-b57cbb8ce073?auto=format&fit=crop&w=800&q=80](https://images.unsplash.com/photo-1514222134-b57cbb8ce073?auto=format&fit=crop&w=800&q=80)",
+    image: "https://images.unsplash.com/photo-1514222134-b57cbb8ce073?auto=format&fit=crop&w=800&q=80",
   },
   {
     id: "dm-5",
@@ -61,7 +61,7 @@ export const INITIAL_DIWALI_MARTS = [
     address: "Near Khadki, Arangaon, Maharashtra.",
     description: "Listed wholesale dealer for crackers, lars and flowerpots.",
     reportedHours: "9:30 AM–10 PM",
-    image: "[https://images.unsplash.com/photo-1514222134-b57cbb8ce073?auto=format&fit=crop&w=800&q=80](https://images.unsplash.com/photo-1514222134-b57cbb8ce073?auto=format&fit=crop&w=800&q=80)",
+    image: "https://images.unsplash.com/photo-1514222134-b57cbb8ce073?auto=format&fit=crop&w=800&q=80",
   },
   {
     id: "dm-6",
@@ -71,7 +71,7 @@ export const INITIAL_DIWALI_MARTS = [
     address: "Hotel Mayur area, Godown No. 20, Nagar-Daund Road, Arangaon.",
     description: "Listed as a wholesale fireworks shop.",
     reportedHours: "Open 24 hours",
-    image: "[https://images.unsplash.com/photo-1514222134-b57cbb8ce073?auto=format&fit=crop&w=800&q=80](https://images.unsplash.com/photo-1514222134-b57cbb8ce073?auto=format&fit=crop&w=800&q=80)",
+    image: "https://images.unsplash.com/photo-1514222134-b57cbb8ce073?auto=format&fit=crop&w=800&q=80",
   },
   {
     id: "dm-7",
@@ -81,7 +81,7 @@ export const INITIAL_DIWALI_MARTS = [
     address: "Near Old Municipal Corporation Road, Ahilyanagar.",
     description: "Listed fireworks store.",
     reportedHours: "Not listed",
-    image: "[https://images.unsplash.com/photo-1514222134-b57cbb8ce073?auto=format&fit=crop&w=800&q=80](https://images.unsplash.com/photo-1514222134-b57cbb8ce073?auto=format&fit=crop&w=800&q=80)",
+    image: "https://images.unsplash.com/photo-1514222134-b57cbb8ce073?auto=format&fit=crop&w=800&q=80",
   },
   {
     id: "dm-8",

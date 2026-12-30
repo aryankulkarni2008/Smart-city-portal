@@ -1,7 +1,18 @@
 import React from "react";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
+import { getEventsBasePath, getEventsHomePath } from "../utils/eventRoutes";
 
 export default function Footer({ onOpenRegister }) {
+  const { pathname } = useLocation();
+  const basePath = getEventsBasePath(pathname);
+  const homePath = getEventsHomePath(pathname);
+
+  const scrollToPastEvents = () => {
+    window.setTimeout(() => {
+      document.getElementById("past-events")?.scrollIntoView({ behavior: "smooth", block: "start" });
+    }, 60);
+  };
+
   return (
     <footer className="bg-[#FFF7F7] border-t border-[#E5E7EB] mt-16">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
@@ -19,11 +30,15 @@ export default function Footer({ onOpenRegister }) {
           <div>
             <h4 className="font-semibold text-[#1F2937] mb-3">Explore Events</h4>
             <ul className="space-y-2 text-[#6B7280]">
-              <li><Link to="/" className="hover:text-[#DC2626]">About the Event Portal</Link></li>
-              <li><Link to="/events" className="hover:text-[#DC2626]">Explore Events</Link></li>
-              <li><Link to="/festivals" className="hover:text-[#DC2626]">Festivals and Celebrations</Link></li>
-              <li><Link to="/public-meetings" className="hover:text-[#DC2626]">Public Meetings</Link></li>
-              <li><a href="/#past-events" className="hover:text-[#DC2626]">Past Event Highlights</a></li>
+              <li><Link to={homePath} className="hover:text-[#DC2626]">About the Event Portal</Link></li>
+              <li><Link to={homePath} className="hover:text-[#DC2626]">Explore Events</Link></li>
+              <li><Link to={`${basePath}/festivals`} className="hover:text-[#DC2626]">Festivals and Celebrations</Link></li>
+              <li><Link to={`${basePath}/public-meetings`} className="hover:text-[#DC2626]">Public Meetings</Link></li>
+              <li>
+                <Link to={`${homePath}#past-events`} onClick={scrollToPastEvents} className="hover:text-[#DC2626]">
+                  Past Event Highlights
+                </Link>
+              </li>
             </ul>
           </div>
 
@@ -35,8 +50,8 @@ export default function Footer({ onOpenRegister }) {
                   Register Your Event
                 </button>
               </li>
-              <li><Link to="/navratri" className="hover:text-[#DC2626]">Navratri Celebrations</Link></li>
-              <li><Link to="/diwali" className="hover:text-[#DC2626]">Diwali Events</Link></li>
+              <li><Link to={`${basePath}/navratri`} className="hover:text-[#DC2626]">Navratri Celebrations</Link></li>
+              <li><Link to={`${basePath}/diwali`} className="hover:text-[#DC2626]">Diwali Events</Link></li>
             </ul>
           </div>
 
@@ -44,12 +59,12 @@ export default function Footer({ onOpenRegister }) {
             <h4 className="font-semibold text-[#1F2937] mb-3">Important Links</h4>
             <ul className="space-y-2 text-[#6B7280]">
               <li>
-                <a href="[https://amc.gov.in/en/zone-3/](https://amc.gov.in/en/zone-3/)" target="_blank" rel="noreferrer" className="hover:text-[#DC2626]">
+                <a href="https://amc.gov.in/en/zone-3/" target="_blank" rel="noreferrer" className="hover:text-[#DC2626]">
                   Municipal Grievance Forum (AMC)
                 </a>
               </li>
               <li>
-                <a href="[https://nagarzp.gov.in/en/standing-commitee-meeting-proceeding/](https://nagarzp.gov.in/en/standing-commitee-meeting-proceeding/)" target="_blank" rel="noreferrer" className="hover:text-[#DC2626]">
+                <a href="https://nagarzp.gov.in/en/standing-commitee-meeting-proceeding/" target="_blank" rel="noreferrer" className="hover:text-[#DC2626]">
                   Zilla Parishad Proceedings
                 </a>
               </li>

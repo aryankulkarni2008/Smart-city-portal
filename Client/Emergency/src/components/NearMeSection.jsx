@@ -21,11 +21,11 @@ export default function NearMeSection() {
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-        <div className="bg-white border border-[#E5E7EB] rounded-2xl p-6 shadow-xs flex flex-col justify-between">
+        <div className="group bg-white border border-[#E5E7EB] hover:border-[#DC2626]/50 hover:shadow-md transition-all duration-200 rounded-2xl p-6 shadow-xs flex flex-col justify-between">
           <div>
             <div className="flex items-center gap-3 mb-3">
-              <span className="p-2.5 rounded-xl bg-[#FEF2F2] text-[#DC2626]">
-                <Hospital className="w-5 h-5" />
+              <span className="emergency-icon-badge p-2.5 rounded-xl bg-[#FEF2F2] border border-[#DC2626]/15 text-[#DC2626] shrink-0">
+                <Hospital className="w-5 h-5" aria-hidden="true" />
               </span>
               <h3 className="font-bold text-base text-[#1F2937]">{CIVIL_HOSPITAL.name}</h3>
             </div>
@@ -33,32 +33,32 @@ export default function NearMeSection() {
             <p className="text-sm font-medium text-[#1F2937]">Phone: {CIVIL_HOSPITAL.phone}</p>
           </div>
 
-          <div className="mt-5 flex flex-wrap gap-3">
+          <div className="mt-5 flex flex-wrap items-stretch gap-3">
             <a
               href={getGoogleMapsSearchUrl(`${CIVIL_HOSPITAL.name} ${CIVIL_HOSPITAL.address}`)}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#DC2626] hover:bg-[#B91C1C] text-white text-sm font-semibold"
+              className="emergency-btn-primary inline-flex min-h-[42px] items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#DC2626] hover:bg-[#B91C1C] text-white text-sm font-semibold whitespace-nowrap relative z-10"
             >
-              <Navigation className="w-4 h-4" />
-              Directions
+              <Navigation className="w-4 h-4 shrink-0" aria-hidden="true" />
+              <span>Directions</span>
             </a>
             <button
               type="button"
               onClick={() => setSelectedFacility(CIVIL_HOSPITAL)}
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl border border-[#E5E7EB] hover:bg-[#FEF2F2] text-[#1F2937] text-sm font-semibold cursor-pointer"
+              className="emergency-btn-outline inline-flex min-h-[42px] items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl border border-[#E5E7EB] bg-white hover:bg-[#FEF2F2] text-[#1F2937] text-sm font-semibold cursor-pointer whitespace-nowrap"
             >
-              <Eye className="w-4 h-4" />
-              View Details
+              <Eye className="w-4 h-4 shrink-0" aria-hidden="true" />
+              <span>View Details</span>
             </button>
           </div>
         </div>
 
-        <div className="bg-white border border-[#E5E7EB] rounded-2xl p-6 shadow-xs flex flex-col justify-between">
+        <div className="group bg-white border border-[#E5E7EB] hover:border-[#DC2626]/50 hover:shadow-md transition-all duration-200 rounded-2xl p-6 shadow-xs flex flex-col justify-between">
           <div>
             <div className="flex items-center gap-3 mb-3">
-              <span className="p-2.5 rounded-xl bg-[#FEF2F2] text-[#DC2626]">
-                <Flame className="w-5 h-5" />
+              <span className="emergency-icon-badge p-2.5 rounded-xl bg-[#FEF2F2] border border-[#DC2626]/15 text-[#DC2626] shrink-0">
+                <Flame className="w-5 h-5" aria-hidden="true" />
               </span>
               <h3 className="font-bold text-base text-[#1F2937]">{SAVEDI_FIRE_SUBSTATION.name}</h3>
             </div>
@@ -70,14 +70,14 @@ export default function NearMeSection() {
             </p>
           </div>
 
-          <div className="mt-5 flex flex-wrap gap-3">
+          <div className="mt-5 flex flex-wrap items-stretch gap-3">
             <button
               type="button"
               onClick={() => setSelectedFacility(SAVEDI_FIRE_SUBSTATION)}
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl border border-[#E5E7EB] hover:bg-[#FEF2F2] text-[#1F2937] text-sm font-semibold cursor-pointer"
+              className="emergency-btn-outline inline-flex min-h-[42px] items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl border border-[#E5E7EB] bg-white hover:bg-[#FEF2F2] text-[#1F2937] text-sm font-semibold cursor-pointer whitespace-nowrap"
             >
-              <Eye className="w-4 h-4" />
-              View Details
+              <Eye className="w-4 h-4 shrink-0" aria-hidden="true" />
+              <span>View Details</span>
             </button>
           </div>
         </div>
@@ -96,7 +96,7 @@ export default function NearMeSection() {
                 type="button"
                 aria-label="Close modal"
                 onClick={() => setSelectedFacility(null)}
-                className="text-[#6B7280] hover:text-[#1F2937] cursor-pointer"
+                className="emergency-icon-action text-[#6B7280] hover:text-[#DC2626] cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -111,7 +111,7 @@ export default function NearMeSection() {
               <button
                 type="button"
                 onClick={() => setSelectedFacility(null)}
-                className="px-4 py-2 rounded-xl bg-[#DC2626] text-white text-sm font-semibold cursor-pointer"
+                className="emergency-btn-primary inline-flex min-h-[40px] items-center justify-center px-4 py-2 rounded-xl bg-[#DC2626] hover:bg-[#B91C1C] text-white text-sm font-semibold cursor-pointer"
               >
                 Close
               </button>

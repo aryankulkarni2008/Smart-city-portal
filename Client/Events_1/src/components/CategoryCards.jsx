@@ -1,18 +1,12 @@
 import React from "react";
-import { useNavigate } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 import { CATEGORIES } from "../data/eventsData";
+import { getEventCategoryRoute } from "../utils/eventRoutes";
 import { Sparkles, ArrowRight } from "lucide-react";
-
-function getCategoryRoute(category) {
-  if (category === "Ganesh Festival") return "/ganesh-festival";
-  if (category === "Navratri") return "/navratri";
-  if (category === "Diwali Events") return "/diwali";
-  if (category === "Public Meetings") return "/public-meetings";
-  return `/category/${encodeURIComponent(category.toLowerCase().replace(/\s+/g, "-"))}`;
-}
 
 export default function CategoryCards({ events }) {
   const navigate = useNavigate();
+  const { pathname } = useLocation();
 
   return (
     <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
@@ -32,7 +26,7 @@ export default function CategoryCards({ events }) {
             <button
               key={cat}
               type="button"
-              onClick={() => navigate(getCategoryRoute(cat))}
+              onClick={() => navigate(getEventCategoryRoute(cat, pathname))}
               className="text-left bg-white border border-[#E5E7EB] hover:border-[#DC2626] rounded-xl p-4 shadow-sm hover:shadow-md transition-all group cursor-pointer"
             >
               <div className="flex items-center justify-between mb-2">

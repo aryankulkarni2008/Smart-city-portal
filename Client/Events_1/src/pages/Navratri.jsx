@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { NAVRATRI_TEMPLES, NAVRATRI_SCHEDULE } from "../data/navratriData";
 import { getMapsDirectionsUrl } from "../data/eventsData";
+import BackToEventsButton from "../components/BackToEventsButton";
 import { MapPin, Star, Plus } from "lucide-react";
 
 const NAVRATRI_IMAGES = {
@@ -42,6 +43,7 @@ export default function Navratri({ onOpenForm }) {
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-12">
+      <BackToEventsButton />
       {/* Banner */}
       <div className="bg-[#FEF2F2] border border-[#FEE2E2] rounded-2xl overflow-hidden shadow-sm grid grid-cols-1 lg:grid-cols-12">
         <div className="lg:col-span-7 p-6 sm:p-8 flex flex-col justify-between">

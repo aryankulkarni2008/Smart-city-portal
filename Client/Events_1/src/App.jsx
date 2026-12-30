@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import { Routes, Route } from "react-router-dom";
+import { Routes, Route, useLocation } from "react-router-dom";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
 import EventDetails from "./components/EventDetails";
@@ -13,11 +13,23 @@ import CategoryPage from "./pages/CategoryPage";
 import { INITIAL_EVENTS } from "./data/eventsData";
 
 export default function App() {
+  const { pathname, hash } = useLocation();
   const [events, setEvents] = useState(INITIAL_EVENTS);
   const [registeredCount, setRegisteredCount] = useState(0);
   const [selectedEvent, setSelectedEvent] = useState(null);
   const [formModal, setFormModal] = useState({ open: false, category: "Public Meetings" });
   const [notice, setNotice] = useState("");
+
+  useEffect(() => {
+    if (hash) {
+      const targetId = hash.replace(/^#/, "");
+      const timer = setTimeout(() => {
+        document.getElementById(targetId)?.scrollIntoView({ behavior: "smooth", block: "start" });
+      }, 60);
+      return () => clearTimeout(timer);
+    }
+    window.scrollTo({ top: 0, behavior: "auto" });
+  }, [pathname, hash]);
 
   useEffect(() => {
     if (!notice) return;
@@ -70,14 +82,20 @@ export default function App() {
 
         <main className="flex-1">
           <Routes>
-            <Route path="/" element={<Home {...pageProps} />} />
-            <Route path="/events" element={<Home {...pageProps} />} />
-            <Route path="/festivals" element={<GaneshFestival {...pageProps} />} />
-            <Route path="/ganesh-festival" element={<GaneshFestival {...pageProps} />} />
-            <Route path="/navratri" element={<Navratri {...pageProps} />} />
-            <Route path="/diwali" element={<Diwali {...pageProps} />} />
-            <Route path="/public-meetings" element={<PublicMeetings {...pageProps} />} />
-            <Route path="/category/:slug" element={<CategoryPage {...pageProps} />} />
+            <Route index element={<Home {...pageProps} />} />
+            <Route path="events" element={<Home {...pageProps} />} />
+            <Route path="festivals" element={<GaneshFestival {...pageProps} />} />
+            <Route path="ganesh-festival" element={<GaneshFestival {...pageProps} />} />
+            <Route path="navratri" element={<Navratri {...pageProps} />} />
+            <Route path="diwali" element={<Diwali {...pageProps} />} />
+            <Route path="public-meetings" element={<PublicMeetings {...pageProps} />} />
+            <Route path="category/ganesh-festival" element={<GaneshFestival {...pageProps} />} />
+            <Route path="category/navratri" element={<Navratri {...pageProps} />} />
+            <Route path="category/diwali" element={<Diwali {...pageProps} />} />
+            <Route path="category/diwali-events" element={<Diwali {...pageProps} />} />
+            <Route path="category/public-meetings" element={<PublicMeetings {...pageProps} />} />
+            <Route path="category/civic-events" element={<PublicMeetings {...pageProps} />} />
+            <Route path="category/:slug" element={<CategoryPage {...pageProps} />} />
             <Route path="*" element={<Home {...pageProps} />} />
           </Routes>
         </main>

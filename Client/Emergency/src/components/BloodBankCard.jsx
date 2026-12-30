@@ -1,9 +1,9 @@
 import React, { useState } from "react";
 import {
   Clock,
+  Droplet,
   Droplets,
   Eye,
-  HeartHandshake,
   Mail,
   MapPin,
   Navigation,
@@ -16,7 +16,7 @@ export default function BloodBankCard({ bank, onViewDetails, onApplyForBlood }) 
   const mapsUrl = getGoogleMapsSearchUrl(`${bank.name} ${bank.address}`);
 
   return (
-    <article className="bg-white border border-[#E5E7EB] rounded-2xl overflow-hidden shadow-xs hover:border-[#DC2626]/60 hover:shadow-md transition-all flex flex-col justify-between">
+    <article className="group bg-white border border-[#E5E7EB] rounded-2xl overflow-hidden shadow-xs hover:border-[#DC2626]/60 hover:shadow-md transition-all duration-200 flex flex-col justify-between">
       <div>
         {/* Blood Bank Header Visual + Logo Badge */}
         <div className="relative h-36 w-full bg-[#FEF2F2] overflow-hidden border-b border-[#E5E7EB]">
@@ -29,7 +29,9 @@ export default function BloodBankCard({ bank, onViewDetails, onApplyForBlood }) 
             />
           ) : (
             <div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-[#FEF2F2] to-white text-[#DC2626]">
-              <Droplets className="w-10 h-10" aria-hidden="true" />
+              <span className="emergency-icon-badge p-3 rounded-2xl bg-white/85 border border-[#DC2626]/20">
+                <Droplets className="w-10 h-10" aria-hidden="true" />
+              </span>
             </div>
           )}
 
@@ -40,7 +42,7 @@ export default function BloodBankCard({ bank, onViewDetails, onApplyForBlood }) 
 
           {/* Monogram + Droplet Logo */}
           <div className="absolute bottom-3 left-4 flex items-center gap-2.5">
-            <div className="w-10 h-10 rounded-xl bg-white border border-[#DC2626]/30 shadow-sm flex items-center justify-center text-[#DC2626] font-extrabold text-xs">
+            <div className="emergency-icon-badge w-10 h-10 rounded-xl bg-white border border-[#DC2626]/30 shadow-sm flex items-center justify-center text-[#DC2626] font-extrabold text-xs">
               <Droplets className="w-4 h-4 mr-0.5 shrink-0" aria-hidden="true" />
               <span>{bank.logoInitials}</span>
             </div>
@@ -67,17 +69,23 @@ export default function BloodBankCard({ bank, onViewDetails, onApplyForBlood }) 
 
           <div className="space-y-2 text-xs text-[#1F2937]">
             <p className="flex items-start gap-2 text-[#6B7280]">
-              <MapPin className="w-3.5 h-3.5 text-[#DC2626] shrink-0 mt-0.5" aria-hidden="true" />
+              <span className="emergency-icon-chip inline-flex items-center justify-center w-5 h-5 rounded-md bg-[#FEF2F2] text-[#DC2626] shrink-0 mt-0.5">
+                <MapPin className="w-3.5 h-3.5" aria-hidden="true" />
+              </span>
               <span>{bank.address}</span>
             </p>
 
             <p className="flex items-center gap-2 font-medium">
-              <Phone className="w-3.5 h-3.5 text-[#DC2626] shrink-0" aria-hidden="true" />
+              <span className="emergency-icon-chip inline-flex items-center justify-center w-5 h-5 rounded-md bg-[#FEF2F2] text-[#DC2626] shrink-0">
+                <Phone className="w-3.5 h-3.5" aria-hidden="true" />
+              </span>
               <span>{bank.displayPhone}</span>
             </p>
 
             <p className="flex items-center gap-2 text-[#6B7280]">
-              <Mail className="w-3.5 h-3.5 text-[#DC2626] shrink-0" aria-hidden="true" />
+              <span className="emergency-icon-chip inline-flex items-center justify-center w-5 h-5 rounded-md bg-[#FEF2F2] text-[#DC2626] shrink-0">
+                <Mail className="w-3.5 h-3.5" aria-hidden="true" />
+              </span>
               <span className="truncate">
                 {bank.email}
                 {bank.isDemoEmail ? " (Demo)" : ""}
@@ -85,7 +93,9 @@ export default function BloodBankCard({ bank, onViewDetails, onApplyForBlood }) 
             </p>
 
             <p className="flex items-center gap-2 font-medium">
-              <Clock className="w-3.5 h-3.5 text-[#DC2626] shrink-0" aria-hidden="true" />
+              <span className="emergency-icon-chip inline-flex items-center justify-center w-5 h-5 rounded-md bg-[#FEF2F2] text-[#DC2626] shrink-0">
+                <Clock className="w-3.5 h-3.5" aria-hidden="true" />
+              </span>
               <span>{bank.operatingHours}</span>
             </p>
           </div>
@@ -127,13 +137,12 @@ export default function BloodBankCard({ bank, onViewDetails, onApplyForBlood }) 
 
       {/* Action Buttons: Directions (Left), View Details (Middle), Apply for Blood (Right) */}
       <div className="px-5 pb-5 pt-3 border-t border-[#E5E7EB]">
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
+        <div className="flex flex-wrap items-stretch gap-2.5">
           <a
             href={mapsUrl}
             target="_blank"
             rel="noopener noreferrer"
-            style={{ color: "#FFFFFF" }}
-            className="blood-btn-primary inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl bg-[#DC2626] hover:bg-[#B91C1C] text-white hover:text-white focus:text-white active:text-white text-xs font-semibold transition-colors whitespace-nowrap"
+            className="emergency-btn-primary blood-btn-primary inline-flex flex-auto min-w-[116px] min-h-[42px] items-center justify-center gap-2 px-3.5 py-2.5 rounded-xl bg-[#DC2626] hover:bg-[#B91C1C] text-white text-xs font-semibold whitespace-nowrap relative z-10 opacity-100 visible"
           >
             <Navigation className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
             <span>Directions</span>
@@ -142,7 +151,7 @@ export default function BloodBankCard({ bank, onViewDetails, onApplyForBlood }) 
           <button
             type="button"
             onClick={() => onViewDetails(bank)}
-            className="blood-btn-secondary inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl bg-white text-[#DC2626] border border-[#DC2626] hover:bg-[#FEF2F2] hover:text-[#B91C1C] text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap"
+            className="emergency-btn-secondary blood-btn-secondary inline-flex flex-auto min-w-[128px] min-h-[42px] items-center justify-center gap-2 px-3.5 py-2.5 rounded-xl bg-white text-[#DC2626] border border-[#DC2626] hover:bg-[#FEF2F2] hover:text-[#B91C1C] text-xs font-semibold cursor-pointer whitespace-nowrap"
           >
             <Eye className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
             <span>View Details</span>
@@ -151,10 +160,9 @@ export default function BloodBankCard({ bank, onViewDetails, onApplyForBlood }) 
           <button
             type="button"
             onClick={() => onApplyForBlood(bank)}
-            style={{ color: "#FFFFFF" }}
-            className="blood-btn-primary inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl bg-[#DC2626] hover:bg-[#B91C1C] text-white hover:text-white focus:text-white active:text-white text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap"
+            className="emergency-btn-primary blood-btn-primary inline-flex flex-auto min-w-[162px] min-h-[42px] items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#DC2626] hover:bg-[#B91C1C] text-white text-xs font-semibold cursor-pointer whitespace-nowrap"
           >
-            <HeartHandshake className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+            <Droplet className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
             <span>Apply for Blood</span>
           </button>
         </div>

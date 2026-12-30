@@ -73,9 +73,9 @@ export default function WeatherDashboard() {
     <section aria-labelledby="weather-heading" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 pb-14">
       <div className="bg-white border border-[#E5E7EB] rounded-2xl p-6 shadow-xs">
         <div className="flex flex-wrap items-center justify-between gap-4 mb-6">
-          <div className="flex items-center gap-3">
-            <span className="p-2.5 rounded-xl bg-[#FEF2F2] text-[#DC2626]">
-              <CloudSun className="w-6 h-6" />
+          <div className="group flex items-center gap-3">
+            <span className="emergency-icon-badge p-2.5 rounded-xl bg-[#FEF2F2] border border-[#DC2626]/15 text-[#DC2626] shrink-0">
+              <CloudSun className="w-6 h-6" aria-hidden="true" />
             </span>
             <div>
               <h2 id="weather-heading" className="text-xl font-bold text-[#1F2937]">
@@ -90,10 +90,10 @@ export default function WeatherDashboard() {
           <button
             type="button"
             onClick={fetchWeather}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-[#E5E7EB] hover:bg-[#FEF2F2] text-sm font-medium text-[#1F2937] cursor-pointer"
+            className="emergency-btn-outline inline-flex min-h-[40px] items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl border border-[#E5E7EB] bg-white hover:bg-[#FEF2F2] text-sm font-medium text-[#1F2937] cursor-pointer whitespace-nowrap"
           >
-            <RefreshCw className="w-4 h-4" />
-            Refresh
+            <RefreshCw className="w-4 h-4 shrink-0" aria-hidden="true" />
+            <span>Refresh</span>
           </button>
         </div>
 

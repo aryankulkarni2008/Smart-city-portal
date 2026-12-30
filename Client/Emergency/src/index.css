@@ -9,7 +9,22 @@
 }
 
 /* Override global unlayered anchor rules (e.g. portal shell `a { color: #DC2626 }`)
-   so primary/secondary Blood Bank buttons always keep crisp legible contrast. */
+   so primary/secondary Emergency & Blood Bank buttons always keep crisp legible contrast. */
+.emergency-module-root .emergency-btn-primary,
+.emergency-module-root a.emergency-btn-primary,
+.emergency-module-root a.emergency-btn-primary:link,
+.emergency-module-root a.emergency-btn-primary:visited,
+.emergency-module-root button.emergency-btn-primary,
+.emergency-btn-primary,
+a.emergency-btn-primary,
+a.emergency-btn-primary:link,
+a.emergency-btn-primary:visited,
+button.emergency-btn-primary,
+.emergency-module-root .blood-btn-primary,
+.emergency-module-root a.blood-btn-primary,
+.emergency-module-root a.blood-btn-primary:link,
+.emergency-module-root a.blood-btn-primary:visited,
+.emergency-module-root button.blood-btn-primary,
 .blood-btn-primary,
 a.blood-btn-primary,
 a.blood-btn-primary:link,
@@ -19,16 +34,54 @@ button.blood-btn-primary {
   color: #FFFFFF !important;
   font-weight: 600 !important;
   border: 1px solid #DC2626 !important;
+  text-decoration: none !important;
+  transition:
+    background-color 220ms ease,
+    border-color 220ms ease,
+    color 220ms ease,
+    box-shadow 220ms ease,
+    transform 220ms ease;
 }
 
+.emergency-module-root .emergency-btn-primary:hover,
+.emergency-module-root a.emergency-btn-primary:hover,
+.emergency-module-root button.emergency-btn-primary:hover,
+.emergency-btn-primary:hover,
+a.emergency-btn-primary:hover,
+button.emergency-btn-primary:hover,
+.emergency-module-root .emergency-btn-primary:focus,
+.emergency-module-root .emergency-btn-primary:focus-visible,
+.emergency-module-root .emergency-btn-primary:active,
+.emergency-module-root a.emergency-btn-primary:focus,
+.emergency-module-root a.emergency-btn-primary:focus-visible,
+.emergency-module-root a.emergency-btn-primary:active,
+.emergency-module-root button.emergency-btn-primary:focus,
+.emergency-module-root button.emergency-btn-primary:focus-visible,
+.emergency-module-root button.emergency-btn-primary:active,
+.emergency-btn-primary:focus,
+.emergency-btn-primary:focus-visible,
+.emergency-btn-primary:active,
+a.emergency-btn-primary:focus,
+a.emergency-btn-primary:focus-visible,
+a.emergency-btn-primary:active,
+button.emergency-btn-primary:focus,
+button.emergency-btn-primary:focus-visible,
+button.emergency-btn-primary:active,
+.emergency-module-root .blood-btn-primary:hover,
+.emergency-module-root a.blood-btn-primary:hover,
+.emergency-module-root button.blood-btn-primary:hover,
 .blood-btn-primary:hover,
 a.blood-btn-primary:hover,
-button.blood-btn-primary:hover {
-  background-color: #B91C1C !important;
-  color: #FFFFFF !important;
-  border-color: #B91C1C !important;
-}
-
+button.blood-btn-primary:hover,
+.emergency-module-root .blood-btn-primary:focus,
+.emergency-module-root .blood-btn-primary:focus-visible,
+.emergency-module-root .blood-btn-primary:active,
+.emergency-module-root a.blood-btn-primary:focus,
+.emergency-module-root a.blood-btn-primary:focus-visible,
+.emergency-module-root a.blood-btn-primary:active,
+.emergency-module-root button.blood-btn-primary:focus,
+.emergency-module-root button.blood-btn-primary:focus-visible,
+.emergency-module-root button.blood-btn-primary:active,
 .blood-btn-primary:focus,
 .blood-btn-primary:focus-visible,
 .blood-btn-primary:active,
@@ -41,8 +94,34 @@ button.blood-btn-primary:active {
   background-color: #B91C1C !important;
   color: #FFFFFF !important;
   border-color: #B91C1C !important;
+  box-shadow: 0 6px 16px -4px rgba(220, 38, 38, 0.35);
 }
 
+.emergency-btn-primary svg,
+.blood-btn-primary svg {
+  color: #FFFFFF !important;
+  flex-shrink: 0;
+}
+
+.emergency-btn-primary:focus-visible,
+.blood-btn-primary:focus-visible,
+.emergency-btn-secondary:focus-visible,
+.blood-btn-secondary:focus-visible,
+.emergency-btn-outline:focus-visible,
+.emergency-btn-soft:focus-visible {
+  outline: 2px solid #DC2626 !important;
+  outline-offset: 2px !important;
+}
+
+.emergency-module-root .emergency-btn-secondary,
+.emergency-module-root a.emergency-btn-secondary,
+.emergency-module-root button.emergency-btn-secondary,
+.emergency-btn-secondary,
+a.emergency-btn-secondary,
+button.emergency-btn-secondary,
+.emergency-module-root .blood-btn-secondary,
+.emergency-module-root a.blood-btn-secondary,
+.emergency-module-root button.blood-btn-secondary,
 .blood-btn-secondary,
 a.blood-btn-secondary,
 button.blood-btn-secondary {
@@ -50,21 +129,212 @@ button.blood-btn-secondary {
   color: #DC2626 !important;
   border: 1px solid #DC2626 !important;
   font-weight: 600 !important;
+  text-decoration: none !important;
+  transition:
+    background-color 220ms ease,
+    border-color 220ms ease,
+    color 220ms ease,
+    box-shadow 220ms ease,
+    transform 220ms ease;
 }
 
+.emergency-module-root .emergency-btn-secondary:hover,
+.emergency-module-root .emergency-btn-secondary:focus,
+.emergency-module-root .emergency-btn-secondary:focus-visible,
+.emergency-module-root .emergency-btn-secondary:active,
+.emergency-module-root a.emergency-btn-secondary:hover,
+.emergency-module-root a.emergency-btn-secondary:focus,
+.emergency-module-root a.emergency-btn-secondary:focus-visible,
+.emergency-module-root a.emergency-btn-secondary:active,
+.emergency-module-root button.emergency-btn-secondary:hover,
+.emergency-module-root button.emergency-btn-secondary:focus,
+.emergency-module-root button.emergency-btn-secondary:focus-visible,
+.emergency-module-root button.emergency-btn-secondary:active,
+.emergency-btn-secondary:hover,
+.emergency-btn-secondary:focus,
+.emergency-btn-secondary:focus-visible,
+.emergency-btn-secondary:active,
+a.emergency-btn-secondary:hover,
+a.emergency-btn-secondary:focus,
+a.emergency-btn-secondary:focus-visible,
+a.emergency-btn-secondary:active,
+button.emergency-btn-secondary:hover,
+button.emergency-btn-secondary:focus,
+button.emergency-btn-secondary:focus-visible,
+button.emergency-btn-secondary:active,
+.emergency-module-root .blood-btn-secondary:hover,
+.emergency-module-root .blood-btn-secondary:focus,
+.emergency-module-root .blood-btn-secondary:focus-visible,
+.emergency-module-root .blood-btn-secondary:active,
+.emergency-module-root a.blood-btn-secondary:hover,
+.emergency-module-root a.blood-btn-secondary:focus,
+.emergency-module-root a.blood-btn-secondary:focus-visible,
+.emergency-module-root a.blood-btn-secondary:active,
+.emergency-module-root button.blood-btn-secondary:hover,
+.emergency-module-root button.blood-btn-secondary:focus,
+.emergency-module-root button.blood-btn-secondary:focus-visible,
+.emergency-module-root button.blood-btn-secondary:active,
 .blood-btn-secondary:hover,
 .blood-btn-secondary:focus,
 .blood-btn-secondary:focus-visible,
 .blood-btn-secondary:active,
 a.blood-btn-secondary:hover,
 a.blood-btn-secondary:focus,
+a.blood-btn-secondary:focus-visible,
 a.blood-btn-secondary:active,
 button.blood-btn-secondary:hover,
 button.blood-btn-secondary:focus,
+button.blood-btn-secondary:focus-visible,
 button.blood-btn-secondary:active {
   background-color: #FEF2F2 !important;
   color: #B91C1C !important;
-  border-color: #DC2626 !important;
+  border-color: #B91C1C !important;
+  box-shadow: 0 4px 12px -3px rgba(220, 38, 38, 0.18);
+}
+
+.emergency-btn-outline {
+  background-color: #FFFFFF;
+  color: #1F2937;
+  border: 1px solid #E5E7EB;
+  font-weight: 600;
+  transition:
+    background-color 220ms ease,
+    border-color 220ms ease,
+    color 220ms ease,
+    box-shadow 220ms ease;
+}
+
+.emergency-btn-outline:hover,
+.emergency-btn-outline:focus,
+.emergency-btn-outline:focus-visible,
+.emergency-btn-outline:active {
+  background-color: #FEF2F2;
+  color: #B91C1C;
+  border-color: rgba(220, 38, 38, 0.45);
+  box-shadow: 0 4px 12px -4px rgba(220, 38, 38, 0.16);
+}
+
+.emergency-btn-soft {
+  background-color: #FEF2F2;
+  color: #B91C1C;
+  border: 1px solid rgba(220, 38, 38, 0.3);
+  font-weight: 600;
+  transition:
+    background-color 220ms ease,
+    border-color 220ms ease,
+    color 220ms ease,
+    box-shadow 220ms ease;
+}
+
+.emergency-btn-soft:hover:not(:disabled),
+.emergency-btn-soft:focus-visible:not(:disabled),
+.emergency-btn-soft:active:not(:disabled) {
+  background-color: #DC2626;
+  color: #FFFFFF;
+  border-color: #DC2626;
+  box-shadow: 0 6px 16px -4px rgba(220, 38, 38, 0.32);
+}
+
+/* Favicon / Section & Card Icon Hover Effects */
+.emergency-icon-badge,
+.emergency-icon-badge-light,
+.emergency-icon-chip,
+.emergency-icon-action,
+.emergency-legend-pill {
+  transition:
+    transform 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 240ms ease,
+    color 240ms ease,
+    border-color 240ms ease,
+    box-shadow 240ms ease;
+}
+
+.group:hover .emergency-icon-badge,
+.group:focus-within .emergency-icon-badge,
+.emergency-icon-badge:hover {
+  transform: translateY(-2px) scale(1.08);
+  background-color: #FEF2F2;
+  color: #B91C1C;
+  border-color: rgba(220, 38, 38, 0.45);
+  box-shadow:
+    0 6px 16px -3px rgba(220, 38, 38, 0.25),
+    0 0 0 3px rgba(254, 242, 242, 0.95);
+}
+
+.group:hover .emergency-icon-badge-light,
+.emergency-icon-badge-light:hover {
+  transform: translateY(-2px) scale(1.08);
+  background-color: rgba(255, 255, 255, 0.26);
+  box-shadow: 0 6px 16px -3px rgba(0, 0, 0, 0.22);
+}
+
+.group:hover .emergency-icon-chip,
+.emergency-icon-chip:hover {
+  transform: translateY(-1px) scale(1.08);
+  background-color: #FEF2F2;
+  color: #B91C1C;
+  box-shadow: 0 4px 10px -2px rgba(220, 38, 38, 0.24);
+}
+
+.emergency-legend-pill:hover {
+  background-color: #FEF2F2;
+  color: #B91C1C;
+  box-shadow: 0 4px 10px -3px rgba(220, 38, 38, 0.2);
+}
+
+.emergency-legend-pill:hover svg {
+  transform: scale(1.12);
+  color: #DC2626;
+}
+
+.emergency-legend-pill svg {
+  transition: transform 220ms ease, color 220ms ease;
+}
+
+.emergency-icon-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.375rem;
+  border-radius: 9999px;
+}
+
+.emergency-icon-action:hover,
+.emergency-icon-action:focus-visible {
+  background-color: #FEF2F2;
+  color: #DC2626;
+  transform: scale(1.08);
+  box-shadow: 0 4px 10px -2px rgba(220, 38, 38, 0.22);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .emergency-btn-primary,
+  .blood-btn-primary,
+  .emergency-btn-secondary,
+  .blood-btn-secondary,
+  .emergency-btn-outline,
+  .emergency-btn-soft,
+  .emergency-icon-badge,
+  .emergency-icon-badge-light,
+  .emergency-icon-chip,
+  .emergency-icon-action,
+  .emergency-legend-pill,
+  .emergency-legend-pill svg {
+    transition-duration: 0.01ms !important;
+  }
+
+  .group:hover .emergency-icon-badge,
+  .group:focus-within .emergency-icon-badge,
+  .emergency-icon-badge:hover,
+  .group:hover .emergency-icon-badge-light,
+  .emergency-icon-badge-light:hover,
+  .group:hover .emergency-icon-chip,
+  .emergency-icon-chip:hover,
+  .emergency-legend-pill:hover svg,
+  .emergency-icon-action:hover,
+  .emergency-icon-action:focus-visible {
+    transform: none !important;
+  }
 }
 
 /* Blood-Drop Payment Processing Animations */

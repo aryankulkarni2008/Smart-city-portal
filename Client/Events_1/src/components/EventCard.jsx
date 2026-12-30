@@ -2,7 +2,7 @@ import React from "react";
 import { Calendar, Clock, MapPin, User } from "lucide-react";
 import { getEventStatus, downloadICS } from "../data/eventsData";
 
-const FALLBACK_IMG = "[https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=800&q=80](https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=800&q=80)";
+const FALLBACK_IMG = "https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=800&q=80";
 
 export default function EventCard({ event, onSelectEvent, hideImage = false }) {
   const status = event.status || getEventStatus(event.date);
@@ -22,6 +22,7 @@ export default function EventCard({ event, onSelectEvent, hideImage = false }) {
             src={event.image || FALLBACK_IMG}
             alt={event.title}
             onError={(e) => {
+              e.currentTarget.onerror = null;
               e.currentTarget.src = FALLBACK_IMG;
             }}
             className="w-full h-full object-cover"

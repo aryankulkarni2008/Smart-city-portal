@@ -46,20 +46,20 @@ export default function CivicEmergencyMap() {
         </div>
 
         <div className="flex flex-wrap items-center gap-3 mb-4 text-xs font-medium text-[#1F2937]">
-          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FEF2F2] text-[#B91C1C]">
-            <MapPin className="w-3.5 h-3.5" /> Hospitals
+          <span className="emergency-legend-pill inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FEF2F2] text-[#B91C1C]">
+            <MapPin className="w-3.5 h-3.5 shrink-0" aria-hidden="true" /> Hospitals
           </span>
-          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-gray-100 text-[#1F2937]">
-            <MapPin className="w-3.5 h-3.5" /> Police Stations
+          <span className="emergency-legend-pill inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-gray-100 text-[#1F2937]">
+            <MapPin className="w-3.5 h-3.5 shrink-0" aria-hidden="true" /> Police Stations
           </span>
-          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-gray-100 text-[#1F2937]">
-            <MapPin className="w-3.5 h-3.5" /> Ambulance Services
+          <span className="emergency-legend-pill inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-gray-100 text-[#1F2937]">
+            <MapPin className="w-3.5 h-3.5 shrink-0" aria-hidden="true" /> Ambulance Services
           </span>
-          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-gray-100 text-[#1F2937]">
-            <MapPin className="w-3.5 h-3.5" /> Fire Services
+          <span className="emergency-legend-pill inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-gray-100 text-[#1F2937]">
+            <MapPin className="w-3.5 h-3.5 shrink-0" aria-hidden="true" /> Fire Services
           </span>
-          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-gray-100 text-[#1F2937]">
-            <MapPin className="w-3.5 h-3.5" /> Blood Banks
+          <span className="emergency-legend-pill inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-gray-100 text-[#1F2937]">
+            <MapPin className="w-3.5 h-3.5 shrink-0" aria-hidden="true" /> Blood Banks
           </span>
         </div>
 

@@ -1,11 +1,13 @@
 import React from "react";
 import { OFFICIAL_FORUMS, CIVIC_DISCUSSION_TOPICS } from "../data/publicMeetingsData";
 import EventCard from "../components/EventCard";
+import BackToEventsButton from "../components/BackToEventsButton";
 import { ExternalLink } from "lucide-react";
 
 export default function PublicMeetings({ onSelectEvent, onOpenForm }) {
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-12">
+      <BackToEventsButton />
       <div className="bg-[#FEF2F2] border border-[#FEE2E2] rounded-2xl p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
           <span className="text-xs font-semibold text-[#DC2626] uppercase">Civic Participation</span>

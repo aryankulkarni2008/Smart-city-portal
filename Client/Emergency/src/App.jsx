@@ -14,7 +14,7 @@ import EmergencyFooter from "./components/EmergencyFooter";
 
 export default function App() {
   return (
-    <div className="min-h-screen flex flex-col bg-white text-[#1F2937]">
+    <div className="emergency-module-root min-h-screen flex flex-col bg-white text-[#1F2937]">
       <Navbar />
       <div className="flex-1">
         <Routes>

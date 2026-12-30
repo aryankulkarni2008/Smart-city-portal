@@ -2,6 +2,8 @@ import React from "react";
 import { X, Calendar, Clock, MapPin, User, Share2, Copy, ExternalLink } from "lucide-react";
 import { getEventStatus, getMapsDirectionsUrl, downloadICS } from "../data/eventsData";
 
+const FALLBACK_IMG = "https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=900&q=80";
+
 export default function EventDetails({ event, onClose, onNotify }) {
   if (!event) return null;
   const status = event.status || getEventStatus(event.date);
@@ -39,8 +41,12 @@ export default function EventDetails({ event, onClose, onNotify }) {
       <div className="bg-white border border-[#E5E7EB] rounded-2xl max-w-2xl w-full overflow-hidden shadow-xl my-8">
         <div className="relative h-56 bg-[#FEF2F2]">
           <img
-            src={event.image || "[https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=900&q=80](https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=900&q=80)"}
+            src={event.image || FALLBACK_IMG}
             alt={event.title}
+            onError={(e) => {
+              e.currentTarget.onerror = null;
+              e.currentTarget.src = FALLBACK_IMG;
+            }}
             className="w-full h-full object-cover"
           />
           <button

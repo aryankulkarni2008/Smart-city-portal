@@ -27,10 +27,10 @@ export default function MedicalServicesPage() {
         <button
           type="button"
           onClick={() => setModalOpen(true)}
-          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#DC2626] hover:bg-[#B91C1C] text-white text-sm font-semibold cursor-pointer"
+          className="emergency-btn-primary inline-flex min-h-[42px] items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#DC2626] hover:bg-[#B91C1C] text-white text-sm font-semibold cursor-pointer whitespace-nowrap"
         >
-          <Plus className="w-4 h-4" />
-          Add Medical Service
+          <Plus className="w-4 h-4 shrink-0" aria-hidden="true" />
+          <span>Add Medical Service</span>
         </button>
       </div>
 
@@ -81,13 +81,13 @@ export default function MedicalServicesPage() {
           <div className="bg-white border border-[#E5E7EB] rounded-2xl max-w-md w-full p-6 shadow-xl">
             <div className="flex items-start justify-between mb-3">
               <h2 className="font-bold text-lg text-[#1F2937]">{selected.name}</h2>
-              <button type="button" onClick={() => setSelected(null)} className="text-[#6B7280] cursor-pointer"><X className="w-5 h-5" /></button>
+              <button type="button" onClick={() => setSelected(null)} aria-label="Close modal" className="emergency-icon-action text-[#6B7280] cursor-pointer"><X className="w-5 h-5" /></button>
             </div>
             <p className="text-sm text-[#6B7280] mb-2"><strong>Address:</strong> {selected.address}</p>
             {selected.phone && <p className="text-sm text-[#1F2937] mb-2"><strong>Phone:</strong> {selected.phone}</p>}
             {selected.availability && <p className="text-sm text-[#1F2937] mb-5"><strong>Availability:</strong> {selected.availability}</p>}
             <div className="flex justify-end">
-              <button type="button" onClick={() => setSelected(null)} className="px-4 py-2 rounded-xl bg-[#DC2626] text-white text-sm font-semibold cursor-pointer">Close</button>
+              <button type="button" onClick={() => setSelected(null)} className="emergency-btn-primary inline-flex min-h-[40px] items-center justify-center px-4 py-2 rounded-xl bg-[#DC2626] text-white text-sm font-semibold cursor-pointer">Close</button>
             </div>
           </div>
         </div>

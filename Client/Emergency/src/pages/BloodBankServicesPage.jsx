@@ -3,8 +3,8 @@ import { useLocation, useNavigate } from "react-router-dom";
 import {
   Clock,
   Download,
+  Droplet,
   Droplets,
-  HeartHandshake,
   Mail,
   MapPin,
   Navigation,
@@ -77,11 +77,10 @@ export default function BloodBankServicesPage() {
         <button
           type="button"
           onClick={() => setModalOpen(true)}
-          style={{ color: "#FFFFFF" }}
-          className="blood-btn-primary inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#DC2626] hover:bg-[#B91C1C] text-white text-sm font-semibold cursor-pointer"
+          className="emergency-btn-primary blood-btn-primary inline-flex min-h-[42px] items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#DC2626] hover:bg-[#B91C1C] text-white text-sm font-semibold cursor-pointer whitespace-nowrap"
         >
-          <Plus className="w-4 h-4" />
-          Add Blood Bank
+          <Plus className="w-4 h-4 shrink-0" aria-hidden="true" />
+          <span>Add Blood Bank</span>
         </button>
       </div>
 
@@ -134,7 +133,9 @@ export default function BloodBankServicesPage() {
                 id="recent-blood-requests-heading"
                 className="text-lg font-bold text-[#1F2937] flex items-center gap-2"
               >
-                <Droplets className="w-5 h-5 text-[#DC2626]" aria-hidden="true" />
+                <span className="emergency-icon-chip inline-flex items-center justify-center w-7 h-7 rounded-lg bg-[#FEF2F2] text-[#DC2626] shrink-0">
+                  <Droplets className="w-4 h-4" aria-hidden="true" />
+                </span>
                 <span>My Blood Requests (Demo Session)</span>
               </h2>
               <p className="text-xs text-[#6B7280]">
@@ -184,18 +185,17 @@ export default function BloodBankServicesPage() {
                           onClick={() =>
                             navigate(`${basePath}/blood-banks/success/${encodeURIComponent(req.requestId)}`)
                           }
-                          className="blood-btn-secondary px-3 py-2 rounded-xl text-xs font-semibold cursor-pointer"
+                          className="emergency-btn-secondary blood-btn-secondary inline-flex min-h-[38px] items-center justify-center px-3.5 py-2 rounded-xl text-xs font-semibold cursor-pointer whitespace-nowrap"
                         >
                           View Status
                         </button>
                         <button
                           type="button"
                           onClick={() => downloadBloodRequestReceiptPdf(req)}
-                          style={{ color: "#FFFFFF" }}
-                          className="blood-btn-primary inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold cursor-pointer"
+                          className="emergency-btn-primary blood-btn-primary inline-flex min-h-[38px] items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold cursor-pointer whitespace-nowrap"
                         >
-                          <Download className="w-3.5 h-3.5" aria-hidden="true" />
-                          Download PDF Receipt
+                          <Download className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                          <span>Download PDF Receipt</span>
                         </button>
                       </>
                     ) : (
@@ -204,8 +204,7 @@ export default function BloodBankServicesPage() {
                         onClick={() =>
                           navigate(`${basePath}/blood-banks/summary/${encodeURIComponent(req.requestId)}`)
                         }
-                        style={{ color: "#FFFFFF" }}
-                        className="blood-btn-primary px-3.5 py-2 rounded-xl text-xs font-semibold cursor-pointer"
+                        className="emergency-btn-primary blood-btn-primary inline-flex min-h-[38px] items-center justify-center px-4 py-2 rounded-xl text-xs font-semibold cursor-pointer whitespace-nowrap"
                       >
                         View Summary & Pay (₹{req.charges?.totalAmount ?? 0})
                       </button>
@@ -242,7 +241,7 @@ export default function BloodBankServicesPage() {
           >
             <div className="flex items-start justify-between gap-3">
               <div className="flex items-center gap-3">
-                <div className="w-11 h-11 rounded-xl bg-[#FEF2F2] border border-[#DC2626]/25 flex items-center justify-center text-[#DC2626] font-extrabold text-xs shrink-0">
+                <div className="emergency-icon-badge w-11 h-11 rounded-xl bg-[#FEF2F2] border border-[#DC2626]/25 flex items-center justify-center text-[#DC2626] font-extrabold text-xs shrink-0">
                   <Droplets className="w-4 h-4 mr-0.5" aria-hidden="true" />
                   <span>{selected.logoInitials}</span>
                 </div>
@@ -259,7 +258,7 @@ export default function BloodBankServicesPage() {
                 type="button"
                 aria-label="Close details"
                 onClick={() => setSelected(null)}
-                className="text-[#6B7280] hover:text-[#1F2937] cursor-pointer"
+                className="emergency-icon-action text-[#6B7280] hover:text-[#DC2626] cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -269,26 +268,34 @@ export default function BloodBankServicesPage() {
 
             <div className="space-y-2 text-sm text-[#1F2937] bg-[#FEF2F2]/50 border border-[#E5E7EB] rounded-xl p-4">
               <p className="flex items-start gap-2">
-                <MapPin className="w-4 h-4 text-[#DC2626] shrink-0 mt-0.5" aria-hidden="true" />
+                <span className="emergency-icon-chip inline-flex items-center justify-center w-5 h-5 rounded-md bg-[#FEF2F2] text-[#DC2626] shrink-0 mt-0.5">
+                  <MapPin className="w-3.5 h-3.5" aria-hidden="true" />
+                </span>
                 <span>
                   <strong>Address:</strong> {selected.address}
                 </span>
               </p>
               <p className="flex items-center gap-2">
-                <Phone className="w-4 h-4 text-[#DC2626] shrink-0" aria-hidden="true" />
+                <span className="emergency-icon-chip inline-flex items-center justify-center w-5 h-5 rounded-md bg-[#FEF2F2] text-[#DC2626] shrink-0">
+                  <Phone className="w-3.5 h-3.5" aria-hidden="true" />
+                </span>
                 <span>
                   <strong>Contact:</strong> {selected.displayPhone}
                 </span>
               </p>
               <p className="flex items-center gap-2">
-                <Mail className="w-4 h-4 text-[#DC2626] shrink-0" aria-hidden="true" />
+                <span className="emergency-icon-chip inline-flex items-center justify-center w-5 h-5 rounded-md bg-[#FEF2F2] text-[#DC2626] shrink-0">
+                  <Mail className="w-3.5 h-3.5" aria-hidden="true" />
+                </span>
                 <span>
                   <strong>Email:</strong> {selected.email}
                   {selected.isDemoEmail ? " (Demo)" : ""}
                 </span>
               </p>
               <p className="flex items-center gap-2">
-                <Clock className="w-4 h-4 text-[#DC2626] shrink-0" aria-hidden="true" />
+                <span className="emergency-icon-chip inline-flex items-center justify-center w-5 h-5 rounded-md bg-[#FEF2F2] text-[#DC2626] shrink-0">
+                  <Clock className="w-3.5 h-3.5" aria-hidden="true" />
+                </span>
                 <span>
                   <strong>Operating Hours:</strong> {selected.operatingHours}
                 </span>
@@ -327,27 +334,25 @@ export default function BloodBankServicesPage() {
                 href={getGoogleMapsSearchUrl(`${selected.name} ${selected.address}`)}
                 target="_blank"
                 rel="noopener noreferrer"
-                style={{ color: "#FFFFFF" }}
-                className="blood-btn-primary inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold"
+                className="emergency-btn-primary blood-btn-primary inline-flex min-h-[40px] items-center justify-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold whitespace-nowrap"
               >
-                <Navigation className="w-3.5 h-3.5" aria-hidden="true" />
-                Directions
+                <Navigation className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                <span>Directions</span>
               </a>
               <button
                 type="button"
                 onClick={() => setSelected(null)}
-                className="blood-btn-secondary px-4 py-2 rounded-xl text-xs font-semibold cursor-pointer"
+                className="emergency-btn-secondary blood-btn-secondary inline-flex min-h-[40px] items-center justify-center px-4 py-2 rounded-xl text-xs font-semibold cursor-pointer whitespace-nowrap"
               >
                 Close
               </button>
               <button
                 type="button"
                 onClick={() => handleApplyForBlood(selected)}
-                style={{ color: "#FFFFFF" }}
-                className="blood-btn-primary inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold cursor-pointer"
+                className="emergency-btn-primary blood-btn-primary inline-flex min-h-[40px] items-center justify-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold cursor-pointer whitespace-nowrap"
               >
-                <HeartHandshake className="w-3.5 h-3.5" aria-hidden="true" />
-                Apply for Blood
+                <Droplet className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                <span>Apply for Blood</span>
               </button>
             </div>
           </div>

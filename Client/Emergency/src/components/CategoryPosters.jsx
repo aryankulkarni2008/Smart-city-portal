@@ -52,7 +52,9 @@ export default function CategoryPosters() {
                 <div className="h-40 w-full overflow-hidden bg-[#FEF2F2]">
                   {hasFailed ? (
                     <div className="w-full h-full flex flex-col items-center justify-center gap-2 text-[#B91C1C] px-4 text-center">
-                      <FallbackIcon className="w-8 h-8" aria-hidden="true" />
+                      <span className="emergency-icon-badge p-3 rounded-2xl bg-white/90 border border-[#DC2626]/20 shadow-xs">
+                        <FallbackIcon className="w-8 h-8" aria-hidden="true" />
+                      </span>
                       <span className="text-xs font-semibold">{poster.title}</span>
                     </div>
                   ) : (
@@ -73,9 +75,9 @@ export default function CategoryPosters() {
               </div>
 
               <div className="px-5 pb-5">
-                <span className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#DC2626] group-hover:bg-[#B91C1C] text-white text-sm font-semibold transition">
-                  View Services
-                  <ArrowRight className="w-4 h-4" />
+                <span className="inline-flex min-h-[40px] items-center justify-center gap-1.5 px-4 py-2 rounded-xl bg-[#DC2626] group-hover:bg-[#B91C1C] text-white text-sm font-semibold transition-colors duration-200 whitespace-nowrap">
+                  <span>View Services</span>
+                  <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
                 </span>
               </div>
             </article>

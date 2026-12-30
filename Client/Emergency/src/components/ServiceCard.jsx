@@ -6,7 +6,7 @@ export default function ServiceCard({ item, onViewDetails }) {
   const mapsUrl = getGoogleMapsSearchUrl(`${item.name} ${item.address}`);
 
   return (
-    <article className="bg-white border border-[#E5E7EB] rounded-2xl p-5 shadow-xs hover:border-[#DC2626]/60 transition flex flex-col justify-between">
+    <article className="group bg-white border border-[#E5E7EB] rounded-2xl p-5 shadow-xs hover:border-[#DC2626]/60 hover:shadow-md transition-all duration-200 flex flex-col justify-between">
       <div className="space-y-2">
         <div className="flex items-start justify-between gap-2">
           <h3 className="font-bold text-base text-[#1F2937]">{item.name}</h3>
@@ -30,30 +30,32 @@ export default function ServiceCard({ item, onViewDetails }) {
         )}
 
         {item.phone && (
-          <p className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#1F2937] pt-1">
-            <Phone className="w-3.5 h-3.5 text-[#DC2626]" />
-            {item.phone}
+          <p className="inline-flex items-center gap-2 text-sm font-semibold text-[#1F2937] pt-1">
+            <span className="emergency-icon-chip inline-flex items-center justify-center w-6 h-6 rounded-lg bg-[#FEF2F2] text-[#DC2626] shrink-0">
+              <Phone className="w-3.5 h-3.5" aria-hidden="true" />
+            </span>
+            <span>{item.phone}</span>
           </p>
         )}
       </div>
 
-      <div className="mt-5 pt-3 border-t border-[#E5E7EB] flex flex-wrap gap-2.5">
+      <div className="mt-5 pt-3 border-t border-[#E5E7EB] flex flex-wrap items-stretch gap-2.5">
         <a
           href={mapsUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#DC2626] hover:bg-[#B91C1C] text-white text-xs font-semibold"
+          className="emergency-btn-primary inline-flex flex-auto min-w-[120px] min-h-[42px] items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#DC2626] hover:bg-[#B91C1C] text-white text-xs font-semibold whitespace-nowrap relative z-10 opacity-100 visible"
         >
-          <Navigation className="w-3.5 h-3.5" />
-          Directions
+          <Navigation className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+          <span>Directions</span>
         </a>
         <button
           type="button"
           onClick={() => onViewDetails(item)}
-          className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-[#E5E7EB] hover:bg-[#FEF2F2] text-[#1F2937] text-xs font-semibold cursor-pointer"
+          className="emergency-btn-outline inline-flex flex-auto min-w-[128px] min-h-[42px] items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl border border-[#E5E7EB] bg-white hover:bg-[#FEF2F2] text-[#1F2937] text-xs font-semibold cursor-pointer whitespace-nowrap"
         >
-          <Eye className="w-3.5 h-3.5" />
-          View Details
+          <Eye className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+          <span>View Details</span>
         </button>
       </div>
     </article>

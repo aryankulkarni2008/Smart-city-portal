@@ -1,22 +1,35 @@
 import React, { useState } from "react";
-import { NavLink } from "react-router-dom";
+import { NavLink, useLocation } from "react-router-dom";
 import { Menu, X, Calendar } from "lucide-react";
+import { getEventsBasePath, getEventsHomePath } from "../utils/eventRoutes";
 
 export default function Navbar({ onOpenRegister }) {
   const [open, setOpen] = useState(false);
+  const { pathname } = useLocation();
+  const basePath = getEventsBasePath(pathname);
+  const homePath = getEventsHomePath(pathname);
 
   const navItems = [
-    { label: "Home", to: "/" },
-    { label: "Events", to: "/events" },
-    { label: "Festivals", to: "/festivals" },
-    { label: "Public Meetings", to: "/public-meetings" },
-    { label: "Past Events", to: "/#past-events" },
+    { label: "Home", to: homePath, end: true },
+    { label: "Events", to: homePath, end: true },
+    { label: "Festivals", to: `${basePath}/festivals` },
+    { label: "Public Meetings", to: `${basePath}/public-meetings` },
+    { label: "Past Events", to: `${homePath}#past-events`, hashId: "past-events" },
   ];
+
+  const handleItemClick = (item) => {
+    setOpen(false);
+    if (item.hashId) {
+      window.setTimeout(() => {
+        document.getElementById(item.hashId)?.scrollIntoView({ behavior: "smooth", block: "start" });
+      }, 60);
+    }
+  };
 
   return (
     <header className="sticky top-0 z-40 bg-white border-b border-[#E5E7EB] shadow-sm">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-        <NavLink to="/" className="flex items-center gap-2.5 font-bold text-[#1F2937]">
+        <NavLink to={homePath} end className="flex items-center gap-2.5 font-bold text-[#1F2937]">
           <span className="w-9 h-9 rounded-lg bg-[#DC2626] text-white flex items-center justify-center">
             <Calendar className="w-5 h-5" />
           </span>
@@ -31,6 +44,8 @@ export default function Navbar({ onOpenRegister }) {
             <NavLink
               key={item.label}
               to={item.to}
+              end={item.end}
+              onClick={() => handleItemClick(item)}
               className={({ isActive }) =>
                 isActive && !item.to.includes("#")
                   ? "text-[#DC2626] font-semibold"
@@ -65,7 +80,8 @@ export default function Navbar({ onOpenRegister }) {
             <NavLink
               key={item.label}
               to={item.to}
-              onClick={() => setOpen(false)}
+              end={item.end}
+              onClick={() => handleItemClick(item)}
               className="block py-2 text-[#1F2937] hover:text-[#DC2626] font-medium"
             >
               {item.label}

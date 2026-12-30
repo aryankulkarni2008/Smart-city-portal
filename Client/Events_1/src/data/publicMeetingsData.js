@@ -6,7 +6,7 @@ export const OFFICIAL_FORUMS = [
     schedule:
       "Organized at the municipal level on the first Monday of every month, subject to the official schedule. Citizens can present grievances for review and follow-up. Please verify the actual meeting date and venue with the municipal corporation.",
     linkLabel: "Official Municipal Information",
-    url: "[https://amc.gov.in/en/zone-3/](https://amc.gov.in/en/zone-3/)",
+    url: "https://amc.gov.in/en/zone-3/",
   },
   {
     id: "of-2",
@@ -16,7 +16,7 @@ export const OFFICIAL_FORUMS = [
     schedule:
       "General and Standing Committee meeting proceedings and records are published periodically by Zilla Parishad Ahilyanagar.",
     linkLabel: "Published Meeting Proceedings",
-    url: "[https://nagarzp.gov.in/en/standing-commitee-meeting-proceeding/](https://nagarzp.gov.in/en/standing-commitee-meeting-proceeding/)",
+    url: "https://nagarzp.gov.in/en/standing-commitee-meeting-proceeding/",
   },
 ];
 
