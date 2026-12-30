@@ -1,5 +1,5 @@
-import React, { useEffect, useMemo } from "react";
-import { X, Phone, MessageCircle, ExternalLink } from "lucide-react";
+import React, { useEffect, useMemo, useState } from "react";
+import { X, Phone, MessageCircle, ExternalLink, ChevronLeft, ChevronRight } from "lucide-react";
 import { MapContainer, TileLayer, Marker, Popup } from "react-leaflet";
 import L from "leaflet";
 import { LOCALITY_COORDINATES } from "../../data/ahilyanagarPropertyData";
@@ -16,6 +16,21 @@ function createRedMarkerIcon() {
 
 export default function PropertyDetailsModal({ item, onClose }) {
   const markerIcon = useMemo(() => createRedMarkerIcon(), []);
+  const [imgState, setImgState] = useState({ itemId: null, idx: 0 });
+
+  const images = useMemo(() => {
+    if (!item) return [];
+    const list = [];
+    if (item.image) list.push(item.image);
+    if (Array.isArray(item.gallery)) {
+      item.gallery.forEach((src) => {
+        if (src && !list.includes(src)) {
+          list.push(src);
+        }
+      });
+    }
+    return list;
+  }, [item]);
 
   useEffect(() => {
     if (!item) return;
@@ -28,6 +43,17 @@ export default function PropertyDetailsModal({ item, onClose }) {
 
   if (!item) return null;
 
+  const currentKey = item.id || item.name || "";
+  const activeImgIdx =
+    imgState.itemId === currentKey && imgState.idx < images.length ? imgState.idx : 0;
+  const setActiveImgIdx = (updater) => {
+    setImgState((prev) => {
+      const baseIdx = prev.itemId === currentKey && prev.idx < images.length ? prev.idx : 0;
+      const nextIdx = typeof updater === "function" ? updater(baseIdx) : updater;
+      return { itemId: currentKey, idx: nextIdx };
+    });
+  };
+
   const isAgent = Boolean(item.mahareraNo);
   const title = isAgent ? item.agencyName : item.name;
   const address = isAgent ? item.officeAddress : item.address;
@@ -35,6 +61,7 @@ export default function PropertyDetailsModal({ item, onClose }) {
   const telHref = (item.contact || "").replace(/[^\d+]/g, "");
   const waDigits = (item.contact || "").replace(/[^\d]/g, "");
   const mapsDirectionsUrl = `https://www.google.com/maps/dir/?api=1&destination=${coords[0]},${coords[1]}`;
+  const currentImg = images[activeImgIdx] || images[0] || "";
 
   return (
     <div
@@ -68,12 +95,65 @@ export default function PropertyDetailsModal({ item, onClose }) {
         </div>
 
         <div className="max-h-[80vh] space-y-4 overflow-y-auto p-6">
-          {item.image && (
-            <img
-              src={item.image}
-              alt={title}
-              className="h-56 w-full rounded-xl border border-line bg-surface-veryLight object-cover"
-            />
+          {currentImg && (
+            <div className="space-y-2.5">
+              <div className="relative overflow-hidden rounded-xl border border-line bg-surface-veryLight">
+                <img
+                  src={currentImg}
+                  alt={`${title} photo ${activeImgIdx + 1}`}
+                  className="h-56 w-full object-cover"
+                />
+                {images.length > 1 && (
+                  <>
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setActiveImgIdx((prev) => (prev - 1 + images.length) % images.length)
+                      }
+                      aria-label="Previous property image"
+                      className="absolute left-2.5 top-1/2 -translate-y-1/2 flex h-8 w-8 items-center justify-center rounded-full bg-white/90 text-[#1F2937] shadow hover:bg-[#DC2626] hover:text-white transition"
+                    >
+                      <ChevronLeft className="h-4 w-4" />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setActiveImgIdx((prev) => (prev + 1) % images.length)}
+                      aria-label="Next property image"
+                      className="absolute right-2.5 top-1/2 -translate-y-1/2 flex h-8 w-8 items-center justify-center rounded-full bg-white/90 text-[#1F2937] shadow hover:bg-[#DC2626] hover:text-white transition"
+                    >
+                      <ChevronRight className="h-4 w-4" />
+                    </button>
+                    <span className="absolute bottom-2.5 right-2.5 rounded-md bg-[#1F2937]/80 px-2.5 py-0.5 text-[11px] font-semibold text-white">
+                      {activeImgIdx + 1} / {images.length}
+                    </span>
+                  </>
+                )}
+              </div>
+
+              {images.length > 1 && (
+                <div className="flex gap-2 overflow-x-auto pb-1">
+                  {images.map((src, idx) => (
+                    <button
+                      key={idx}
+                      type="button"
+                      onClick={() => setActiveImgIdx(idx)}
+                      aria-label={`View photo ${idx + 1}`}
+                      className={`h-14 w-20 shrink-0 overflow-hidden rounded-lg border-2 transition ${
+                        idx === activeImgIdx
+                          ? "border-[#DC2626] ring-2 ring-[#FEE2E2]"
+                          : "border-[#E5E7EB] opacity-75 hover:opacity-100"
+                      }`}
+                    >
+                      <img
+                        src={src}
+                        alt={`${title} thumbnail ${idx + 1}`}
+                        className="h-full w-full object-cover"
+                      />
+                    </button>
+                  ))}
+                </div>
+              )}
+            </div>
           )}
 
           {!isAgent && (
@@ -104,6 +184,18 @@ export default function PropertyDetailsModal({ item, onClose }) {
               </>
             ) : (
               <>
+                {item.propertyType && (
+                  <div>
+                    <span className="block text-text-muted">Property Type</span>
+                    <strong className="text-text-heading">{item.propertyType}</strong>
+                  </div>
+                )}
+                {item.floorInfo && (
+                  <div>
+                    <span className="block text-text-muted">Floor Info</span>
+                    <strong className="text-text-heading">{item.floorInfo}</strong>
+                  </div>
+                )}
                 <div className="sm:col-span-2">
                   <span className="block text-text-muted">Configuration</span>
                   <strong className="text-text-heading">{item.configuration || "Not provided"}</strong>

@@ -198,7 +198,7 @@ function HousingPropertyDashboard() {
               <button
                 type="button"
                 onClick={() => setAddModalCategory("choose")}
-                className="inline-flex items-center gap-2 rounded-xl bg-brand-primary hover:bg-brand-dark text-surface-white text-xs sm:text-sm font-bold px-5 py-3 shadow-md transition shrink-0"
+                className="prop-btn-primary inline-flex items-center gap-2 rounded-xl bg-brand-primary hover:bg-brand-dark text-surface-white text-xs sm:text-sm font-bold px-5 py-3 shadow-md transition shrink-0"
               >
                 <Plus className="w-4 h-4" />
                 Post Your Property FREE

@@ -1,12 +1,18 @@
-import React, { createContext, useContext, useState, useEffect, useMemo } from "react";
+import React, { createContext, useContext, useState, useEffect, useMemo, useCallback } from "react";
 import {
   INITIAL_PROPERTIES,
   MAHARERA_AGENTS,
   BUILDERS_SERVICES,
   PROPERTY_CATEGORIES,
 } from "../data/ahilyanagarPropertyData";
+import {
+  STORAGE_PROPERTIES_KEY,
+  persistPropertiesToLocalStorage,
+  saveCustomPropertiesToIDB,
+  loadCustomPropertiesFromIDB,
+  getCustomIdsFromLocalStorage,
+} from "../utils/propertyStorage";
 
-const STORAGE_PROPERTIES_KEY = "ahilyanagar_smart_city_properties_v1";
 const STORAGE_SAVED_KEY = "ahilyanagar_smart_city_saved_ids_v1";
 
 const PropertyContext = createContext(null);
@@ -33,6 +39,27 @@ function mergeSeedProperties(savedList) {
   return [...merged, ...missingSeeds];
 }
 
+function mergeHydratedCustomProperties(currentList, idbCustomList) {
+  if (!Array.isArray(idbCustomList) || idbCustomList.length === 0) {
+    return currentList;
+  }
+  const idbById = new Map(idbCustomList.map((item) => [item.id, item]));
+  const seenIds = new Set();
+
+  const updated = currentList.map((item) => {
+    seenIds.add(item.id);
+    const idbMatch = idbById.get(item.id);
+    if (!idbMatch) return item;
+    const hasBetterImages =
+      (!item.image && idbMatch.image) ||
+      ((idbMatch.gallery?.length || 0) > (item.gallery?.length || 0));
+    return hasBetterImages ? { ...item, ...idbMatch } : item;
+  });
+
+  const missingCustom = idbCustomList.filter((item) => !seenIds.has(item.id));
+  return missingCustom.length > 0 ? [...missingCustom, ...updated] : updated;
+}
+
 export function PropertyProvider({ children }) {
   const [properties, setProperties] = useState(() => {
     try {
@@ -55,13 +82,28 @@ export function PropertyProvider({ children }) {
   const [selectedItem, setSelectedItem] = useState(null);
   const [addModalCategory, setAddModalCategory] = useState(null); // string categoryId | "choose" | null
   const [savedModalOpen, setSavedModalOpen] = useState(false);
+  const [recentAddedNotice, setRecentAddedNotice] = useState(null);
 
   useEffect(() => {
-    try {
-      localStorage.setItem(STORAGE_PROPERTIES_KEY, JSON.stringify(properties));
-    } catch {
-      // Ignore storage quota errors
-    }
+    const hasPersistedData =
+      localStorage.getItem(STORAGE_PROPERTIES_KEY) !== null ||
+      getCustomIdsFromLocalStorage().length > 0;
+    if (!hasPersistedData) return;
+
+    let cancelled = false;
+    loadCustomPropertiesFromIDB().then((idbCustom) => {
+      if (cancelled || !idbCustom.length) return;
+      setProperties((prev) => mergeHydratedCustomProperties(prev, idbCustom));
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  useEffect(() => {
+    persistPropertiesToLocalStorage(properties);
+    const customProps = properties.filter((p) => String(p.id || "").startsWith("custom-"));
+    saveCustomPropertiesToIDB(customProps);
   }, [properties]);
 
   useEffect(() => {
@@ -85,9 +127,25 @@ export function PropertyProvider({ children }) {
     return map;
   }, [properties]);
 
-  const addProperty = (newProp) => {
-    setProperties((prev) => [newProp, ...prev]);
-  };
+  const addProperty = useCallback((newProp) => {
+    setProperties((prev) => {
+      const next = [newProp, ...prev];
+      persistPropertiesToLocalStorage(next);
+      const customProps = next.filter((p) => String(p.id || "").startsWith("custom-"));
+      saveCustomPropertiesToIDB(customProps);
+      return next;
+    });
+    setRecentAddedNotice({
+      propertyId: newProp.id,
+      propertyName: newProp.name,
+      categoryId: newProp.categoryId,
+      createdAt: Date.now(),
+    });
+  }, []);
+
+  const clearRecentAddedNotice = useCallback(() => {
+    setRecentAddedNotice(null);
+  }, []);
 
   const toggleSave = (id) => {
     setSavedIds((prev) => (prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id]));
@@ -107,6 +165,8 @@ export function PropertyProvider({ children }) {
     setAddModalCategory,
     savedModalOpen,
     setSavedModalOpen,
+    recentAddedNotice,
+    clearRecentAddedNotice,
   };
 
   return <PropertyContext.Provider value={value}>{children}</PropertyContext.Provider>;

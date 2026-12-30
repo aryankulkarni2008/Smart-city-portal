@@ -7,6 +7,9 @@ import {
   Search,
   RotateCcw,
   Home,
+  CheckCircle2,
+  X,
+  Building2,
 } from "lucide-react";
 import {
   AHILYANAGAR_LOCALITIES,
@@ -45,6 +48,8 @@ function CategoryListingContent({ categoryId }) {
     setAddModalCategory,
     savedModalOpen,
     setSavedModalOpen,
+    recentAddedNotice,
+    clearRecentAddedNotice,
   } = usePropertyData();
 
   const [query, setQuery] = useState("");
@@ -54,6 +59,14 @@ function CategoryListingContent({ categoryId }) {
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: "smooth" });
   }, [categoryId]);
+
+  useEffect(() => {
+    if (!recentAddedNotice) return;
+    const timer = window.setTimeout(() => {
+      clearRecentAddedNotice();
+    }, 8000);
+    return () => window.clearTimeout(timer);
+  }, [recentAddedNotice, clearRecentAddedNotice]);
 
   const savedProperties = useMemo(
     () => properties.filter((p) => savedIds.includes(p.id)),
@@ -114,6 +127,12 @@ function CategoryListingContent({ categoryId }) {
     return Array.from(types);
   }, [categoryProperties]);
 
+  const totalInCategory = isAgents
+    ? agents.length
+    : isBuilders
+    ? builders.length
+    : categoryProperties.length;
+
   const totalShown = isAgents
     ? filteredAgents.length
     : isBuilders
@@ -121,6 +140,12 @@ function CategoryListingContent({ categoryId }) {
     : filteredProperties.length;
 
   const hasFilters = Boolean(query.trim() || locality || listingType);
+
+  const countUnitSingular = isAgents ? "Agent" : isBuilders ? "Builder" : "Property";
+  const countUnitPlural = isAgents ? "Agents" : isBuilders ? "Builders" : "Properties";
+  const countBadgeText = hasFilters
+    ? `${totalShown} of ${totalInCategory} ${totalInCategory === 1 ? countUnitSingular : countUnitPlural}`
+    : `${totalInCategory} ${totalInCategory === 1 ? countUnitSingular : countUnitPlural}`;
 
   const resetFilters = () => {
     setQuery("");
@@ -177,44 +202,66 @@ function CategoryListingContent({ categoryId }) {
               <span className="font-bold text-[#DC2626]">{categoryMeta.title}</span>
             </nav>
 
-            <div className="flex flex-wrap items-start justify-between gap-4">
-              <div className="max-w-2xl">
-                <div className="flex flex-wrap items-center gap-2.5 mb-2">
+            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+              <div className="max-w-2xl min-w-0">
+                <div className="flex flex-wrap items-center gap-2.5 mb-2.5">
                   <Link
                     to={homePath}
                     state={{ scrollToCategories: true }}
-                    className="prop-link-outline inline-flex items-center gap-1 rounded-lg bg-white border border-[#E5E7EB] hover:border-[#DC2626] text-xs font-semibold text-[#1F2937] px-3 py-1.5 transition"
+                    className="prop-link-outline inline-flex items-center gap-1.5 rounded-lg bg-white border border-[#E5E7EB] hover:border-[#DC2626] text-xs font-semibold text-[#1F2937] px-3 py-1.5 transition"
                   >
                     <ArrowLeft className="w-3.5 h-3.5 text-[#DC2626]" />
                     Back to Categories
                   </Link>
                   <span className="inline-flex items-center rounded-full bg-[#FEF2F2] border border-[#FEE2E2] text-[#DC2626] text-xs font-bold px-3 py-1">
-                    {totalShown} {totalShown === 1 ? "Listing" : "Listings"}
+                    {countBadgeText}
                   </span>
                 </div>
 
-                <h1 className="text-2xl sm:text-3xl font-extrabold text-[#1F2937] tracking-tight">
+                <h1 className="text-2xl sm:text-3xl font-extrabold text-[#1F2937] tracking-tight break-words">
                   {categoryMeta.title}
                 </h1>
                 <p className="text-sm text-[#6B7280] mt-1.5">{categoryMeta.description}</p>
               </div>
 
-              {categoryMeta.supportsAddForm && (
-                <button
-                  type="button"
-                  onClick={() => setAddModalCategory(categoryMeta.id)}
-                  className="inline-flex items-center gap-2 rounded-xl bg-[#DC2626] hover:bg-[#B91C1C] text-white text-xs sm:text-sm font-bold px-5 py-3 shadow-md transition shrink-0"
-                >
-                  <Plus className="w-4 h-4" />
-                  {categoryMeta.addLabel.replace(/^\+\s*/, "")}
-                </button>
-              )}
+              <button
+                type="button"
+                onClick={() =>
+                  setAddModalCategory(categoryMeta.supportsAddForm ? categoryMeta.id : "choose")
+                }
+                className="prop-btn-primary inline-flex items-center justify-center gap-2 rounded-xl bg-[#DC2626] hover:bg-[#B91C1C] text-[#FFFFFF] text-xs sm:text-sm font-bold px-5 py-3 shadow-md transition-colors duration-200 shrink-0 self-start sm:self-center"
+              >
+                <Plus className="w-4 h-4" aria-hidden="true" />
+                <span>Add Property</span>
+              </button>
             </div>
           </div>
         </div>
 
         {/* Category-Specific Filter Bar */}
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+          {recentAddedNotice && recentAddedNotice.categoryId === categoryId && (
+            <div
+              role="status"
+              className="mb-5 flex items-center justify-between gap-3 rounded-xl border border-emerald-300 bg-emerald-50 px-4 py-3 text-xs sm:text-sm font-semibold text-emerald-800 shadow-sm"
+            >
+              <div className="flex items-center gap-2 min-w-0">
+                <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-600" aria-hidden="true" />
+                <span className="break-words">
+                  Property &ldquo;{recentAddedNotice.propertyName}&rdquo; has been added to{" "}
+                  {categoryMeta.title}.
+                </span>
+              </div>
+              <button
+                type="button"
+                onClick={clearRecentAddedNotice}
+                aria-label="Dismiss notification"
+                className="rounded-lg p-1 text-emerald-700 hover:bg-emerald-100 shrink-0"
+              >
+                <X className="h-4 w-4" aria-hidden="true" />
+              </button>
+            </div>
+          )}
           <div className="bg-white rounded-xl border border-[#E5E7EB] p-4 shadow-sm mb-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 items-end">
             <div className="lg:col-span-2">
               <label className="block text-[11px] font-semibold uppercase tracking-wider text-[#6B7280] mb-1">
@@ -295,8 +342,10 @@ function CategoryListingContent({ categoryId }) {
             ) : (
               <EmptyCategoryState
                 title="No MahaRERA agents match your filter."
+                subtitle="Try clearing your search or locality filter to view all registered agents."
                 hasFilters={hasFilters}
                 onReset={resetFilters}
+                homePath={homePath}
               />
             )
           ) : isBuilders ? (
@@ -309,8 +358,10 @@ function CategoryListingContent({ categoryId }) {
             ) : (
               <EmptyCategoryState
                 title="No builders match your filter."
+                subtitle="Try clearing your search or locality filter to view all construction partners."
                 hasFilters={hasFilters}
                 onReset={resetFilters}
+                homePath={homePath}
               />
             )
           ) : filteredProperties.length > 0 ? (
@@ -335,12 +386,13 @@ function CategoryListingContent({ categoryId }) {
               subtitle={
                 hasFilters
                   ? "Try clearing your search or locality filter."
-                  : "Be the first to register a listing in this category using localStorage."
+                  : "No properties are currently listed in this category. Click Add Property to publish a new listing."
               }
               hasFilters={hasFilters}
               onReset={resetFilters}
-              addLabel={categoryMeta.supportsAddForm ? categoryMeta.addLabel.replace(/^\+\s*/, "") : null}
+              addLabel="Add Property"
               onAdd={() => setAddModalCategory(categoryMeta.id)}
+              homePath={homePath}
             />
           )}
         </div>
@@ -374,17 +426,20 @@ function CategoryListingContent({ categoryId }) {
   );
 }
 
-function EmptyCategoryState({ title, subtitle, hasFilters, onReset, addLabel, onAdd }) {
+function EmptyCategoryState({ title, subtitle, hasFilters, onReset, addLabel, onAdd, homePath }) {
   return (
-    <div className="rounded-2xl border border-[#FEE2E2] bg-[#FFF7F7] p-10 text-center">
+    <div className="rounded-2xl border border-[#FEE2E2] bg-[#FFF7F7] p-8 sm:p-10 text-center">
+      <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-full border border-[#FEE2E2] bg-white text-[#DC2626] shadow-sm">
+        <Building2 className="h-6 w-6" aria-hidden="true" />
+      </div>
       <p className="text-base font-bold text-[#1F2937]">{title}</p>
-      {subtitle && <p className="text-xs text-[#6B7280] mt-1">{subtitle}</p>}
-      <div className="mt-4 flex flex-wrap items-center justify-center gap-3">
+      {subtitle && <p className="text-xs sm:text-sm text-[#6B7280] mt-1 max-w-md mx-auto">{subtitle}</p>}
+      <div className="mt-5 flex flex-wrap items-center justify-center gap-3">
         {hasFilters && (
           <button
             type="button"
             onClick={onReset}
-            className="rounded-lg bg-white border border-[#E5E7EB] hover:bg-gray-50 text-[#1F2937] text-xs font-semibold px-4 py-2.5"
+            className="rounded-lg bg-white border border-[#E5E7EB] hover:bg-gray-50 text-[#1F2937] text-xs font-semibold px-4 py-2.5 transition"
           >
             Reset Filters
           </button>
@@ -393,11 +448,21 @@ function EmptyCategoryState({ title, subtitle, hasFilters, onReset, addLabel, on
           <button
             type="button"
             onClick={onAdd}
-            className="inline-flex items-center gap-1.5 rounded-lg bg-[#DC2626] hover:bg-[#B91C1C] text-white text-xs font-semibold px-4 py-2.5"
+            className="prop-btn-primary inline-flex items-center gap-1.5 rounded-lg bg-[#DC2626] hover:bg-[#B91C1C] text-white text-xs font-semibold px-4 py-2.5 transition"
           >
             <Plus className="w-4 h-4" />
             {addLabel}
           </button>
+        )}
+        {homePath && (
+          <Link
+            to={homePath}
+            state={{ scrollToCategories: true }}
+            className="prop-link-outline inline-flex items-center gap-1.5 rounded-lg bg-white border border-[#E5E7EB] hover:border-[#DC2626] text-xs font-semibold text-[#1F2937] px-4 py-2.5 transition"
+          >
+            <ArrowLeft className="w-3.5 h-3.5 text-[#DC2626]" />
+            Back to Categories
+          </Link>
         )}
       </div>
     </div>

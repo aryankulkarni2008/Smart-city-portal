@@ -1,10 +1,23 @@
-import React, { useState, useEffect } from "react";
-import { X, CheckCircle2, Building2 } from "lucide-react";
+import React, { useState, useEffect, useRef } from "react";
+import {
+  X,
+  CheckCircle2,
+  Building2,
+  UploadCloud,
+  ImagePlus,
+  Trash2,
+  AlertCircle,
+  Loader2,
+} from "lucide-react";
 import {
   AHILYANAGAR_LOCALITIES,
   PROPERTY_CATEGORIES,
   formatINR,
 } from "../../data/ahilyanagarPropertyData";
+import {
+  MAX_PROPERTY_IMAGES,
+  processPropertyImageFiles,
+} from "../../utils/propertyStorage";
 
 const CATEGORY_FORM_CONFIG = {
   "houses-villas": {
@@ -125,8 +138,12 @@ export default function AddPropertyModal({ categoryId, onClose, onAddProperty })
     priceAmount: "",
     previews: [],
   });
+  const [imageErrors, setImageErrors] = useState([]);
+  const [isProcessingImages, setIsProcessingImages] = useState(false);
+  const [isDraggingOver, setIsDraggingOver] = useState(false);
   const [error, setError] = useState("");
   const [submitted, setSubmitted] = useState(false);
+  const fileInputRef = useRef(null);
 
   useEffect(() => {
     const handleKey = (e) => {
@@ -142,25 +159,60 @@ export default function AddPropertyModal({ categoryId, onClose, onAddProperty })
     setForm((prev) => ({ ...prev, listingType: nextCfg.listingOptions[0] }));
   };
 
-  const handleFiles = (e) => {
-    const files = Array.from(e.target.files || []);
-    if (!files.length) return;
-    Promise.all(
-      files.map(
-        (file) =>
-          new Promise((resolve) => {
-            const reader = new FileReader();
-            reader.onload = () => resolve(reader.result);
-            reader.readAsDataURL(file);
-          })
-      )
-    ).then((urls) => {
-      setForm((prev) => ({ ...prev, previews: urls }));
-    });
+  const openFilePicker = () => {
+    if (isProcessingImages || submitted) return;
+    fileInputRef.current?.click();
+  };
+
+  const processSelectedFiles = async (fileList) => {
+    if (!fileList || fileList.length === 0) return;
+    setImageErrors([]);
+    setIsProcessingImages(true);
+    try {
+      const { accepted, errors } = await processPropertyImageFiles(
+        fileList,
+        form.previews.length
+      );
+      if (accepted.length > 0) {
+        setForm((prev) => ({
+          ...prev,
+          previews: [...prev.previews, ...accepted],
+        }));
+      }
+      if (errors.length > 0) {
+        setImageErrors(errors);
+      }
+    } finally {
+      setIsProcessingImages(false);
+    }
+  };
+
+  const handleFiles = async (e) => {
+    const files = e.target.files;
+    await processSelectedFiles(files);
+    // Reset input value so re-selecting the same file still fires onChange.
+    e.target.value = "";
+  };
+
+  const handleDropFiles = async (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    setIsDraggingOver(false);
+    if (isProcessingImages || submitted) return;
+    await processSelectedFiles(e.dataTransfer?.files);
+  };
+
+  const handleRemoveImage = (imageId) => {
+    setImageErrors([]);
+    setForm((prev) => ({
+      ...prev,
+      previews: prev.previews.filter((img) => img.id !== imageId),
+    }));
   };
 
   const handleSubmit = (e) => {
     e.preventDefault();
+    if (isProcessingImages || submitted) return;
     const digitsOnly = form.contact.replace(/\D/g, "");
     if (!form.name.trim() || !form.address.trim() || !form.ownerName.trim() || !form.priceAmount) {
       setError("Please fill in all required fields marked with *.");
@@ -184,6 +236,10 @@ export default function AddPropertyModal({ categoryId, onClose, onAddProperty })
         : formatINR(numericPrice);
 
     const catMeta = PROPERTY_CATEGORIES.find((c) => c.id === activeCatId);
+    const imageUrls = form.previews.map((img) => img.dataUrl).filter(Boolean);
+    const parsedPlotSqFt = form.plotArea
+      ? parseFloat(form.plotArea.replace(/,/g, ""))
+      : NaN;
 
     const newRecord = {
       id: `custom-${Date.now()}`,
@@ -209,13 +265,14 @@ export default function AddPropertyModal({ categoryId, onClose, onAddProperty })
       builtUpArea: form.builtUpArea.trim() || undefined,
       floorInfo: form.floorInfo.trim() || undefined,
       plotArea: form.plotArea.trim() || undefined,
+      plotSqFt: Number.isFinite(parsedPlotSqFt) && parsedPlotSqFt > 0 ? parsedPlotSqFt : undefined,
       priceAmount: numericPrice,
       priceLabel: formattedPrice,
       image:
-        form.previews[0] ||
+        imageUrls[0] ||
         catMeta?.image ||
         "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=900&q=80",
-      gallery: form.previews,
+      gallery: imageUrls,
     };
 
     setError("");
@@ -223,7 +280,7 @@ export default function AddPropertyModal({ categoryId, onClose, onAddProperty })
     setSubmitted(true);
     setTimeout(() => {
       onClose(activeCatId);
-    }, 900);
+    }, 850);
   };
 
   return (
@@ -275,20 +332,18 @@ export default function AddPropertyModal({ categoryId, onClose, onAddProperty })
           </div>
         ) : (
           <form onSubmit={handleSubmit} className="p-6 space-y-4 max-h-[80vh] overflow-y-auto text-sm">
-            {categoryId === "choose" && (
-              <div className="flex items-center justify-between bg-[#FFF7F7] border border-[#FEE2E2] rounded-lg px-3 py-2 text-xs">
-                <span className="font-semibold text-[#1F2937]">
-                  Category: {PROPERTY_CATEGORIES.find((c) => c.id === activeCatId)?.title}
-                </span>
-                <button
-                  type="button"
-                  onClick={() => setSelectedCategory("")}
-                  className="text-[#DC2626] font-semibold hover:underline"
-                >
-                  Change Category
-                </button>
-              </div>
-            )}
+            <div className="flex items-center justify-between bg-[#FFF7F7] border border-[#FEE2E2] rounded-lg px-3 py-2 text-xs">
+              <span className="font-semibold text-[#1F2937]">
+                Category: {PROPERTY_CATEGORIES.find((c) => c.id === activeCatId)?.title}
+              </span>
+              <button
+                type="button"
+                onClick={() => setSelectedCategory("")}
+                className="text-[#DC2626] font-semibold hover:underline"
+              >
+                Change Category
+              </button>
+            </div>
 
             {error && (
               <div className="rounded-lg bg-[#FEF2F2] border border-[#EF4444] text-[#B91C1C] px-3.5 py-2.5 text-xs font-semibold">
@@ -298,8 +353,8 @@ export default function AddPropertyModal({ categoryId, onClose, onAddProperty })
 
             {submitted && (
               <div className="rounded-lg bg-emerald-50 border border-emerald-300 text-emerald-800 px-3.5 py-2.5 text-xs font-semibold flex items-center gap-2">
-                <CheckCircle2 className="w-4 h-4" />
-                Listing saved in browser localStorage and added to this category!
+                <CheckCircle2 className="w-4 h-4 shrink-0" />
+                Property listing saved successfully! Updating category listings...
               </div>
             )}
 
@@ -418,6 +473,7 @@ export default function AddPropertyModal({ categoryId, onClose, onAddProperty })
               </label>
               <input
                 type="text"
+                placeholder="e.g. 3 BHK, 3 Bedrooms, 2 Bathrooms, Semi-Furnished"
                 value={form.configuration}
                 onChange={(e) => setForm({ ...form, configuration: e.target.value })}
                 className="w-full rounded-lg border border-[#E5E7EB] px-3 py-2 focus:outline-none focus:border-[#DC2626]"
@@ -505,25 +561,200 @@ export default function AddPropertyModal({ categoryId, onClose, onAddProperty })
               />
             </div>
 
-            <div>
-              <label className="block text-xs font-semibold text-[#1F2937] mb-1">Property Images</label>
+            <div className="space-y-2.5">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <span className="block text-xs font-semibold text-[#1F2937]">
+                  Property Photos ({form.previews.length}/{MAX_PROPERTY_IMAGES})
+                </span>
+                {form.previews.length > 0 && form.previews.length < MAX_PROPERTY_IMAGES && (
+                  <button
+                    type="button"
+                    onClick={openFilePicker}
+                    className="inline-flex items-center gap-1.5 rounded-lg bg-[#FEF2F2] hover:bg-[#FEE2E2] text-[#DC2626] border border-[#FEE2E2] px-3 py-1.5 text-xs font-semibold transition"
+                  >
+                    <ImagePlus className="w-3.5 h-3.5" aria-hidden="true" />
+                    Add More Images
+                  </button>
+                )}
+              </div>
+
               <input
+                ref={fileInputRef}
+                id="property-images-input"
                 type="file"
-                accept="image/*"
+                accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp"
                 multiple
                 onChange={handleFiles}
-                className="w-full text-xs text-[#6B7280]"
+                className="hidden"
               />
-              {form.previews.length > 0 && (
-                <div className="flex gap-2 mt-2 overflow-x-auto">
-                  {form.previews.map((src, idx) => (
-                    <img
-                      key={idx}
-                      src={src}
-                      alt={`Preview ${idx + 1}`}
-                      className="h-16 w-20 object-cover rounded-lg border border-[#E5E7EB]"
-                    />
-                  ))}
+
+              {form.previews.length === 0 ? (
+                <div
+                  role="button"
+                  tabIndex={0}
+                  onClick={openFilePicker}
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter" || e.key === " ") {
+                      e.preventDefault();
+                      openFilePicker();
+                    }
+                  }}
+                  onDragOver={(e) => {
+                    e.preventDefault();
+                    setIsDraggingOver(true);
+                  }}
+                  onDragLeave={(e) => {
+                    e.preventDefault();
+                    setIsDraggingOver(false);
+                  }}
+                  onDrop={handleDropFiles}
+                  aria-label="Upload Property Images — click to browse and select photos from your device"
+                  className={`group cursor-pointer rounded-xl border-2 border-dashed p-6 text-center transition-all focus:outline-none focus:ring-2 focus:ring-[#DC2626]/30 ${
+                    isDraggingOver
+                      ? "border-[#DC2626] bg-[#FEE2E2]/60"
+                      : "border-[#FCA5A5] bg-[#FEF2F2] hover:border-[#DC2626] hover:bg-[#FFF7F7]"
+                  }`}
+                >
+                  <div className="mx-auto mb-3 flex h-14 w-14 items-center justify-center rounded-full border border-[#FEE2E2] bg-white text-[#DC2626] shadow-sm transition-transform duration-200 group-hover:scale-105">
+                    {isProcessingImages ? (
+                      <Loader2 className="h-7 w-7 animate-spin" aria-hidden="true" />
+                    ) : (
+                      <UploadCloud className="h-7 w-7" aria-hidden="true" />
+                    )}
+                  </div>
+
+                  <p className="text-sm font-bold text-[#1F2937]">
+                    Upload Property Images
+                  </p>
+                  <p className="mt-1 text-xs text-[#6B7280]">
+                    Click here to browse and select property photos from your device.
+                  </p>
+                  <p className="mt-1 text-[11px] font-medium text-[#6B7280]">
+                    JPG, JPEG, PNG, WEBP · Max 5 MB per image (up to {MAX_PROPERTY_IMAGES} photos)
+                  </p>
+
+                  <div className="mt-4">
+                    <button
+                      type="button"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        openFilePicker();
+                      }}
+                      disabled={isProcessingImages}
+                      className="prop-btn-primary inline-flex items-center gap-2 rounded-lg bg-[#DC2626] hover:bg-[#B91C1C] text-white text-xs font-semibold px-4 py-2.5 shadow-sm transition"
+                    >
+                      <ImagePlus className="w-4 h-4" aria-hidden="true" />
+                      {isProcessingImages ? "Processing..." : "Choose Images"}
+                    </button>
+                  </div>
+                </div>
+              ) : (
+                <div className="rounded-xl border border-[#E5E7EB] bg-[#FEF2F2]/60 p-3.5 space-y-3">
+                  <div className="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-[#FEE2E2]">
+                    <div className="flex items-center gap-2 min-w-0">
+                      <button
+                        type="button"
+                        onClick={openFilePicker}
+                        aria-label="Upload more property images"
+                        className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[#FEE2E2] bg-white text-[#DC2626] hover:border-[#DC2626] transition"
+                      >
+                        {isProcessingImages ? (
+                          <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
+                        ) : (
+                          <UploadCloud className="h-4 w-4" aria-hidden="true" />
+                        )}
+                      </button>
+                      <div className="min-w-0">
+                        <p className="text-xs font-bold text-[#1F2937] truncate">
+                          Upload Property Images
+                        </p>
+                        <p className="text-[11px] text-[#6B7280] truncate">
+                          JPG, JPEG, PNG, WEBP · First image is used as the listing cover
+                        </p>
+                      </div>
+                    </div>
+
+                    {form.previews.length < MAX_PROPERTY_IMAGES && (
+                      <button
+                        type="button"
+                        onClick={openFilePicker}
+                        disabled={isProcessingImages}
+                        className="prop-btn-primary inline-flex items-center gap-1.5 rounded-lg bg-[#DC2626] hover:bg-[#B91C1C] text-white text-xs font-semibold px-3 py-1.5 transition shrink-0"
+                      >
+                        <ImagePlus className="w-3.5 h-3.5" aria-hidden="true" />
+                        Choose Images
+                      </button>
+                    )}
+                  </div>
+
+                  <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
+                    {form.previews.map((img, idx) => (
+                      <div
+                        key={img.id}
+                        className="group relative overflow-hidden rounded-xl border border-[#E5E7EB] bg-white shadow-sm"
+                      >
+                        <div className="relative aspect-[4/3] w-full bg-[#FFF7F7]">
+                          <img
+                            src={img.dataUrl}
+                            alt={`Property preview ${idx + 1}: ${img.name}`}
+                            className="h-full w-full object-cover"
+                          />
+                          {idx === 0 && (
+                            <span className="absolute left-2 top-2 rounded-md bg-[#DC2626] px-2 py-0.5 text-[10px] font-bold text-white shadow-sm">
+                              Cover
+                            </span>
+                          )}
+                          <button
+                            type="button"
+                            onClick={() => handleRemoveImage(img.id)}
+                            aria-label={`Remove ${img.name}`}
+                            title="Remove image"
+                            className="absolute right-2 top-2 inline-flex h-7 w-7 items-center justify-center rounded-full bg-white/95 text-[#DC2626] border border-[#FEE2E2] shadow-sm hover:bg-[#DC2626] hover:text-white transition"
+                          >
+                            <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
+                          </button>
+                        </div>
+                        <div className="flex items-center justify-between gap-1 px-2.5 py-1.5 border-t border-[#E5E7EB] text-[11px]">
+                          <span className="truncate font-medium text-[#1F2937]" title={img.name}>
+                            {img.name}
+                          </span>
+                          <span className="shrink-0 text-[#6B7280]">{img.sizeLabel}</span>
+                        </div>
+                      </div>
+                    ))}
+
+                    {form.previews.length < MAX_PROPERTY_IMAGES && (
+                      <button
+                        type="button"
+                        onClick={openFilePicker}
+                        disabled={isProcessingImages}
+                        className="flex flex-col items-center justify-center gap-1.5 rounded-xl border-2 border-dashed border-[#FCA5A5] bg-white hover:bg-[#FEF2F2] hover:border-[#DC2626] aspect-[4/3] p-3 text-center transition"
+                      >
+                        <UploadCloud className="h-6 w-6 text-[#DC2626]" aria-hidden="true" />
+                        <span className="text-xs font-semibold text-[#1F2937]">Add More</span>
+                        <span className="text-[10px] text-[#6B7280]">
+                          {MAX_PROPERTY_IMAGES - form.previews.length} remaining
+                        </span>
+                      </button>
+                    )}
+                  </div>
+                </div>
+              )}
+
+              {imageErrors.length > 0 && (
+                <div
+                  role="alert"
+                  className="rounded-xl bg-[#FEF2F2] border border-[#EF4444]/60 text-[#B91C1C] px-3.5 py-2.5 text-xs space-y-1"
+                >
+                  <div className="flex items-center gap-1.5 font-bold">
+                    <AlertCircle className="w-4 h-4 shrink-0" aria-hidden="true" />
+                    <span>Some files could not be added:</span>
+                  </div>
+                  <ul className="list-disc pl-5 space-y-0.5 font-medium">
+                    {imageErrors.map((msg, idx) => (
+                      <li key={idx}>{msg}</li>
+                    ))}
+                  </ul>
                 </div>
               )}
             </div>
@@ -538,9 +769,10 @@ export default function AddPropertyModal({ categoryId, onClose, onAddProperty })
               </button>
               <button
                 type="submit"
-                className="px-5 py-2 rounded-lg bg-[#DC2626] hover:bg-[#B91C1C] text-white text-xs font-semibold transition"
+                disabled={isProcessingImages || submitted}
+                className="prop-btn-primary px-5 py-2 rounded-lg bg-[#DC2626] hover:bg-[#B91C1C] text-white text-xs font-semibold transition disabled:opacity-60"
               >
-                Save Listing
+                {isProcessingImages ? "Preparing Images..." : "Save Listing"}
               </button>
             </div>
           </form>

@@ -18,16 +18,16 @@ export default function PropertyHeader({
 
   return (
     <header className="sticky top-0 z-40 border-b border-line bg-surface-white/95 backdrop-blur-md">
-      <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3 sm:px-6 lg:px-8">
-        <Link to={homePath} className="prop-brand-link flex items-center gap-2.5">
-          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand-primary text-surface-white shadow-sm">
+      <div className="prop-header-inner mx-auto flex max-w-7xl items-center justify-between gap-2 sm:gap-3 px-4 py-3 sm:px-6 lg:px-8">
+        <Link to={homePath} className="prop-brand-link flex items-center gap-2.5 min-w-0">
+          <div className="flex h-9 w-9 sm:h-10 sm:w-10 shrink-0 items-center justify-center rounded-xl bg-brand-primary text-surface-white shadow-sm">
             <Building2 className="h-5 w-5" aria-hidden="true" />
           </div>
-          <div>
-            <p className="text-sm font-extrabold tracking-tight text-text-heading sm:text-base">
+          <div className="min-w-0">
+            <p className="text-sm font-extrabold tracking-tight text-text-heading sm:text-base truncate">
               Ahilyanagar Properties
             </p>
-            <p className="text-[11px] font-medium text-text-muted">
+            <p className="hidden sm:block text-[11px] font-medium text-text-muted truncate">
               Smart City Housing &amp; Property Portal
             </p>
           </div>
@@ -74,7 +74,7 @@ export default function PropertyHeader({
           <button
             type="button"
             onClick={onPostPropertyClick}
-            className="inline-flex items-center gap-1.5 rounded-xl bg-brand-primary px-3.5 py-2 text-xs font-bold text-surface-white shadow-sm transition-colors hover:bg-brand-dark focus:outline-none focus:ring-2 focus:ring-brand-primary/30 sm:px-4"
+            className="prop-btn-primary inline-flex items-center gap-1.5 rounded-xl bg-brand-primary px-3.5 py-2 text-xs font-bold text-surface-white shadow-sm transition-colors hover:bg-brand-dark focus:outline-none focus:ring-2 focus:ring-brand-primary/30 sm:px-4"
           >
             <Plus className="h-4 w-4" aria-hidden="true" />
             <span className="hidden sm:inline">Post Property FREE</span>
