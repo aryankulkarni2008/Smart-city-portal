@@ -8,9 +8,9 @@ import {
 import { playConfirmationChime } from '../../../utils/chime';
 import AppointmentRegistrationForm from './AppointmentRegistrationForm';
 import AppointmentSummaryStep from './AppointmentSummaryStep';
-import BluePaymentAnimation from './BluePaymentAnimation';
 import CategoryListingView from './CategoryListingView';
 import DemoPaymentPage from './DemoPaymentPage';
+import DoctorTransactionProcessing from './DoctorTransactionProcessing';
 import PaymentSuccessScreen from './PaymentSuccessScreen';
 
 /**
@@ -140,8 +140,8 @@ export default function AppointmentBookingFlow({
       gstPercent: fee.gstPercent,
       gstAmount: fee.gstAmount,
       totalPayable: fee.totalPayable,
-      paymentMethod: 'Demo Payment',
-      paymentStatus: 'DEMO SUCCESSFUL',
+      paymentMethod: 'Online Portal Payment',
+      paymentStatus: 'CONFIRMED',
       createdAt: now.toISOString(),
     };
 
@@ -200,11 +200,24 @@ export default function AppointmentBookingFlow({
         />
       )}
 
-      {step === 'animating' && activeFeeBreakdown && (
-        <BluePaymentAnimation
-          amount={activeFeeBreakdown.totalPayable}
-          onComplete={handleAnimationComplete}
-        />
+      {step === 'animating' && activeFeeBreakdown && bookingDraft && (
+        <div
+          className="min-h-[65vh] flex items-center justify-center px-4 py-8 animate-backdrop-fade"
+          style={{
+            background:
+              'radial-gradient(circle at center, rgba(254, 242, 242, 0.75) 0%, rgba(17, 24, 39, 0.06) 100%)',
+          }}
+        >
+          <div className="w-full max-w-lg">
+            <DoctorTransactionProcessing
+              doctorName={bookingDraft.doctor?.name}
+              hospitalName={bookingDraft.facility?.name}
+              amount={activeFeeBreakdown.totalPayable}
+              durationMs={2600}
+              onComplete={handleAnimationComplete}
+            />
+          </div>
+        </div>
       )}
 
       {step === 'success' && completedAppointment && (

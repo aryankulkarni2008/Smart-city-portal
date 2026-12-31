@@ -111,7 +111,7 @@ export default function DiagnosticBookingSummary({
             <div className="flex items-center gap-2 text-xs text-[#1F2937]">
               <SlidersHorizontal className="w-4 h-4 text-[#DC2626]" aria-hidden="true" />
               <span>
-                <strong>Demo Tax Config (DEMO ONLY):</strong> Enable illustrative {DIAG_DEMO_GST_PERCENT}% Demo GST
+                <strong>Tax Configuration:</strong> Enable {DIAG_DEMO_GST_PERCENT}% GST
               </span>
             </div>
             <label className="inline-flex items-center gap-2 cursor-pointer text-xs font-semibold text-[#1F2937]">
@@ -121,7 +121,7 @@ export default function DiagnosticBookingSummary({
                 onChange={(e) => onToggleGst(e.target.checked)}
                 className="w-4 h-4 accent-[#DC2626] rounded"
               />
-              <span>{gstEnabled ? 'Demo GST Enabled' : '0% Default'}</span>
+              <span>{gstEnabled ? 'GST Enabled' : '0% Default'}</span>
             </label>
           </div>
 
@@ -133,10 +133,7 @@ export default function DiagnosticBookingSummary({
             </div>
             {bill.gstEnabled && (
               <div className="flex justify-between text-[#6B7280]">
-                <span>
-                  Demo GST ({bill.gstPercent}%) —{' '}
-                  <span className="text-[#DC2626] font-semibold">DEMO ONLY</span>
-                </span>
+                <span>GST ({bill.gstPercent}%)</span>
                 <span className="font-semibold">₹{bill.gstAmount.toLocaleString('en-IN')}</span>
               </div>
             )}
@@ -149,7 +146,7 @@ export default function DiagnosticBookingSummary({
           <div className="flex items-center gap-2 text-xs text-[#6B7280]">
             <ShieldCheck className="w-4 h-4 text-[#DC2626] shrink-0" aria-hidden="true" />
             <span>
-              Simulated college-project demo checkout. No real payment gateway is connected.
+              Simulated portal checkout. No real payment gateway is connected.
             </span>
           </div>
 

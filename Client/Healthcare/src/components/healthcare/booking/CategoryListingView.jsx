@@ -71,6 +71,7 @@ export default function CategoryListingView({
   const [searchQuery, setSearchQuery] = useState(initialSearch);
   const [areaFilter, setAreaFilter] = useState(initialArea);
   const [specializationFilter, setSpecializationFilter] = useState('all');
+  const [hospitalViewMode, setHospitalViewMode] = useState('doctors');
 
   const doctors = useMemo(
     () => APPOINTMENT_DOCTORS_BY_CATEGORY[category] || [],
@@ -150,7 +151,7 @@ export default function CategoryListingView({
         </button>
 
         <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-[#FEF2F2] text-[#DC2626] border border-[#DC2626]/20">
-          College Project DEMO Directory • Fictional/Demo Contacts & Fees
+          Ahilyanagar Healthcare Directory • Online Appointment Portal
         </span>
       </div>
 
@@ -169,10 +170,39 @@ export default function CategoryListingView({
           <div className="px-4 py-2 rounded-xl bg-white border border-[#E5E7EB] text-right shadow-xs">
             <p className="text-xs text-[#6B7280]">Available Listings</p>
             <p className="text-xl font-extrabold text-[#DC2626]">
-              {category === 'hospitals' ? filteredDoctors.length : filteredFacilities.length}
+              {category === 'hospitals' && hospitalViewMode === 'doctors'
+                ? filteredDoctors.length
+                : filteredFacilities.length}
             </p>
           </div>
         </div>
+
+        {category === 'hospitals' && (
+          <div className="mt-4 flex flex-wrap gap-2" role="group" aria-label="Hospital directory view mode">
+            <button
+              type="button"
+              onClick={() => setHospitalViewMode('doctors')}
+              className={`px-4 py-2 rounded-xl text-xs font-bold border transition-colors ${
+                hospitalViewMode === 'doctors'
+                  ? 'bg-[#DC2626] text-white border-[#DC2626]'
+                  : 'bg-white text-[#1F2937] border-[#E5E7EB] hover:bg-[#FEF2F2]'
+              }`}
+            >
+              Doctors Directory ({filteredDoctors.length})
+            </button>
+            <button
+              type="button"
+              onClick={() => setHospitalViewMode('hospitals')}
+              className={`px-4 py-2 rounded-xl text-xs font-bold border transition-colors ${
+                hospitalViewMode === 'hospitals'
+                  ? 'bg-[#DC2626] text-white border-[#DC2626]'
+                  : 'bg-white text-[#1F2937] border-[#E5E7EB] hover:bg-[#FEF2F2]'
+              }`}
+            >
+              Hospitals List ({filteredFacilities.length})
+            </button>
+          </div>
+        )}
 
         {/* Search & Filter Controls */}
         <div className="mt-5 grid grid-cols-1 sm:grid-cols-12 gap-3">
@@ -241,7 +271,7 @@ export default function CategoryListingView({
       </div>
 
       {/* POSTER 1: DOCTOR DIRECTORY */}
-      {category === 'hospitals' && (
+      {category === 'hospitals' && hospitalViewMode === 'doctors' && (
         <>
           {filteredDoctors.length === 0 ? (
             <div className="bg-white rounded-2xl border border-[#E5E7EB] p-12 text-center text-sm text-[#6B7280]">
@@ -319,7 +349,7 @@ export default function CategoryListingView({
                           className="flex items-center gap-2 hover:text-[#DC2626] font-medium"
                         >
                           <Phone className="w-3.5 h-3.5 text-[#DC2626]" aria-hidden="true" />
-                          <span>{doc.phone} (Demo)</span>
+                          <span>{doc.phone}</span>
                         </a>
                         <a
                           href={`mailto:${doc.email}`}
@@ -362,8 +392,8 @@ export default function CategoryListingView({
         </>
       )}
 
-      {/* POSTERS 2, 3, 4: CLINICS, DENTAL CLINICS, EYE HOSPITALS */}
-      {category !== 'hospitals' && (
+      {/* POSTERS 1 (Hospitals view), 2, 3, 4: HOSPITALS, CLINICS, DENTAL CLINICS, EYE HOSPITALS */}
+      {(category !== 'hospitals' || hospitalViewMode === 'hospitals') && (
         <>
           {filteredFacilities.length === 0 ? (
             <div className="bg-white rounded-2xl border border-[#E5E7EB] p-12 text-center text-sm text-[#6B7280]">

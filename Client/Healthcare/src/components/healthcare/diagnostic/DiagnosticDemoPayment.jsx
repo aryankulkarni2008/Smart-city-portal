@@ -52,7 +52,7 @@ export default function DiagnosticDemoPayment({
       if (cleaned === DEMO_DIAG_PIN) {
         onPinVerified();
       } else {
-        setPinError('Incorrect Demo Payment PIN. Please enter 1234 to proceed.');
+        setPinError('Incorrect Verification PIN. Please enter 1234 to proceed.');
       }
     }
   };
@@ -63,7 +63,7 @@ export default function DiagnosticDemoPayment({
     if (pin.trim() === DEMO_DIAG_PIN) {
       onPinVerified();
     } else {
-      setPinError('Incorrect Demo Payment PIN. Use fixed demonstration PIN: 1234.');
+      setPinError('Incorrect Verification PIN. Use portal PIN: 1234.');
     }
   };
 
@@ -82,7 +82,7 @@ export default function DiagnosticDemoPayment({
         <div className="bg-[#DC2626] px-6 py-4 text-white flex items-center justify-between gap-3">
           <div>
             <p className="text-[11px] font-bold uppercase tracking-wider text-white/90">
-              Simulated Demo Payment • College Project Only
+              Simulated Portal Payment • Secure Confirmation
             </p>
             <h1 className="text-lg sm:text-xl font-extrabold mt-0.5">
               Pay Diagnostic Fee
@@ -103,9 +103,9 @@ export default function DiagnosticDemoPayment({
           <div className="rounded-xl bg-[#FEF2F2] border border-[#DC2626]/30 p-3.5 flex items-start gap-2.5 text-xs text-[#1F2937]">
             <ShieldAlert className="w-4 h-4 text-[#DC2626] shrink-0 mt-0.5" aria-hidden="true" />
             <div>
-              <p className="font-bold text-[#DC2626]">Simulated Demo Payment Notice</p>
+              <p className="font-bold text-[#DC2626]">Simulated Payment Notice</p>
               <p className="mt-0.5 text-[#6B7280]">
-                Never enter a real UPI PIN, ATM PIN, OTP, or bank credentials. Use fixed demonstration PIN: <strong className="text-[#1F2937]">1234</strong>.
+                Never enter a real UPI PIN, ATM PIN, OTP, or bank credentials. Use portal verification PIN: <strong className="text-[#1F2937]">1234</strong>.
               </p>
             </div>
           </div>
@@ -169,7 +169,7 @@ export default function DiagnosticDemoPayment({
                   className="block text-xs font-bold text-[#1F2937] mb-1.5 flex items-center gap-1.5"
                 >
                   <Lock className="w-3.5 h-3.5 text-[#DC2626]" aria-hidden="true" />
-                  <span>Demo Payment PIN (Fixed Demo PIN: 1234)</span>
+                  <span>Verification PIN (Portal PIN: 1234)</span>
                 </label>
                 <input
                   id="diag-demo-pin"
@@ -177,7 +177,7 @@ export default function DiagnosticDemoPayment({
                   inputMode="numeric"
                   maxLength={4}
                   autoFocus
-                  placeholder="Enter Demo Payment PIN"
+                  placeholder="Enter Verification PIN"
                   value={pin}
                   onChange={(e) => handlePinChange(e.target.value)}
                   className="w-full px-4 py-3 text-center text-lg font-mono tracking-[0.5em] border border-[#E5E7EB] rounded-xl focus:outline-none focus:ring-2 focus:ring-[#DC2626]"
@@ -191,7 +191,7 @@ export default function DiagnosticDemoPayment({
                 type="submit"
                 className="w-full py-3 rounded-xl text-sm font-bold bg-[#DC2626] text-white hover:bg-[#B91C1C] transition-colors focus:outline-none focus:ring-2 focus:ring-[#DC2626] focus:ring-offset-2"
               >
-                Verify PIN & Process Demo Payment
+                Verify PIN & Confirm Payment
               </button>
             </form>
           )}

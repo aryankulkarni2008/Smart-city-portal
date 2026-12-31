@@ -89,7 +89,7 @@ export default function BluePaymentAnimation({ amount, onComplete }) {
               PAY
             </span>
             <span className="mt-1 text-xs font-bold text-[#6B7280] tracking-wide">
-              DEMO • ₹{amount}
+              PORTAL • ₹{amount}
             </span>
           </div>
         </div>

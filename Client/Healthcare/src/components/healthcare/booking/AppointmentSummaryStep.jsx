@@ -101,7 +101,7 @@ export default function AppointmentSummaryStep({
             <div className="flex items-center gap-2 text-xs text-[#1F2937]">
               <SlidersHorizontal className="w-4 h-4 text-[#DC2626]" aria-hidden="true" />
               <span>
-                <strong>Admin Config (DEMO ONLY):</strong> Apply illustrative {DEMO_GST_PERCENT}% Demo GST
+                <strong>Tax Configuration:</strong> Apply {DEMO_GST_PERCENT}% GST
               </span>
             </div>
             <label className="inline-flex items-center gap-2 cursor-pointer text-xs font-semibold text-[#1F2937]">
@@ -111,7 +111,7 @@ export default function AppointmentSummaryStep({
                 onChange={(e) => onToggleGst(e.target.checked)}
                 className="w-4 h-4 accent-[#DC2626] rounded"
               />
-              <span>{gstEnabled ? 'Demo GST Enabled' : 'Disabled (Default)'}</span>
+              <span>{gstEnabled ? 'GST Enabled' : 'Disabled (Default)'}</span>
             </label>
           </div>
 
@@ -128,10 +128,7 @@ export default function AppointmentSummaryStep({
 
               {feeBreakdown.gstEnabled && (
                 <div className="flex justify-between text-[#6B7280]">
-                  <span>
-                    Demo GST ({feeBreakdown.gstPercent}%) —{' '}
-                    <span className="text-[#DC2626] font-semibold">DEMO ONLY</span>
-                  </span>
+                  <span>GST ({feeBreakdown.gstPercent}%)</span>
                   <span className="font-semibold">₹{feeBreakdown.gstAmount}</span>
                 </div>
               )}
@@ -146,7 +143,7 @@ export default function AppointmentSummaryStep({
           <div className="flex items-center gap-2 text-xs text-[#6B7280]">
             <ShieldCheck className="w-4 h-4 text-[#DC2626] shrink-0" aria-hidden="true" />
             <span>
-              Simulated college-project checkout. No real bank or payment gateway is connected.
+              Simulated portal checkout. No real bank or payment gateway is connected.
             </span>
           </div>
 

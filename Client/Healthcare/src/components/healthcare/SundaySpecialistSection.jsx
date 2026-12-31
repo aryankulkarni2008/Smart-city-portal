@@ -28,6 +28,8 @@ import {
   MAX_SLOTS_PER_SUNDAY,
 } from '../../utils/healthcareHelpers';
 import { openRazorpay } from './RazorpayCheckout';
+import AppointmentConfirmationAnimation from './booking/AppointmentConfirmationAnimation';
+import DoctorTransactionProcessing from './booking/DoctorTransactionProcessing';
 
 const CONDITIONS_TREATED = [
   { label: 'Chronic Migraine & Severe Headaches', icon: Zap },
@@ -158,7 +160,7 @@ export default function SundaySpecialistSection({
         onShowToast(message, 'error');
       },
       onDismiss: () => {
-        onShowToast('Payment cancelled. You can try again or use demo checkout.', 'error');
+        onShowToast('Payment cancelled. You can try again or use simulated checkout.', 'error');
       },
     });
   };
@@ -180,7 +182,7 @@ export default function SundaySpecialistSection({
 
     setPaymentStep('processing');
     setTimeout(() => {
-      finalizeSuccess(generateDemoReceiptId(), 'Demo');
+      finalizeSuccess(generateDemoReceiptId(), 'Portal Checkout');
     }, 1800);
   };
 
@@ -309,10 +311,19 @@ export default function SundaySpecialistSection({
                 />
               </div>
               {assignedSlot && (
-                <p className="text-xs text-[#1F2937]">
-                  Next available slot:{' '}
-                  <strong className="text-[#DC2626]">{assignedSlot.label}</strong>
-                </p>
+                <div className="pt-1">
+                  <span className="text-[11px] font-semibold text-[#6B7280] block mb-1.5">
+                    Assigned Sunday Slot
+                  </span>
+                  <div className="relative inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white border border-[#DC2626] shadow-[0_0_0_3px_rgba(220,38,38,0.16)] text-xs font-bold text-[#DC2626] active:scale-[0.97] transition-transform">
+                    <span
+                      aria-hidden="true"
+                      className="absolute inset-0 rounded-xl border-2 border-[#FEE2E2] animate-slot-radar pointer-events-none"
+                    />
+                    <Clock className="w-3.5 h-3.5 relative z-10" aria-hidden="true" />
+                    <span className="relative z-10">{assignedSlot.label}</span>
+                  </div>
+                </div>
               )}
             </div>
 
@@ -399,7 +410,7 @@ export default function SundaySpecialistSection({
               <button
                 type="submit"
                 disabled={isFullyBooked}
-                className="w-full py-3 rounded-xl text-sm font-bold bg-[#DC2626] text-white hover:bg-[#B91C1C] disabled:bg-[#6B7280] disabled:cursor-not-allowed transition-colors focus:outline-none focus:ring-2 focus:ring-[#DC2626] focus:ring-offset-2"
+                className="btn-vertical-shimmer w-full py-3 rounded-xl text-sm font-bold bg-[#DC2626] text-white hover:bg-[#B91C1C] active:scale-[0.97] disabled:bg-[#6B7280] disabled:cursor-not-allowed transition-all focus:outline-none focus:ring-2 focus:ring-[#DC2626] focus:ring-offset-2"
               >
                 {isFullyBooked ? 'Fully Booked for this Sunday' : 'Proceed to Pay'}
               </button>
@@ -411,7 +422,11 @@ export default function SundaySpecialistSection({
       {/* PAYMENT & CONFIRMATION MODAL */}
       {paymentModalOpen && (
         <div
-          className="fixed inset-0 z-[70] flex items-center justify-center p-4 bg-black/50 backdrop-blur-xs"
+          className="fixed inset-0 z-[70] flex items-center justify-center p-4 backdrop-blur-md animate-backdrop-fade"
+          style={{
+            background:
+              'radial-gradient(circle at center, rgba(17, 24, 39, 0.36) 0%, rgba(17, 24, 39, 0.68) 100%)',
+          }}
           onClick={() => {
             if (paymentStep !== 'processing') setPaymentModalOpen(false);
           }}
@@ -421,7 +436,9 @@ export default function SundaySpecialistSection({
             aria-modal="true"
             aria-labelledby="payment-modal-title"
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-md bg-white rounded-2xl border border-[#E5E7EB] shadow-2xl overflow-hidden animate-modal-in"
+            className={`w-full ${
+              paymentStep === 'confirmed' ? 'max-w-lg' : 'max-w-md'
+            } bg-white rounded-2xl border border-[#E5E7EB] shadow-2xl overflow-hidden animate-appt-card-enter`}
           >
             {/* Header */}
             <div className="px-5 py-4 bg-[#DC2626] text-white flex items-center justify-between">
@@ -488,7 +505,7 @@ export default function SundaySpecialistSection({
                       onClick={() => setUseDemoMode(true)}
                       className="font-semibold text-[#DC2626] hover:underline"
                     >
-                      Use demo checkout
+                      Use simulated checkout
                     </button>
                   </div>
                 </div>
@@ -497,7 +514,7 @@ export default function SundaySpecialistSection({
               {paymentStep === 'checkout' && useDemoMode && (
                 <form onSubmit={handleDemoPay} className="space-y-3.5">
                   <div className="px-3 py-2 rounded-xl bg-[#FEF2F2] border border-[#DC2626]/30 text-xs font-semibold text-[#DC2626] text-center">
-                    UI Prototype / Demo Checkout: no real funds are debited
+                    Simulated Portal Checkout: no real funds are debited
                   </div>
 
                   <div>
@@ -585,86 +602,31 @@ export default function SundaySpecialistSection({
               )}
 
               {paymentStep === 'processing' && (
-                <div className="py-10 text-center space-y-4">
-                  <div className="w-12 h-12 rounded-full border-4 border-[#FEF2F2] border-t-[#DC2626] animate-spin mx-auto" />
-                  <p className="text-sm font-bold text-[#1F2937]">Processing Payment...</p>
-                  <div className="w-full h-2 rounded-full bg-[#FEF2F2] overflow-hidden">
-                    <div className="h-full w-2/3 bg-[#DC2626] rounded-full animate-pulse" />
-                  </div>
-                </div>
+                <DoctorTransactionProcessing
+                  compact
+                  doctorName="Dr. Ananya Kulkarni"
+                  hospitalName="Ahilyanagar Neuro & Spine Institute"
+                  amount={CONSULTATION_FEE}
+                />
               )}
 
               {paymentStep === 'confirmed' && confirmedReceipt && (
-                <div className="text-center space-y-4 py-2">
-                  {/* Animated SVG Checkmark */}
-                  <div className="w-16 h-16 mx-auto rounded-full bg-green-50 border-2 border-green-600 flex items-center justify-center animate-checkmark-pop">
-                    <svg
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      className="w-9 h-9 text-green-600"
-                      aria-hidden="true"
-                    >
-                      <path
-                        d="M5 13l4 4L19 7"
-                        stroke="currentColor"
-                        strokeWidth="2.8"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        className="animate-checkmark-draw"
-                      />
-                    </svg>
-                  </div>
-
-                  <div>
-                    <h4 className="text-lg font-extrabold text-[#1F2937]">
-                      Appointment & Fee Confirmed
-                    </h4>
-                    <p className="text-xs text-[#6B7280] mt-0.5">
-                      Mode: <strong className="text-[#1F2937]">{confirmedReceipt.modeLabel}</strong>
-                    </p>
-                  </div>
-
-                  <div className="rounded-xl bg-[#FEF2F2] border border-[#E5E7EB] p-3.5 text-left text-xs space-y-1.5">
-                    <div className="flex justify-between">
-                      <span className="text-[#6B7280]">Receipt / Payment ID</span>
-                      <span className="font-mono font-bold text-[#DC2626]">
-                        {confirmedReceipt.receiptId}
-                      </span>
-                    </div>
-                    <div className="flex justify-between">
-                      <span className="text-[#6B7280]">Patient</span>
-                      <span className="font-semibold text-[#1F2937]">
-                        {confirmedReceipt.patientName}
-                      </span>
-                    </div>
-                    <div className="flex justify-between">
-                      <span className="text-[#6B7280]">Sunday Date</span>
-                      <span className="font-semibold text-[#1F2937]">
-                        {confirmedReceipt.sundayDate}
-                      </span>
-                    </div>
-                    <div className="flex justify-between">
-                      <span className="text-[#6B7280]">Time Slot</span>
-                      <span className="font-semibold text-[#DC2626]">
-                        {confirmedReceipt.slotLabel}
-                      </span>
-                    </div>
-                    <div className="flex justify-between border-t border-[#E5E7EB] pt-1.5">
-                      <span className="text-[#6B7280]">Amount Paid</span>
-                      <span className="font-extrabold text-[#1F2937]">
-                        ₹{confirmedReceipt.amount}
-                      </span>
-                    </div>
-                  </div>
-
-                  <button
-                    type="button"
-                    onClick={() => setPaymentModalOpen(false)}
-                    className="w-full py-2.5 rounded-xl text-sm font-bold bg-[#DC2626] text-white hover:bg-[#B91C1C]"
-                  >
-                    Done / Close
-                  </button>
-                </div>
+                <AppointmentConfirmationAnimation
+                  compact
+                  patientName={confirmedReceipt.patientName}
+                  doctorName="Dr. Ananya Kulkarni"
+                  doctorMeta="Senior Consultant Neurologist • MBBS, MD, DM (Neurology)"
+                  hospitalName="Ahilyanagar Neuro & Spine Institute"
+                  appointmentDate={confirmedReceipt.sundayDate}
+                  appointmentTime={confirmedReceipt.slotLabel}
+                  consultationFee={confirmedReceipt.amount}
+                  amountPaid={confirmedReceipt.amount}
+                  appointmentId={confirmedReceipt.receiptId}
+                  transactionRef={confirmedReceipt.receiptId}
+                  paymentStatus="CONFIRMED"
+                  onDone={() => setPaymentModalOpen(false)}
+                  doneLabel="Done / Close"
+                />
               )}
             </div>
           </div>

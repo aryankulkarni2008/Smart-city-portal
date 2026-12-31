@@ -196,3 +196,341 @@ body {
 .animate-pay-pulse {
   animation: pay-pulse-ring 1.8s ease-out infinite;
 }
+
+@keyframes confirm-card-spring-up {
+  0% {
+    opacity: 0;
+    transform: translateY(36px) scale(0.95);
+  }
+  70% {
+    opacity: 1;
+    transform: translateY(-4px) scale(1.01);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-confirm-card {
+  animation: confirm-card-spring-up 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+@keyframes checkmark-3d-morph {
+  0% {
+    opacity: 0;
+    transform: perspective(600px) rotateY(-90deg) scale(0.75);
+    border-color: #DC2626;
+    background-color: #FEF2F2;
+  }
+  55% {
+    opacity: 1;
+    transform: perspective(600px) rotateY(14deg) scale(1.08);
+    border-color: #DC2626;
+    background-color: #FEF2F2;
+  }
+  100% {
+    opacity: 1;
+    transform: perspective(600px) rotateY(0deg) scale(1);
+    border-color: #16A34A;
+    background-color: #F0FDF4;
+  }
+}
+
+.animate-checkmark-3d {
+  animation: checkmark-3d-morph 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+@keyframes heartbeat-outer-ring {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.35);
+  }
+  30% {
+    transform: scale(1.015);
+    box-shadow: 0 0 0 6px rgba(220, 38, 38, 0.14);
+  }
+  55% {
+    transform: scale(1);
+    box-shadow: 0 0 0 2px rgba(254, 226, 226, 0.65);
+  }
+  75% {
+    transform: scale(1.012);
+    box-shadow: 0 0 0 8px rgba(220, 38, 38, 0.08);
+  }
+}
+
+.animate-heartbeat-pill {
+  animation: heartbeat-outer-ring 2.2s ease-in-out infinite;
+}
+
+@keyframes receipt-glide-up {
+  0% {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-receipt-glide {
+  opacity: 0;
+  animation: receipt-glide-up 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.35s forwards;
+}
+
+@keyframes crimson-shimmer-sweep {
+  0% {
+    transform: translateX(-120%) skewX(-18deg);
+  }
+  100% {
+    transform: translateX(220%) skewX(-18deg);
+  }
+}
+
+.animate-crimson-shimmer {
+  animation: crimson-shimmer-sweep 1.8s ease-in-out 0.7s 1 forwards;
+}
+
+/* 1. Ambient Backdrop & Appointment Card Entrance */
+@keyframes backdrop-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.animate-backdrop-fade {
+  animation: backdrop-fade-in 0.28s ease-out forwards;
+}
+
+@keyframes appt-card-entrance {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 24px, 0) scale(0.94);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.animate-appt-card-enter {
+  animation: appt-card-entrance 0.48s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* 2. Interactive Slot Radar Ring & Vertical Button Shimmer */
+@keyframes slot-radar-expand {
+  0% {
+    transform: scale(0.92);
+    opacity: 0.75;
+  }
+  100% {
+    transform: scale(1.12);
+    opacity: 0;
+  }
+}
+
+.animate-slot-radar {
+  animation: slot-radar-expand 1.4s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+.btn-vertical-shimmer {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-vertical-shimmer::after {
+  content: '';
+  position: absolute;
+  inset: -120% 0;
+  background: linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgba(255, 255, 255, 0.24) 50%,
+    transparent 100%
+  );
+  transform: translate3d(0, -100%, 0);
+  pointer-events: none;
+}
+
+.btn-vertical-shimmer:hover::after {
+  transform: translate3d(0, 100%, 0);
+  transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* 3. Transaction Processing: Concentric Ripples, ECG Waveform & Header Shimmer */
+@keyframes cross-fade-in {
+  from {
+    opacity: 0;
+    transform: scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-cross-fade {
+  animation: cross-fade-in 0.3s ease-out forwards;
+}
+
+@keyframes ripple-breathe {
+  0%, 100% {
+    transform: scale(0.96);
+    opacity: 0.85;
+  }
+  50% {
+    transform: scale(1.18);
+    opacity: 0.35;
+  }
+}
+
+.animate-ripple-inner {
+  animation: ripple-breathe 2.4s ease-in-out infinite;
+}
+
+.animate-ripple-outer {
+  animation: ripple-breathe 2.4s ease-in-out 0.6s infinite;
+}
+
+@keyframes ecg-draw {
+  0% {
+    stroke-dashoffset: 220;
+  }
+  65% {
+    stroke-dashoffset: 0;
+  }
+  100% {
+    stroke-dashoffset: -220;
+  }
+}
+
+.animate-ecg-wave {
+  stroke-dasharray: 220;
+  stroke-dashoffset: 220;
+  animation: ecg-draw 1.8s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+@keyframes header-indeterminate {
+  0% {
+    transform: translate3d(-100%, 0, 0);
+  }
+  100% {
+    transform: translate3d(250%, 0, 0);
+  }
+}
+
+.animate-header-shimmer-bar {
+  animation: header-indeterminate 1.4s ease-in-out infinite;
+}
+
+/* 4. Transaction Success – Confirmation Morph + Radial Ticks */
+@keyframes morph-spring-overshoot {
+  0% {
+    opacity: 0.4;
+    transform: scale(0.8);
+  }
+  60% {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-morph-overshoot {
+  animation: morph-spring-overshoot 0.52s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes white-check-draw {
+  0% {
+    stroke-dashoffset: 48;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+.animate-white-check {
+  stroke-dasharray: 48;
+  stroke-dashoffset: 48;
+  animation: white-check-draw 0.55s ease-out 0.12s forwards;
+}
+
+@keyframes radial-ticks-burst {
+  0% {
+    opacity: 0;
+    transform: scale(0.75);
+  }
+  25% {
+    opacity: 1;
+    transform: scale(1.05);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.22);
+  }
+}
+
+.animate-radial-ticks {
+  animation: radial-ticks-burst 0.6s ease-out forwards;
+}
+
+/* 5. Staggered Token Card Reveal (100ms, 200ms, 300ms) */
+@keyframes token-slide-up {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 16px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animate-token-100 {
+  opacity: 0;
+  animation: token-slide-up 0.42s cubic-bezier(0.16, 1, 0.3, 1) 100ms forwards;
+}
+
+.animate-token-200 {
+  opacity: 0;
+  animation: token-slide-up 0.42s cubic-bezier(0.16, 1, 0.3, 1) 200ms forwards;
+}
+
+.animate-token-300 {
+  opacity: 0;
+  animation: token-slide-up 0.42s cubic-bezier(0.16, 1, 0.3, 1) 300ms forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-backdrop-fade,
+  .animate-appt-card-enter,
+  .animate-slot-radar,
+  .animate-cross-fade,
+  .animate-ripple-inner,
+  .animate-ripple-outer,
+  .animate-ecg-wave,
+  .animate-header-shimmer-bar,
+  .animate-morph-overshoot,
+  .animate-white-check,
+  .animate-radial-ticks,
+  .animate-token-100,
+  .animate-token-200,
+  .animate-token-300,
+  .animate-confirm-card,
+  .animate-heartbeat-pill,
+  .animate-receipt-glide,
+  .animate-crimson-shimmer {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+    stroke-dashoffset: 0 !important;
+  }
+}

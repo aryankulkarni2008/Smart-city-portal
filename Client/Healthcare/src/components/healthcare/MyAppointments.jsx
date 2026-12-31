@@ -22,7 +22,7 @@ export default function MyAppointments({ appointments }) {
                 Your Appointments
               </h2>
               <p className="text-xs text-[#6B7280]">
-                Confirmed consultations & demo receipts stored locally in this browser
+                Confirmed consultations & receipts stored locally in this browser
               </p>
             </div>
           </div>

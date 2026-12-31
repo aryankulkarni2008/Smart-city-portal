@@ -113,8 +113,8 @@ export default function DiagnosticBookingFlow({
       gstPercent: bill.gstPercent,
       gstAmount: bill.gstAmount,
       grandTotal: bill.grandTotal,
-      paymentMethod: 'Demo Payment',
-      paymentStatus: 'DEMO SUCCESSFUL',
+      paymentMethod: 'Online Portal Payment',
+      paymentStatus: 'CONFIRMED',
       createdAt: now.toISOString(),
     };
 

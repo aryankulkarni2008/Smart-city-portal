@@ -97,7 +97,7 @@ export default function OrganDonationExtras({ onShowToast }) {
     e.preventDefault();
     if (!validate()) return;
     setPledgeRecorded(true);
-    onShowToast('Organ donation pledge recorded (demo). Thank you!', 'success');
+    onShowToast('Organ donation pledge recorded. Thank you!', 'success');
     setPledgeOpen(false);
     setForm(INITIAL_PLEDGE);
     setErrors({});
@@ -129,7 +129,7 @@ export default function OrganDonationExtras({ onShowToast }) {
       {pledgeRecorded && (
         <div className="flex items-center gap-2 text-xs font-semibold text-green-700 bg-white border border-green-200 rounded-xl px-3 py-2">
           <CheckCircle2 className="w-4 h-4 text-green-600 shrink-0" aria-hidden="true" />
-          <span>Pledge recorded (demo) — Share your decision with your family and next of kin.</span>
+          <span>Pledge recorded — Share your decision with your family and next of kin.</span>
         </div>
       )}
 
@@ -187,7 +187,7 @@ export default function OrganDonationExtras({ onShowToast }) {
           >
             <div className="px-5 py-4 bg-[#DC2626] text-white flex items-center justify-between">
               <h3 id="pledge-modal-title" className="text-base font-bold">
-                Pledge Your Organs (Demo Form)
+                Pledge Your Organs
               </h3>
               <button
                 type="button"

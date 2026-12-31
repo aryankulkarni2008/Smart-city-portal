@@ -80,7 +80,7 @@ export default function DiagnosticPaymentSuccess({ booking, onDone }) {
             </div>
             {booking.gstEnabled && (
               <div className="flex justify-between gap-4">
-                <span className="text-[#6B7280]">Demo GST ({booking.gstPercent}%)</span>
+                <span className="text-[#6B7280]">GST ({booking.gstPercent}%)</span>
                 <span className="font-semibold text-[#1F2937]">₹{booking.gstAmount.toLocaleString('en-IN')}</span>
               </div>
             )}
@@ -90,12 +90,12 @@ export default function DiagnosticPaymentSuccess({ booking, onDone }) {
             </div>
             <div className="flex justify-between gap-4 pt-2 border-t border-[#E5E7EB]">
               <span className="text-[#6B7280]">Payment Method</span>
-              <span className="font-semibold text-[#1F2937]">Demo Payment</span>
+              <span className="font-semibold text-[#1F2937]">Online Portal Payment</span>
             </div>
             <div className="flex justify-between gap-4 items-center">
               <span className="text-[#6B7280]">Payment Status</span>
               <span className="px-2.5 py-0.5 rounded-full text-xs font-bold bg-green-50 text-green-700 border border-green-200">
-                DEMO SUCCESSFUL
+                CONFIRMED
               </span>
             </div>
           </div>
@@ -123,7 +123,7 @@ export default function DiagnosticPaymentSuccess({ booking, onDone }) {
           <p className="text-[11px] text-center text-[#6B7280] flex items-center justify-center gap-1.5">
             <ShieldCheck className="w-3.5 h-3.5 text-[#DC2626]" aria-hidden="true" />
             <span>
-              Simulated college-project DEMO receipt. No real money has been debited.
+              Computer-generated diagnostic receipt. No real funds were debited.
             </span>
           </p>
         </div>

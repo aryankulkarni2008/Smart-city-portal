@@ -157,7 +157,14 @@ export default function AppointmentRegistrationForm({
   };
 
   return (
-    <section className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <div
+      className="animate-backdrop-fade"
+      style={{
+        background:
+          'radial-gradient(circle at top center, rgba(254, 242, 242, 0.7) 0%, rgba(17, 24, 39, 0.04) 100%)',
+      }}
+    >
+      <section className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8 animate-appt-card-enter">
       <button
         type="button"
         onClick={onBack}
@@ -174,7 +181,7 @@ export default function AppointmentRegistrationForm({
             {BOOKING_CATEGORY_LABELS[category]}
           </span>
           <span className="text-xs font-semibold text-white/90">
-            Online Appointment Registration (DEMO)
+            Online Appointment Registration
           </span>
         </div>
         <h1 className="text-xl sm:text-2xl font-extrabold">{facility?.name}</h1>
@@ -223,7 +230,7 @@ export default function AppointmentRegistrationForm({
               id="reg-doctor-select"
               value={selectedDoctor?.id || ''}
               onChange={(e) => handleDoctorChange(e.target.value)}
-              className="w-full px-3.5 py-2.5 text-sm font-semibold bg-white text-[#1F2937] border border-[#E5E7EB] rounded-xl focus:outline-none focus:ring-2 focus:ring-[#DC2626]"
+              className="w-full px-3.5 py-2.5 text-sm font-semibold bg-white text-[#1F2937] border border-[#DC2626] shadow-[0_0_0_3px_rgba(220,38,38,0.12)] rounded-xl transition-all active:scale-[0.99] focus:outline-none focus:ring-2 focus:ring-[#DC2626]"
             >
               {filteredFacilityDoctors.map((doc) => (
                 <option key={doc.id} value={doc.id}>
@@ -423,15 +430,23 @@ export default function AppointmentRegistrationForm({
                     type="button"
                     disabled={isBooked}
                     onClick={() => handleFieldChange('appointmentTime', slot)}
-                    className={`px-3 py-2.5 rounded-xl text-xs font-semibold border text-center transition-all ${
+                    className={`relative px-3 py-2.5 rounded-xl text-xs font-semibold border text-center transition-all duration-150 ${
                       isBooked
                         ? 'bg-gray-100 text-[#6B7280] border-[#E5E7EB] line-through cursor-not-allowed'
                         : isSelected
-                          ? 'bg-[#DC2626] text-white border-[#DC2626] shadow-xs'
-                          : 'bg-white text-[#1F2937] border-[#E5E7EB] hover:border-[#DC2626] hover:bg-[#FEF2F2]'
+                          ? 'bg-[#DC2626] text-white border-[#DC2626] shadow-[0_0_0_3px_rgba(220,38,38,0.2)] scale-[0.99] active:scale-[0.97]'
+                          : 'bg-white text-[#1F2937] border-[#E5E7EB] hover:border-[#DC2626] hover:bg-[#FEF2F2] active:scale-[0.97]'
                     }`}
                   >
-                    {slot} {isBooked ? '(Booked)' : ''}
+                    {isSelected && (
+                      <span
+                        aria-hidden="true"
+                        className="absolute inset-0 rounded-xl border-2 border-[#FEE2E2] animate-slot-radar pointer-events-none"
+                      />
+                    )}
+                    <span className="relative z-10">
+                      {slot} {isBooked ? '(Booked)' : ''}
+                    </span>
                   </button>
                 );
               })}
@@ -485,7 +500,7 @@ export default function AppointmentRegistrationForm({
             </div>
             <button
               type="submit"
-              className="px-7 py-3 rounded-xl text-sm font-bold bg-[#DC2626] text-white hover:bg-[#B91C1C] transition-colors shadow-sm focus:outline-none focus:ring-2 focus:ring-[#DC2626] focus:ring-offset-2"
+              className="btn-vertical-shimmer px-7 py-3 rounded-xl text-sm font-bold bg-[#DC2626] text-white hover:bg-[#B91C1C] active:scale-[0.97] transition-all shadow-sm focus:outline-none focus:ring-2 focus:ring-[#DC2626] focus:ring-offset-2"
             >
               Book Appointment
             </button>
@@ -527,7 +542,7 @@ export default function AppointmentRegistrationForm({
               </p>
               <p className="flex items-center gap-2">
                 <Phone className="w-4 h-4 text-[#DC2626] shrink-0" aria-hidden="true" />
-                <span>{selectedDoctor.phone} (Demo)</span>
+                <span>{selectedDoctor.phone}</span>
               </p>
               <p className="flex items-center gap-2">
                 <Mail className="w-4 h-4 text-[#DC2626] shrink-0" aria-hidden="true" />
@@ -559,6 +574,7 @@ export default function AppointmentRegistrationForm({
           </aside>
         )}
       </div>
-    </section>
+      </section>
+    </div>
   );
 }

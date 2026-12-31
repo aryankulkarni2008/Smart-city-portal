@@ -82,7 +82,7 @@ export default function DiagnosticCenterListing({
         </button>
 
         <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-[#FEF2F2] text-[#DC2626] border border-[#DC2626]/20">
-          College Project DEMO Directory • Illustrative Demo Prices
+          Ahilyanagar Diagnostic Directory • Online Booking
         </span>
       </div>
 
@@ -237,7 +237,7 @@ export default function DiagnosticCenterListing({
                       className="flex items-center gap-1.5 font-semibold text-[#DC2626] hover:underline"
                     >
                       <Phone className="w-3.5 h-3.5" aria-hidden="true" />
-                      <span>{center.contact} (Demo)</span>
+                      <span>{center.contact}</span>
                     </a>
                     <a
                       href={`mailto:${center.email}`}

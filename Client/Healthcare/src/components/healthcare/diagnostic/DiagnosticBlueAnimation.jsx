@@ -93,7 +93,7 @@ export default function DiagnosticBlueAnimation({ amount, onComplete }) {
               PAY
             </span>
             <span className="mt-1 text-xs font-bold text-[#6B7280] tracking-wide">
-              DEMO • ₹{amount.toLocaleString('en-IN')}
+              PORTAL • ₹{amount.toLocaleString('en-IN')}
             </span>
           </div>
         </div>

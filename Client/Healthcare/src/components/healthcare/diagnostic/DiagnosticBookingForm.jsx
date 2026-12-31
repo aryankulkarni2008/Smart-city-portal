@@ -185,7 +185,7 @@ export default function DiagnosticBookingForm({
       {/* Top Selected Center Banner */}
       <div className="rounded-2xl bg-[#DC2626] text-white p-5 sm:p-6 shadow-sm mb-6">
         <span className="inline-block px-3 py-0.5 rounded-full bg-white/15 text-xs font-bold uppercase tracking-wider mb-2">
-          Diagnostic Service Booking (DEMO)
+          Diagnostic Service Booking
         </span>
         <h1 className="text-xl sm:text-2xl font-extrabold">{center.name}</h1>
         <div className="mt-2 flex flex-wrap gap-x-5 gap-y-1 text-xs text-white/90">
@@ -350,7 +350,7 @@ export default function DiagnosticBookingForm({
                 2. Select Diagnostic Test *
               </h2>
               <span className="text-xs font-semibold text-[#DC2626]">
-                {selectedServices.length} selected • Illustrative DEMO prices
+                {selectedServices.length} selected • Standard Portal Rates
               </span>
             </div>
 
@@ -676,7 +676,7 @@ export default function DiagnosticBookingForm({
               </span>
             </div>
             <div className="flex justify-between text-[#6B7280]">
-              <span>Demo Tax (Default 0%)</span>
+              <span>Applicable Tax (Default 0%)</span>
               <span>₹0</span>
             </div>
             <div className="pt-2 border-t border-[#E5E7EB] flex justify-between items-center text-sm font-extrabold text-[#1F2937]">

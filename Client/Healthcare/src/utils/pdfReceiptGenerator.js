@@ -175,7 +175,7 @@ export function downloadAppointmentReceiptPdf(appointment) {
   ];
   if (appointment.gstEnabled && appointment.gstAmount > 0) {
     feeRows.push([
-      `Demo GST (${appointment.gstPercent}% – DEMO ONLY)`,
+      `GST (${appointment.gstPercent}%)`,
       Number(appointment.gstAmount).toFixed(2),
       false,
     ]);
@@ -246,8 +246,8 @@ export function downloadAppointmentReceiptPdf(appointment) {
   drawSectionBox('PAYMENT DETAILS', [
     ['Transaction ID', appointment.transactionId],
     ['Payment Date & Time', appointment.paymentDateTimeLabel],
-    ['Payment Method', 'Demo Payment'],
-    ['Payment Status', 'DEMO SUCCESSFUL'],
+    ['Payment Method', 'Online Portal Payment'],
+    ['Payment Status', 'CONFIRMED'],
   ]);
 
   // Footer
@@ -283,7 +283,7 @@ export function downloadAppointmentReceiptPdf(appointment) {
   doc.setFillColor(254, 242, 242);
   doc.setDrawColor(220, 38, 38);
   const disclaimerText =
-    'Disclaimer: This is a computer-generated DEMO receipt. No real payment has been processed and no actual money has been transferred. This receipt is generated exclusively for college project demonstration purposes.';
+    'Disclaimer: This is a computer-generated receipt. No real payment has been processed and no actual money has been transferred.';
   const discLines = doc.splitTextToSize(disclaimerText, contentWidth - 6);
   const discH = discLines.length * 4 + 4;
   doc.roundedRect(margin, y, contentWidth, discH, 1.5, 1.5, 'FD');
