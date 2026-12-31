@@ -391,7 +391,7 @@ export default function CheckoutPage() {
                               )
                             }
                             aria-label={`Decrease quantity of ${entry.name}`}
-                            className="p-1 text-brand-primary hover:bg-surface-soft rounded"
+                            className="ct-tactile-item p-1 text-brand-primary hover:bg-surface-soft rounded"
                           >
                             <Minus className="h-3 w-3" />
                           </button>
@@ -423,7 +423,7 @@ export default function CheckoutPage() {
                               )
                             }
                             aria-label={`Increase quantity of ${entry.name}`}
-                            className="p-1 text-brand-primary hover:bg-surface-soft rounded"
+                            className="ct-tactile-item p-1 text-brand-primary hover:bg-surface-soft rounded"
                           >
                             <Plus className="h-3 w-3" />
                           </button>
@@ -486,7 +486,7 @@ export default function CheckoutPage() {
 
             <button
               type="submit"
-              className="hf-btn-primary flex w-full min-h-[48px] items-center justify-center gap-2 rounded-xl px-6 py-3.5 text-base font-extrabold shadow-md"
+              className="hf-btn-primary ct-shimmer-btn ct-tactile-item flex w-full min-h-[48px] items-center justify-center gap-2 rounded-xl px-6 py-3.5 text-base font-extrabold shadow-md"
             >
               <CreditCard className="h-5 w-5" aria-hidden="true" />
               <span>Pay Bill · {formatInr(totals.grandTotal)}</span>

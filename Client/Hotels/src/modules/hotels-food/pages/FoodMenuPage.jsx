@@ -35,6 +35,7 @@ export default function FoodMenuPage() {
   const hotel = useMemo(() => findOrderingHotel(hotelId), [hotelId]);
 
   const [activeFilter, setActiveFilter] = useState('veg');
+  const [filterRipple, setFilterRipple] = useState(0);
   const [searchQuery, setSearchQuery] = useState('');
   const [emptyOrderHint, setEmptyOrderHint] = useState(false);
 
@@ -225,13 +226,23 @@ export default function FoodMenuPage() {
                         type="button"
                         role="tab"
                         aria-selected={isActive}
-                        onClick={() => setActiveFilter(tab.id)}
-                        className={`flex items-center justify-between gap-2 rounded-xl border-2 px-3.5 py-2.5 text-left transition-all ${
+                        onClick={() => {
+                          setActiveFilter(tab.id);
+                          setFilterRipple((c) => c + 1);
+                        }}
+                        className={`ct-tactile-item flex items-center justify-between gap-2 rounded-xl border-2 px-3.5 py-2.5 text-left ${
                           isActive
-                            ? 'border-brand-primary bg-brand-primary text-surface-white shadow-md'
+                            ? 'ct-active-glow bg-brand-primary text-surface-white'
                             : 'border-line bg-surface-white text-text-heading hover:border-brand-primary hover:bg-surface-soft'
                         }`}
                       >
+                        {isActive && filterRipple > 0 && (
+                          <span
+                            key={`tab-${tab.id}-${filterRipple}`}
+                            className="ct-ripple-ring"
+                            aria-hidden="true"
+                          />
+                        )}
                         <div className="flex items-center gap-2">
                           <Icon
                             className={`h-4 w-4 shrink-0 ${
@@ -373,7 +384,7 @@ export default function FoodMenuPage() {
               type="button"
               onClick={handleOrderNow}
               disabled={totals.totalQuantity === 0}
-              className="hf-btn-primary inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl px-7 py-2.5 text-sm font-extrabold shadow-md disabled:cursor-not-allowed disabled:opacity-50"
+              className="hf-btn-primary ct-shimmer-btn ct-tactile-item inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl px-7 py-2.5 text-sm font-extrabold shadow-md disabled:cursor-not-allowed disabled:opacity-50"
             >
               <span>Order Now</span>
               <ArrowRight className="h-4 w-4" aria-hidden="true" />

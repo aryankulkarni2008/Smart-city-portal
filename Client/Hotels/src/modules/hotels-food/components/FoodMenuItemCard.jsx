@@ -34,6 +34,7 @@ export default function FoodMenuItemCard({
   const [selectedVariantId, setSelectedVariantId] = useState(
     hasVariants ? item.variants[0].id : 'default'
   );
+  const [pulseCount, setPulseCount] = useState(0);
 
   const activeVariant = useMemo(() => {
     if (!hasVariants) return null;
@@ -64,12 +65,19 @@ export default function FoodMenuItemCard({
 
   return (
     <article
-      className={`flex flex-col justify-between rounded-2xl border p-4 transition-all duration-200 sm:p-5 ${
+      className={`ct-tactile-item flex flex-col justify-between rounded-2xl border p-4 sm:p-5 ${
         isChecked || otherVariantsInCart.length > 0
-          ? 'border-brand-primary bg-surface-soft/50 shadow-sm'
+          ? 'ct-active-glow bg-surface-soft/50'
           : 'border-line bg-surface-white shadow-sm hover:border-brand-light hover:shadow-md'
       }`}
     >
+      {pulseCount > 0 && (
+        <span
+          key={`card-pulse-${item.id}-${pulseCount}`}
+          className="ct-ripple-ring"
+          aria-hidden="true"
+        />
+      )}
       <div className="flex items-start gap-3.5">
         {/* Food Thumbnail */}
         <div className="relative h-20 w-20 shrink-0 overflow-hidden rounded-xl border border-line bg-surface-veryLight sm:h-24 sm:w-24">
@@ -116,8 +124,11 @@ export default function FoodMenuItemCard({
                       type="button"
                       role="radio"
                       aria-checked={isActiveVar}
-                      onClick={() => setSelectedVariantId(variant.id)}
-                      className={`inline-flex items-center gap-1 rounded-lg border px-2.5 py-1 text-[11px] font-bold transition-all ${
+                      onClick={() => {
+                        setSelectedVariantId(variant.id);
+                        setPulseCount((c) => c + 1);
+                      }}
+                      className={`ct-tactile-item inline-flex items-center gap-1 rounded-lg border px-2.5 py-1 text-[11px] font-bold ${
                         isActiveVar
                           ? 'border-brand-primary bg-brand-primary text-surface-white shadow-xs'
                           : 'border-line bg-surface-white text-text-heading hover:border-brand-primary hover:bg-surface-soft'
@@ -164,7 +175,10 @@ export default function FoodMenuItemCard({
             id={checkboxId}
             type="checkbox"
             checked={isChecked}
-            onChange={() => onToggleSelect(item, activeVariant)}
+            onChange={() => {
+              setPulseCount((c) => c + 1);
+              onToggleSelect(item, activeVariant);
+            }}
             className="h-4 w-4 rounded accent-brand-primary cursor-pointer"
           />
           <span>
@@ -181,10 +195,13 @@ export default function FoodMenuItemCard({
         <div className="inline-flex items-center gap-1.5 rounded-xl border border-line bg-surface-white px-1.5 py-1 shadow-2xs">
           <button
             type="button"
-            onClick={() => onQuantityChange(item, activeVariant, activeQty - 1)}
+            onClick={() => {
+              setPulseCount((c) => c + 1);
+              onQuantityChange(item, activeVariant, activeQty - 1);
+            }}
             disabled={activeQty <= 0}
             aria-label={`Decrease quantity of ${activeVariant?.cartLabel || item.name}`}
-            className="flex h-7 w-7 items-center justify-center rounded-lg bg-surface-soft text-brand-primary transition-colors hover:bg-surface-pale disabled:cursor-not-allowed disabled:opacity-40"
+            className="ct-tactile-item flex h-7 w-7 items-center justify-center rounded-lg bg-surface-soft text-brand-primary hover:bg-surface-pale disabled:cursor-not-allowed disabled:opacity-40"
           >
             <Minus className="h-3.5 w-3.5" aria-hidden="true" />
           </button>
@@ -198,9 +215,12 @@ export default function FoodMenuItemCard({
 
           <button
             type="button"
-            onClick={() => onQuantityChange(item, activeVariant, activeQty + 1)}
+            onClick={() => {
+              setPulseCount((c) => c + 1);
+              onQuantityChange(item, activeVariant, activeQty + 1);
+            }}
             aria-label={`Increase quantity of ${activeVariant?.cartLabel || item.name}`}
-            className="flex h-7 w-7 items-center justify-center rounded-lg bg-brand-primary text-surface-white transition-colors hover:bg-brand-dark"
+            className="ct-tactile-item flex h-7 w-7 items-center justify-center rounded-lg bg-brand-primary text-surface-white hover:bg-brand-dark"
           >
             <Plus className="h-3.5 w-3.5" aria-hidden="true" />
           </button>

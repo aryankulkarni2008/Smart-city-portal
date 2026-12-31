@@ -32,6 +32,16 @@ export default function ReserveTableSection({ onStartPayment }) {
   const [guests, setGuests] = useState(2);
   const [slot, setSlot] = useState('8:00 PM');
   const [touched, setTouched] = useState({});
+  const [ripplePulse, setRipplePulse] = useState({
+    seating: 0,
+    guests: 0,
+    date: 0,
+    slot: 0,
+  });
+
+  const triggerRipple = (key) => {
+    setRipplePulse((prev) => ({ ...prev, [key]: prev[key] + 1 }));
+  };
 
   const filteredHotels = useMemo(() => {
     const q = hotelFilter.trim().toLowerCase();
@@ -208,19 +218,29 @@ export default function ReserveTableSection({ onStartPayment }) {
                     return (
                       <label
                         key={opt.id}
-                        className={`cursor-pointer rounded-xl border p-3 transition-all ${
+                        className={`ct-tactile-item cursor-pointer rounded-xl border p-3 ${
                           active
-                            ? 'border-brand-primary bg-surface-soft ring-1 ring-brand-primary'
+                            ? 'ct-active-glow bg-surface-soft ring-1 ring-brand-primary'
                             : 'border-line bg-surface-white hover:border-brand-light'
                         }`}
                       >
+                        {active && ripplePulse.seating > 0 && (
+                          <span
+                            key={`seat-${opt.id}-${ripplePulse.seating}`}
+                            className="ct-ripple-ring"
+                            aria-hidden="true"
+                          />
+                        )}
                         <div className="flex items-center gap-2">
                           <input
                             type="radio"
                             name="seating"
                             value={opt.id}
                             checked={active}
-                            onChange={() => setSeating(opt.id)}
+                            onChange={() => {
+                              setSeating(opt.id);
+                              triggerRipple('seating');
+                            }}
                             className="h-3.5 w-3.5 accent-brand-primary"
                           />
                           <span className="text-xs font-bold text-text-heading">{opt.label}</span>
@@ -291,7 +311,14 @@ export default function ReserveTableSection({ onStartPayment }) {
                   <label htmlFor="res-date" className="block text-xs font-bold text-text-heading">
                     Reservation Date <span className="text-brand-primary">*</span>
                   </label>
-                  <div className="relative mt-1.5">
+                  <div className={`ct-tactile-item relative mt-1.5 rounded-xl ${ripplePulse.date > 0 ? 'ct-active-glow' : ''}`}>
+                    {ripplePulse.date > 0 && (
+                      <span
+                        key={`date-${ripplePulse.date}`}
+                        className="ct-ripple-ring"
+                        aria-hidden="true"
+                      />
+                    )}
                     <Calendar
                       className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-text-muted"
                       aria-hidden="true"
@@ -301,7 +328,10 @@ export default function ReserveTableSection({ onStartPayment }) {
                       type="date"
                       min={todayStr}
                       value={date}
-                      onChange={(e) => setDate(e.target.value)}
+                      onChange={(e) => {
+                        setDate(e.target.value);
+                        triggerRipple('date');
+                      }}
                       onBlur={() => setTouched((t) => ({ ...t, date: true }))}
                       className="w-full rounded-xl border border-line bg-surface-white py-2.5 pl-9 pr-3 text-sm text-text-heading focus:border-brand-primary focus:outline-none focus:ring-2 focus:ring-brand-primary/30"
                     />
@@ -315,13 +345,27 @@ export default function ReserveTableSection({ onStartPayment }) {
                   <span className="block text-xs font-bold text-text-heading">
                     Guests Count (1–20) <span className="text-brand-primary">*</span>
                   </span>
-                  <div className="mt-1.5 flex items-center justify-between rounded-xl border border-line bg-surface-white px-3 py-1.5">
+                  <div
+                    className={`ct-tactile-item mt-1.5 flex items-center justify-between rounded-xl border border-line bg-surface-white px-3 py-1.5 ${
+                      ripplePulse.guests > 0 ? 'ct-active-glow' : ''
+                    }`}
+                  >
+                    {ripplePulse.guests > 0 && (
+                      <span
+                        key={`guests-${ripplePulse.guests}`}
+                        className="ct-ripple-ring"
+                        aria-hidden="true"
+                      />
+                    )}
                     <button
                       type="button"
-                      onClick={() => setGuests((g) => Math.max(1, g - 1))}
+                      onClick={() => {
+                        setGuests((g) => Math.max(1, g - 1));
+                        triggerRipple('guests');
+                      }}
                       disabled={guests <= 1}
                       aria-label="Decrease guests"
-                      className="flex h-8 w-8 items-center justify-center rounded-lg bg-surface-soft text-brand-primary transition-colors hover:bg-surface-pale disabled:opacity-40"
+                      className="ct-tactile-item flex h-8 w-8 items-center justify-center rounded-lg bg-surface-soft text-brand-primary hover:bg-surface-pale disabled:opacity-40"
                     >
                       <Minus className="h-4 w-4" />
                     </button>
@@ -334,10 +378,13 @@ export default function ReserveTableSection({ onStartPayment }) {
                     </div>
                     <button
                       type="button"
-                      onClick={() => setGuests((g) => Math.min(20, g + 1))}
+                      onClick={() => {
+                        setGuests((g) => Math.min(20, g + 1));
+                        triggerRipple('guests');
+                      }}
                       disabled={guests >= 20}
                       aria-label="Increase guests"
-                      className="flex h-8 w-8 items-center justify-center rounded-lg bg-surface-soft text-brand-primary transition-colors hover:bg-surface-pale disabled:opacity-40"
+                      className="ct-tactile-item flex h-8 w-8 items-center justify-center rounded-lg bg-surface-soft text-brand-primary hover:bg-surface-pale disabled:opacity-40"
                     >
                       <Plus className="h-4 w-4" />
                     </button>
@@ -358,13 +405,23 @@ export default function ReserveTableSection({ onStartPayment }) {
                       <button
                         key={t}
                         type="button"
-                        onClick={() => setSlot(t)}
-                        className={`rounded-xl border px-3.5 py-2 text-xs font-semibold transition-all ${
+                        onClick={() => {
+                          setSlot(t);
+                          triggerRipple('slot');
+                        }}
+                        className={`ct-tactile-item rounded-xl border px-3.5 py-2 text-xs font-semibold ${
                           active
-                            ? 'border-brand-primary bg-brand-primary text-surface-white shadow-sm'
+                            ? 'ct-active-glow bg-brand-primary text-surface-white'
                             : 'border-line bg-surface-white text-text-heading hover:border-brand-primary hover:bg-surface-soft'
                         }`}
                       >
+                        {active && ripplePulse.slot > 0 && (
+                          <span
+                            key={`slot-${t}-${ripplePulse.slot}`}
+                            className="ct-ripple-ring"
+                            aria-hidden="true"
+                          />
+                        )}
                         {t}
                       </button>
                     );
@@ -388,7 +445,7 @@ export default function ReserveTableSection({ onStartPayment }) {
               <button
                 type="submit"
                 disabled={!isValid}
-                className="flex w-full items-center justify-center gap-2 rounded-xl bg-brand-primary px-6 py-3.5 text-base font-bold text-surface-white shadow-md transition-all hover:bg-brand-dark focus:outline-none focus:ring-2 focus:ring-brand-primary focus:ring-offset-2 disabled:cursor-not-allowed disabled:bg-brand-primary/45 disabled:shadow-none"
+                className="ct-shimmer-btn flex w-full items-center justify-center gap-2 rounded-xl bg-brand-primary px-6 py-3.5 text-base font-bold text-surface-white shadow-md hover:bg-brand-dark focus:outline-none focus:ring-2 focus:ring-brand-primary focus:ring-offset-2 disabled:cursor-not-allowed disabled:bg-brand-primary/45 disabled:shadow-none"
               >
                 <CreditCard className="h-5 w-5" aria-hidden="true" />
                 Pay Booking Charge · ₹{totalAmount}

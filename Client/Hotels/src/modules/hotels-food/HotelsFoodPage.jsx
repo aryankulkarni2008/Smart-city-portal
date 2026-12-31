@@ -30,10 +30,7 @@ import FlexBusinessBanner from './components/FlexBusinessBanner';
 import MyBookingsPasses from './components/MyBookingsPasses';
 import RecentFoodOrders from './components/RecentFoodOrders';
 import DirectionsModal from './components/DirectionsModal';
-import BankDetailsModal from './components/BankDetailsModal';
-import PinModal from './components/PinModal';
-import PaymentProcessing from './components/PaymentProcessing';
-import PaymentSuccess from './components/PaymentSuccess';
+import CrimsonTransactionModal from './components/CrimsonTransactionModal';
 import PassModal from './components/PassModal';
 import HotelListingPage from './pages/HotelListingPage';
 import FoodMenuPage from './pages/FoodMenuPage';
@@ -99,9 +96,10 @@ function HotelsPortalOverview() {
   // Modals & Flow State
   const [directionsPlace, setDirectionsPlace] = useState(null);
   const [draftBooking, setDraftBooking] = useState(null);
-  const [paymentStage, setPaymentStage] = useState(null); // 'bank' | 'pin' | 'processing' | 'success'
+  const [paymentStage, setPaymentStage] = useState(null); // 'processing' | 'checkmark' | 'ticket'
   const [completedBooking, setCompletedBooking] = useState(null);
   const [activePassBooking, setActivePassBooking] = useState(null);
+  const bookingCommittedRef = useRef(false);
 
   // Persisted Data in localStorage
   const [bookings, setBookings] = useLocalStorage('hf_bookings', []);
@@ -160,15 +158,21 @@ function HotelsPortalOverview() {
     }, 60);
   };
 
-  // Simulated Table Booking Payment Flow
+  // Unified Table Booking Transaction Flow (triggers cloche immediately on Pay Booking Charge)
   const handleStartPayment = (draft) => {
+    bookingCommittedRef.current = false;
+    setCompletedBooking(null);
     setDraftBooking(draft);
-    setPaymentStage('bank');
+    setPaymentStage('processing');
   };
 
-  const handleConfirmPin = () => {
-    setPaymentStage('processing');
-    setTimeout(() => {
+  useEffect(() => {
+    if (paymentStage !== 'processing' || !draftBooking) return undefined;
+
+    const processingTimer = window.setTimeout(() => {
+      if (bookingCommittedRef.current) return;
+      bookingCommittedRef.current = true;
+
       const { tableNo, floor } = generateTableAssignment(
         draftBooking.hotel,
         draftBooking.seating,
@@ -177,6 +181,7 @@ function HotelsPortalOverview() {
       const newBooking = {
         bookingId: `AHN-BK-${Math.floor(100000 + Math.random() * 900000)}`,
         txnId: `TXN-${Date.now().toString().slice(-8)}`,
+        reference: draftBooking.reference,
         hotel: draftBooking.hotel,
         tableNo,
         floor,
@@ -191,10 +196,33 @@ function HotelsPortalOverview() {
         status: 'Confirmed',
         createdAt: new Date().toISOString(),
       };
-      setBookings((prev) => [newBooking, ...prev]);
+      setBookings((prev) =>
+        prev.some((b) => b.reference && b.reference === draftBooking.reference)
+          ? prev
+          : [newBooking, ...prev]
+      );
       setCompletedBooking(newBooking);
-      setPaymentStage('success');
-    }, 3000);
+      setPaymentStage('checkmark');
+    }, 2650);
+
+    return () => window.clearTimeout(processingTimer);
+  }, [paymentStage, draftBooking, setBookings]);
+
+  useEffect(() => {
+    if (paymentStage !== 'checkmark') return undefined;
+
+    const revealTimer = window.setTimeout(() => {
+      setPaymentStage('ticket');
+    }, 900);
+
+    return () => window.clearTimeout(revealTimer);
+  }, [paymentStage]);
+
+  const handleCancelTableTransaction = () => {
+    bookingCommittedRef.current = false;
+    setPaymentStage(null);
+    setDraftBooking(null);
+    setCompletedBooking(null);
   };
 
   const handleCancelBooking = (bookingId) => {
@@ -326,46 +354,28 @@ function HotelsPortalOverview() {
       {/* Modals & Payment Flow Overlays */}
       <DirectionsModal place={directionsPlace} onClose={() => setDirectionsPlace(null)} />
 
-      {paymentStage === 'bank' && (
-        <BankDetailsModal
-          draftBooking={draftBooking}
-          onProceedToPin={() => setPaymentStage('pin')}
-          onClose={() => {
-            setPaymentStage(null);
-            setDraftBooking(null);
-          }}
-        />
-      )}
-
-      {paymentStage === 'pin' && draftBooking && (
-        <PinModal
-          amount={draftBooking.amount}
-          onConfirm={handleConfirmPin}
-          onCancel={() => setPaymentStage('bank')}
-        />
-      )}
-
-      {paymentStage === 'processing' && <PaymentProcessing />}
-
-      {paymentStage === 'success' && completedBooking && (
-        <PaymentSuccess
-          booking={completedBooking}
-          onViewTableStatus={() => {
-            setPaymentStage(null);
-            setDraftBooking(null);
-            document.getElementById('table-status')?.scrollIntoView({ behavior: 'smooth' });
-          }}
-          onViewPass={() => {
-            setPaymentStage(null);
-            setDraftBooking(null);
-            setActivePassBooking(completedBooking);
-          }}
-          onClose={() => {
-            setPaymentStage(null);
-            setDraftBooking(null);
-          }}
-        />
-      )}
+      <CrimsonTransactionModal
+        isOpen={Boolean(paymentStage)}
+        type="table"
+        phase={paymentStage || 'processing'}
+        draftBooking={draftBooking}
+        booking={completedBooking}
+        onCancel={handleCancelTableTransaction}
+        onDone={() => {
+          setPaymentStage(null);
+          setDraftBooking(null);
+        }}
+        onViewTableStatus={() => {
+          setPaymentStage(null);
+          setDraftBooking(null);
+          document.getElementById('table-status')?.scrollIntoView({ behavior: 'smooth' });
+        }}
+        onViewPass={() => {
+          setPaymentStage(null);
+          setDraftBooking(null);
+          setActivePassBooking(completedBooking);
+        }}
+      />
 
       <PassModal
         booking={activePassBooking}
