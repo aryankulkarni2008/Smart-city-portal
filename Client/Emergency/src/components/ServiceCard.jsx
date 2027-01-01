@@ -1,8 +1,8 @@
 import React from "react";
-import { Navigation, Eye, Phone } from "lucide-react";
+import { Navigation, Eye, Phone, FilePlus2 } from "lucide-react";
 import { getGoogleMapsSearchUrl } from "../data/emergencyDirectory";
 
-export default function ServiceCard({ item, onViewDetails }) {
+export default function ServiceCard({ item, onViewDetails, onRegisterComplaint }) {
   const mapsUrl = getGoogleMapsSearchUrl(`${item.name} ${item.address}`);
 
   return (
@@ -39,24 +39,34 @@ export default function ServiceCard({ item, onViewDetails }) {
         )}
       </div>
 
-      <div className="mt-5 pt-3 border-t border-[#E5E7EB] flex flex-wrap items-stretch gap-2.5">
+      <div className={`mt-5 pt-3 border-t border-[#E5E7EB] grid items-stretch gap-2.5 ${onRegisterComplaint ? "grid-cols-1 sm:grid-cols-3" : "grid-cols-1 sm:grid-cols-2"}`}>
         <a
           href={mapsUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="emergency-btn-primary inline-flex flex-auto min-w-[120px] min-h-[42px] items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#DC2626] hover:bg-[#B91C1C] text-white text-xs font-semibold whitespace-nowrap relative z-10 opacity-100 visible"
+          className="emergency-btn-primary inline-flex w-full min-w-0 min-h-[42px] items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl bg-[#DC2626] hover:bg-[#B91C1C] text-white text-xs font-semibold relative z-10 opacity-100 visible"
         >
           <Navigation className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-          <span>Directions</span>
+          <span className="min-w-0">Directions</span>
         </a>
         <button
           type="button"
           onClick={() => onViewDetails(item)}
-          className="emergency-btn-outline inline-flex flex-auto min-w-[128px] min-h-[42px] items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl border border-[#E5E7EB] bg-white hover:bg-[#FEF2F2] text-[#1F2937] text-xs font-semibold cursor-pointer whitespace-nowrap"
+          className="emergency-btn-outline inline-flex w-full min-w-0 min-h-[42px] items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl border border-[#E5E7EB] bg-white hover:bg-[#FEF2F2] text-[#1F2937] text-xs font-semibold cursor-pointer"
         >
           <Eye className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
           <span>View Details</span>
         </button>
+        {onRegisterComplaint && (
+          <button
+            type="button"
+            onClick={() => onRegisterComplaint(item)}
+            className="emergency-btn-primary inline-flex w-full min-w-0 min-h-[42px] items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl bg-[#DC2626] hover:bg-[#B91C1C] text-white text-xs font-semibold cursor-pointer"
+          >
+            <FilePlus2 className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+            <span>Register Complaint</span>
+          </button>
+        )}
       </div>
     </article>
   );

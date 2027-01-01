@@ -33,6 +33,7 @@ export default function App() {
           <Route path="emergency/blood-banks/payment/:requestId" element={<BloodRequestPaymentPage />} />
           <Route path="emergency/blood-banks/success/:requestId" element={<BloodRequestSuccessPage />} />
           <Route path="police-stations" element={<PoliceStationsPage />} />
+          <Route path="emergency/police-stations" element={<PoliceStationsPage />} />
           <Route path="medical-services" element={<MedicalServicesPage />} />
           <Route path="*" element={<EmergencyHomePage />} />
         </Routes>

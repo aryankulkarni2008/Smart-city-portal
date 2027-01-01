@@ -2,14 +2,40 @@ import React, { useState } from "react";
 import { Search, X } from "lucide-react";
 import ServiceCard from "../components/ServiceCard";
 import { POLICE_STATIONS, UNVERIFIED_NOTICE } from "../data/emergencyDirectory";
+import PoliceComplaintForm, { ComplaintSuccess } from "./PoliceComplaintForm";
 
 export default function PoliceStationsPage() {
   const [search, setSearch] = useState("");
   const [selected, setSelected] = useState(null);
+  const [complaintStation, setComplaintStation] = useState(null);
+  const [submittedComplaint, setSubmittedComplaint] = useState(null);
 
   const filtered = POLICE_STATIONS.filter((station) =>
     station.name.toLowerCase().includes(search.toLowerCase())
   );
+
+  if (submittedComplaint) {
+    return (
+      <ComplaintSuccess
+        complaint={submittedComplaint}
+        onReturn={() => {
+          setSubmittedComplaint(null);
+          setComplaintStation(null);
+        }}
+      />
+    );
+  }
+
+  if (complaintStation) {
+    return (
+      <PoliceComplaintForm
+        key={complaintStation.id}
+        station={complaintStation}
+        onBack={() => setComplaintStation(null)}
+        onSuccess={setSubmittedComplaint}
+      />
+    );
+  }
 
   return (
     <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
@@ -34,7 +60,12 @@ export default function PoliceStationsPage() {
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
           {filtered.map((station) => (
-            <ServiceCard key={station.id} item={station} onViewDetails={setSelected} />
+            <ServiceCard
+              key={station.id}
+              item={station}
+              onViewDetails={setSelected}
+              onRegisterComplaint={setComplaintStation}
+            />
           ))}
         </div>
       )}

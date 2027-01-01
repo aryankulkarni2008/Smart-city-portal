@@ -1,16 +1,14 @@
-# React + Vite
+# Emergency Module
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+The Police Stations page includes the Smart City Portal online complaint submission form. This submission is not an official Maharashtra Police or government police registration.
 
-Currently, two official plugins are available:
+## Local complaint API
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+The complaint workflow requires the repository's Express API and MongoDB. Configure and run them before starting the Emergency frontend:
 
-## React Compiler
+1. In `Server`, run `npm install`.
+2. Copy `.env.example` to `.env`, set `MONGODB_URI`, and generate a private 32-byte `AADHAAR_ENCRYPTION_KEY` (64 hexadecimal characters). Keep `.env` and the key private.
+3. Start MongoDB, then run `npm run dev` in `Server`.
+4. Run `npm run dev` in `Client/Emergency`. Vite proxies `/api` requests to the API while keeping the browser on the Emergency app origin.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+Uploaded evidence is stored under the server's private upload directory, not served as public static files. Complaint records have no public read endpoint.
