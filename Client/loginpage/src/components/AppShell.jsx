@@ -11,6 +11,7 @@ import {
   LogOut,
   Menu,
   MapPinned,
+  ShieldCheck,
   UserCircle,
   Wrench,
   X,
@@ -78,6 +79,15 @@ export default function AppShell() {
               <span>{label}</span>
             </NavLink>
           ))}
+
+          <NavLink
+            to="/admin-login"
+            onClick={closeDrawer}
+            className="mt-3 flex min-h-[46px] w-full items-center gap-3 rounded-[10px] border border-[#E5E7EB] bg-transparent px-3 py-2.5 text-[14px] font-semibold text-[#DC2626] transition-colors hover:border-[#DC2626]/30 hover:bg-[#FEF2F2] hover:text-[#B91C1C]"
+          >
+            <ShieldCheck className="h-[19px] w-[19px] shrink-0" aria-hidden="true" />
+            <span>Admin</span>
+          </NavLink>
         </nav>
 
         <div className="sidebar-footer">

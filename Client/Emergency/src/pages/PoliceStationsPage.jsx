@@ -4,6 +4,9 @@ import ServiceCard from "../components/ServiceCard";
 import { POLICE_STATIONS, UNVERIFIED_NOTICE } from "../data/emergencyDirectory";
 import PoliceComplaintForm, { ComplaintSuccess } from "./PoliceComplaintForm";
 
+const PAY_VEHICLE_FINE_URL =
+  "https://mahatrafficechallan.gov.in/payechallan/PaymentService.htm?_qc=c9446b0c4aab7607bcef326587d6c0c3";
+
 export default function PoliceStationsPage() {
   const [search, setSearch] = useState("");
   const [selected, setSelected] = useState(null);
@@ -65,6 +68,7 @@ export default function PoliceStationsPage() {
               item={station}
               onViewDetails={setSelected}
               onRegisterComplaint={setComplaintStation}
+              payFineUrl={PAY_VEHICLE_FINE_URL}
             />
           ))}
         </div>

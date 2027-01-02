@@ -1,4 +1,4 @@
-import { Navigate, Route, Routes, useLocation } from 'react-router-dom';
+import { Navigate, Outlet, Route, Routes, useLocation } from 'react-router-dom';
 import AuthLayout from './components/AuthLayout.jsx';
 import Login from './pages/Login.jsx';
 import Register from './pages/Register.jsx';
@@ -15,6 +15,9 @@ import TourismModuleApp from '../../Tourism/src/TourismModuleApp.jsx';
 import { PropertyProvider } from '../../properties/src/context/PropertyContext.jsx';
 import HousingPropertyPage from '../../properties/src/pages/HousingPropertyPage.jsx';
 import CategoryListingPage from '../../properties/src/pages/CategoryListingPage.jsx';
+import { AdminProvider } from './admin/context/AdminContext.jsx';
+import AdminLoginPage from './admin/pages/AdminLoginPage.jsx';
+import AdminModuleRoutes from './admin/AdminModuleRoutes.jsx';
 
 function ProtectedLayout() {
   const session = getAuthenticatedSession();
@@ -40,6 +43,14 @@ function PublicAuthRoute({ children }) {
   return session ? <Navigate to="/emergency" replace /> : children;
 }
 
+function AdminAuthScope() {
+  return (
+    <AdminProvider>
+      <Outlet />
+    </AdminProvider>
+  );
+}
+
 export default function App() {
   const session = getAuthenticatedSession();
 
@@ -48,6 +59,10 @@ export default function App() {
       <Route element={<AuthLayout />}>
         <Route path="/login" element={<PublicAuthRoute><Login /></PublicAuthRoute>} />
         <Route path="/register" element={<PublicAuthRoute><Register /></PublicAuthRoute>} />
+      </Route>
+      <Route element={<AdminAuthScope />}>
+        <Route path="/admin-login" element={<AdminLoginPage />} />
+        <Route path="/admin/*" element={<AdminModuleRoutes />} />
       </Route>
       <Route element={<ProtectedLayout />}>
         <Route path="/emergency/*" element={<EmergencyApp />} />

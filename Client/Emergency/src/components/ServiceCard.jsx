@@ -1,9 +1,17 @@
 import React from "react";
-import { Navigation, Eye, Phone, FilePlus2 } from "lucide-react";
+import { Navigation, Eye, Phone, FilePlus2, CreditCard } from "lucide-react";
 import { getGoogleMapsSearchUrl } from "../data/emergencyDirectory";
 
-export default function ServiceCard({ item, onViewDetails, onRegisterComplaint }) {
+export default function ServiceCard({
+  item,
+  onViewDetails,
+  onRegisterComplaint,
+  payFineUrl,
+}) {
   const mapsUrl = getGoogleMapsSearchUrl(`${item.name} ${item.address}`);
+  const actionCount = 2 + (onRegisterComplaint ? 1 : 0) + (payFineUrl ? 1 : 0);
+  const actionGridCols =
+    actionCount === 3 ? "grid-cols-1 sm:grid-cols-3" : "grid-cols-1 sm:grid-cols-2";
 
   return (
     <article className="group bg-white border border-[#E5E7EB] rounded-2xl p-5 shadow-xs hover:border-[#DC2626]/60 hover:shadow-md transition-all duration-200 flex flex-col justify-between">
@@ -39,7 +47,7 @@ export default function ServiceCard({ item, onViewDetails, onRegisterComplaint }
         )}
       </div>
 
-      <div className={`mt-5 pt-3 border-t border-[#E5E7EB] grid items-stretch gap-2.5 ${onRegisterComplaint ? "grid-cols-1 sm:grid-cols-3" : "grid-cols-1 sm:grid-cols-2"}`}>
+      <div className={`mt-5 pt-3 border-t border-[#E5E7EB] grid items-stretch gap-2.5 ${actionGridCols}`}>
         <a
           href={mapsUrl}
           target="_blank"
@@ -66,6 +74,17 @@ export default function ServiceCard({ item, onViewDetails, onRegisterComplaint }
             <FilePlus2 className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
             <span>Register Complaint</span>
           </button>
+        )}
+        {payFineUrl && (
+          <a
+            href={payFineUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="emergency-btn-primary inline-flex w-full min-w-0 min-h-[42px] items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl bg-[#DC2626] hover:bg-[#B91C1C] text-[#FFFFFF] text-xs font-semibold text-center relative z-10 opacity-100 visible"
+          >
+            <CreditCard className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+            <span className="min-w-0">Pay Vehicle Fine</span>
+          </a>
         )}
       </div>
     </article>
